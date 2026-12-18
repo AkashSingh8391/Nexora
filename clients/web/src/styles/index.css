@@ -1,0 +1,60 @@
+/* Design-system entry: tokens first, then the Tailwind layers that read them.
+   tokens.css is the code half of the Figma ⇄ code token mirror. */
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-surface-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Hide the scrollbar track/thumb but keep the element scrollable (wheel,
+     drag, keyboard). Applied to long modal bodies (share links, version
+     history, recycle bin) so overflow works without a visible bar. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hashes, event ids, correlation ids, OTP digits, company numbers */
+  code,
+  .font-mono,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  /* Keyboard focus: brand ring, always visible, on every interactive element */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Motion discipline: security surfaces (audit lists, hash display,
+     signature state) must not animate; kill all motion under the OS switch. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}

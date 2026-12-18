@@ -1,0 +1,127 @@
+
+--- Page 1 ---
+HAAWKS DECLOUD
+Technology Stack - what we use, for what, and why
+Technology What we use it for Why we chose it
+Backend languages & APIs
+Java / Kotlin (Spring Boot) All core domain and platform services: core Existing team expertise means faster delivery and easier
+application, identity & RBAC, retention & long-term maintenance; a mature enterprise platform for
+lifecycle, billing, the audit service, security, auth, compliance and transactional logic. The
+compliance workflows and the System core is never split across languages.
+Admin platform.
+Go The desktop sync agent, high-concurrency Lightweight concurrency and low per-connection cost suit
+file-transfer services and the connector / thousands of simultaneous transfers; used only where that
+ingestion transfer paths. is a clear win.
+Python AI workloads only: OCR, embeddings, Aligns with the ML ecosystem, and is kept strictly off the
+classification and semantic-search model request path.
+work.
+gRPC + REST / JSON gRPC for internal service-to-service calls Low-latency internal calls; a simple, standard external
+where latency matters; REST/JSON for interface.
+external APIs behind the gateway.
+Async, messaging & workflow
+Apache Kafka The single durable event backbone and work Durability, replay and partitioned parallelism; built to
+queue for all async work - capture, OCR, store and replay large event volumes over time (audit and
+classification, indexing, audit hashing, sync future AI retraining). The spine of the no-silent-loss, no-
+fan-out - plus retained training signals for crash-under-load design.
+AI.
+Temporal Orchestrates long-running, multi-step Durably tracks workflow state and retries, survives worker
+processes: ingestion, AI classification, failures and resumes from the last step - removing error-
+connector sync, retention/disposal review, prone hand-built state machines.
+verification, large backfills and evidence-
+pack generation.
+WebSockets Near-real-time cross-device sync push and Low-latency push with a durable change feed, so an
+realtime chat delivery. offline device catches up on reconnect.
+Data stores (polyglot persistence)
+PostgreSQL Authoritative, transactional metadata: firms, Strong transactional guarantees; row-level security
+users, files, folders, versions, retention rules, enforces tenant isolation in the engine itself; read replicas
+share links, subscriptions and audit-event and partitioning for scale.
+records.
+S3-compatible object storage All file blobs and versions (Smart Drive Effectively unbounded, durable and cost-efficient;
+ciphertext; Vault client-side ciphertext). multipart transfer, lifecycle and server-side encryption;
+portable across UK providers; file traffic scales with the
+store, not app instances.
+OpenSearch Full-text content index (including OCR text) Proven full-text relevance, filtering and aggregation;
+and metadata search - Smart Drive only. horizontally sharded.
+Vector store (pgvector → Embeddings for semantic search and AI Approximate-nearest-neighbour search at scale; start in
+Qdrant / Milvus) classification - Smart Drive only. Postgres (pgvector) and extract to a dedicated vector DB
+as volume grows.
+Redis Caching, session / token state and revocation Low-latency in-memory access; enables stateless services
+lists, rate-limit counters and ephemeral locks. (any instance can validate or revoke) and offloads the
+primary stores.
+AI & search
+Self-hosted open models on OCR, embeddings, document classification, UK residency - client documents must never reach a US
+UK-resident GPU semantic search and the firm-specific AI API; models run inside the secure boundary, process
+adaptive filing model. plaintext only transiently in memory, and persist only
+derived artefacts.
+Encryption, keys & platform security
+AES-256-GCM Encrypts each Smart Drive file blob with a Authenticated encryption; per-object keys wrapped by a
+per-object data key. tenant key give cryptographic per-tenant isolation.
+Envelope key hierarchy on an Root key → per-tenant KEK → per-object Rotation re-wraps keys instead of re-encrypting all data;
+HSM-backed KMS DEK, with rotation. least-privilege and audited. Vault and E2EE keys never
+exist server-side.
+Argon2id Password hashing and on-device derivation Memory-hard and resistant to GPU / brute-force cracking;
+of the Vault master key. secrets are never stored in clear.
+Client-side zero-knowledge Vault content encrypted on the device before Makes the privacy boundary a cryptographic guarantee:
+encryption (Private Vault) upload; per-file keys wrapped by an on- with no key on the server, no bug or compromised admin
+device master key. can read Vault content.
+HashiCorp Vault Secrets, API tokens and connector OAuth Secrets kept out of code and config, and rotated.
+tokens.
+TLS 1.2 / 1.3 (+ mTLS Encryption in transit: client-to-edge and Modern cipher suites; certificates auto-managed and
+internally) service-to-service. rotated.
+Confidential · Haawks Decloud · technology stack Page 1 of 2
+--- Page 2 ---
+Technology What we use it for Why we chose it
+API gateway + WAF Single hardened ingress: TLS termination, One public edge, and the zero-trust enforcement point in
+authentication, rate limiting, request front of every service.
+validation and tenant resolution.
+Audit integrity
+Append-only audit store + Immutable, tamper-evident event log; each Any alteration breaks the chain; no role can edit or delete -
+Merkle hash-chain event stores its own and the previous event's a correction is only ever an appended event.
+hash.
+Blockchain anchoring - public Anchors batched Merkle roots for Only non-reversible, salted hashes go on-chain (never
+EVM chain (Polygon) * independent verification. data); a regulator can verify integrity without trusting
+Haawks; batching means cost scales with anchoring
+frequency, not event volume.
+Clients & sync
+React + TypeScript (web) The primary desktop-first responsive UI, The main working surface for firms.
+served via a backend-for-frontend.
+Native Swift (iOS) & Kotlin The mobile apps. Secure-enclave / keystore key handling, biometrics and
+(Android) background capture require native clients.
+Go desktop sync agent Watches and mirrors selected folders; A lightweight native agent for robust background transfer.
+(Windows / macOS) reliable, resumable local sync.
+CRDTs Automatic merge of structured, platform- Independent edits converge deterministically without user
+controlled data (notes, comments, chat, tasks, intervention - used only where merging is safe.
+metadata).
+Version-based conflict Conflicts on binary documents (PDF, Office, Arbitrary formats can't be merged reliably, so both
+resolution images, video). versions are preserved and the user chooses - the proven
+Dropbox / OneDrive approach.
+Platform, infrastructure & operations
+Kubernetes Container orchestration with horizontal pod A portable compute substrate; scale by adding instances
+autoscaling. rather than enlarging machines.
+Terraform + GitOps Infrastructure as code and reproducible Reviewable and auditable; a provider migration becomes a
+environments. controlled change, keeping hosting reversible.
+CI/CD (GitHub Actions / Automated build, test, static analysis, A failing gate blocks release, so quality and security are
+GitLab CI) dependency / container / secret scanning and enforced automatically.
+IaC-policy gates.
+OpenTelemetry · Prometheus Operational observability: traces, metrics, Keeps the platform healthy and contains no client file or
+· Grafana · Loki/OpenSearch dashboards, logs and errors - separate from chat content.
+· Sentry the audit trail.
+External integrations & providers
+Microsoft Office for the web In-place editing and co-authoring of Smart Edit without downloading; changes save back as the
+(WOPI) Drive Office files. authoritative version. Vault files are never opened server-
+side.
+Connector APIs via OAuth Inbound file and metadata capture from the The user authorises through the provider's own login;
+firm's existing tools (OneDrive/SharePoint, Haawks never stores third-party passwords; one generic
+Google Drive, Dropbox, framework so new connectors are configuration, not re-
+Gmail/M365/IMAP, architecture.
+Sage/Xero/QuickBooks/FreeAgent,
+Clio/LEAP/DPS, EMIS/TM3,
+Intelliflo/Iress).
+PCI-DSS payment provider + Card handling and recurring billing. Haawks never holds card data - it is tokenised by the
+UK Bacs Direct Debit provider; billing metadata is kept UK-resident where the
+provider allows.
+End-to-end encryption E2EE 1:1 and group chat, and push Only participants can read chat - the server relays
+(client-held keys) + push notifications for messages and key events. ciphertext and stores metadata only; security- and billing-
+delivery critical notifications are always delivered.
+* Audit anchoring: TRD lists the ledger as an open decision (ADR-006); the current PRD (v5) sets a public EVM chain (Polygon), anchoring only batched, non-reversible hashes.
+Confidential · Haawks Decloud · technology stack Page 2 of 2

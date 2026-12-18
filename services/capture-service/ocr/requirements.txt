@@ -1,0 +1,13 @@
+# Hybrid OCR service — pinned loosely so the image can track patch releases.
+# Core (always):
+PyMuPDF>=1.24
+opencv-python-headless>=4.9
+Pillow>=10.0
+python-docx>=1.1
+openpyxl>=3.1
+# HTTP surface (optional; the CLI works without these):
+fastapi>=0.111
+uvicorn>=0.30
+# Second engine ("MyOCR-class" complex-document fallback). Data-residency
+# decision pending — OFF by default; install to enable OCR_FALLBACK=1:
+# PaddleOCR>=2.7

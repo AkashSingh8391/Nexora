@@ -1,0 +1,65 @@
+# nginx server for the Haawks web client.
+#
+# Served from the `web` Fargate task. Two behaviours that matter:
+#   1. Boot-resilient: proxy upstreams are resolved AT REQUEST TIME via the
+#      VPC DNS server (169.254.169.254), never at nginx config-load. nginx
+#      therefore starts even while the Java services / Cloud Map DNS records
+#      are still coming up (the old image died at boot on an unresolved
+#      upstream and crash-looped).
+#   2. Retargetable: CORE_UP / IDENTITY_UP are container ENV (set on the ECS
+#      task definition, NOT baked in). The nginx entrypoint's
+#      envsubst-on-templates step substitutes them into the `set` directives
+#      below at container start. Change them by re-deploying — no rebuild.
+#
+# Upstream = <ecs-service-name>.<cloud-map-namespace>.local (identity :8082,
+# core-app :8080 — the real backend ports, NOT 80).
+server {
+    listen 80;
+    resolver 169.254.169.254 valid=10s ipv6=off;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # envsubst fills these from the container env at start (hostname ONLY —
+    # the port lives in the proxy_pass below, NOT in the variable, so nginx
+    # resolves just the hostname via the resolver directive).
+    set $ident_up "${IDENTITY_UP}";
+    set $core_up  "${CORE_UP}";
+    set $capture_up "${CAPTURE_UP}";
+
+    # /api/v1/auth -> identity-service :8082 (auth routes live there)
+    location /api/v1/auth {
+        proxy_pass http://$ident_up:8082;
+        proxy_set_header Host $host;
+    }
+    # /api/v1/devices -> identity-service :8082 (device/MFA routes live there;
+    # everything else under /api goes to core-app).
+    location /api/v1/devices {
+        proxy_pass http://$ident_up:8082;
+        proxy_set_header Host $host;
+    }
+    # Staff review-queue / correction / filing / document search (Sprint 4,
+    # D-003) live on capture-service's REST facade, not core-app. Mirrors
+    # the Vite dev proxy's /api/v1/staff split (vite.config.ts).
+    set $connector_up "${CONNECTOR_UP}";
+    location ~ ^/api/v1/staff/(connectors|bulk-imports)(/|$) {
+        client_max_body_size 514m;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+        proxy_pass http://$connector_up:8086;
+        proxy_set_header Host $host;
+    }
+    location /api/v1/staff {
+        proxy_pass http://$capture_up:8085;
+        proxy_set_header Host $host;
+    }
+    # everything else under /api -> core-app :8080
+    location /api {
+        proxy_pass http://$core_up:8080;
+        proxy_set_header Host $host;
+    }
+    # SPA fallback
+    location / {
+        try_files $uri /index.html;
+    }
+}

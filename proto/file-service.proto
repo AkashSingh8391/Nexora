@@ -1,0 +1,125 @@
+syntax = "proto3";
+
+package haawks.file;
+
+option java_package = "com.haawks.shared.proto";
+option java_multiple_files = true;
+option go_package = "github.com/haawks/haawks-decloud/proto;file";
+
+service FileService {
+  rpc Upload(UploadRequest) returns (UploadResponse);
+  rpc Download(DownloadRequest) returns (DownloadResponse);
+  rpc Delete(DeleteRequest) returns (DeleteResponse);
+  rpc Move(MoveRequest) returns (MoveResponse);
+  rpc Copy(CopyRequest) returns (CopyResponse);
+  rpc ListFiles(ListFilesRequest) returns (ListFilesResponse);
+  rpc GetVersionHistory(GetVersionHistoryRequest) returns (GetVersionHistoryResponse);
+  rpc RestoreVersion(RestoreVersionRequest) returns (RestoreVersionResponse);
+}
+
+message UploadRequest {
+  string client_id = 1;
+  string folder_id = 2;
+  string filename = 3;
+  bytes content = 4;
+  string content_type = 5;
+  string retention_class = 6;
+}
+
+message UploadResponse {
+  string file_id = 1;
+  string version_id = 2;
+  int64 size = 3;
+  string status = 4;
+  string message = 5;
+}
+
+message DownloadRequest {
+  string file_id = 1;
+  string version_id = 2;
+  int32 page = 3;
+}
+
+message DownloadResponse {
+  bytes content = 1;
+  string content_type = 2;
+  string filename = 3;
+  string etag = 4;
+}
+
+message DeleteRequest {
+  string file_id = 1;
+  string reason = 2;
+}
+
+message DeleteResponse {
+  string recycle_bin_entry_id = 1;
+  string message = 2;
+}
+
+message MoveRequest {
+  string file_id = 1;
+  string target_folder_id = 2;
+}
+
+message CopyRequest {
+  string file_id = 1;
+  string target_folder_id = 2;
+}
+
+message MoveResponse {}
+message CopyResponse {}
+
+message ListFilesRequest {
+  string folder_id = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  string sort_by = 4;
+  string sort_direction = 5;
+  map<string, string> filters = 6;
+}
+
+message ListFilesResponse {
+  repeated FileEntry files = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+}
+
+message GetVersionHistoryRequest {
+  string file_id = 1;
+}
+
+message GetVersionHistoryResponse {
+  repeated VersionEntry versions = 1;
+}
+
+message RestoreVersionRequest {
+  string file_id = 1;
+  string version_id = 2;
+  string change_note = 3;
+}
+
+message RestoreVersionResponse {
+  string new_version_id = 1;
+  string message = 2;
+}
+
+message FileEntry {
+  string id = 1;
+  string name = 2;
+  string content_type = 3;
+  int64 size = 4;
+  string status = 5;
+  string retention_class = 6;
+  int64 created_at = 7;
+  int64 updated_at = 8;
+  string created_by = 9;
+}
+
+message VersionEntry {
+  string id = 1;
+  int64 version_number = 2;
+  string created_by = 3;
+  int64 created_at = 4;
+  string change_note = 5;
+}

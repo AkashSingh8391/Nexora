@@ -1,0 +1,355 @@
+/* Client Management module (P1) — page-level styles on top of the existing
+   firm-dashboard.css card language. Palette: #fff r12 stroke #e6e2ed,
+   text #211d36 / #625e74, accent #6338db, muted chips #f2f2f5. */
+
+/* ── Toolbar: search + filters + pagination ───────────────────────── */
+.cl-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.cl-search {
+  flex: 1 1 240px;
+  max-width: 340px;
+  height: 38px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid #e6e2ed;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #211d36;
+  outline: none;
+}
+.cl-search:focus {
+  border-color: #6338db;
+  box-shadow: 0 0 0 3px rgba(99, 56, 219, 0.12);
+}
+.cl-filter {
+  height: 38px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #e6e2ed;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #423d51;
+  outline: none;
+  cursor: pointer;
+}
+.cl-filter:focus {
+  border-color: #6338db;
+}
+
+/* ── Tabs (Firm's clients / My clients) ───────────────────────────── */
+.cl-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid #e6e2ed;
+  margin-bottom: 20px;
+}
+.cl-tab {
+  appearance: none;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #625e74;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.cl-tab:hover {
+  color: #211d36;
+}
+.cl-tab.active {
+  color: #6338db;
+  border-bottom-color: #6338db;
+}
+
+/* ── Status pills ─────────────────────────────────────────────────── */
+.cl-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  background: #f2f2f5;
+  color: #423d51;
+  vertical-align: middle;
+}
+.cl-pill.active {
+  background: #e5f5ea;
+  color: #1d7a3f;
+}
+.cl-pill.inactive {
+  background: #f6f2e6;
+  color: #8a6d1a;
+}
+.cl-pill.archived {
+  background: #fdeaea;
+  color: #b03030;
+}
+
+/* ── Pagination ───────────────────────────────────────────────────── */
+.cl-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #625e74;
+}
+.cl-pager-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cl-pager-btns button {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid #e6e2ed;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #423d51;
+  cursor: pointer;
+}
+.cl-pager-btns button:hover:not(:disabled) {
+  background: #f2f1f6;
+}
+.cl-pager-btns button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ── Detail page ──────────────────────────────────────────────────── */
+.cl-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.cl-back {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6537a8;
+  text-decoration: none;
+}
+.cl-back:hover {
+  text-decoration: underline;
+}
+.cl-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px 18px;
+  margin: 0;
+  padding: 18px 20px;
+}
+.cl-facts div {
+  min-width: 0;
+}
+.cl-facts dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: #625e74;
+  margin: 0 0 3px;
+}
+.cl-facts dd {
+  margin: 0;
+  font-size: 14px;
+  color: #211d36;
+  word-break: break-word;
+}
+.cl-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cl-actions .fd-btn-danger {
+  background: #fdeaea;
+  color: #b03030;
+}
+.cl-actions .fd-btn-danger:hover:not(:disabled) {
+  background: #f9d8d8;
+}
+.cl-section {
+  margin-top: 24px;
+}
+.cl-section h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #211d36;
+}
+.cl-section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 18px;
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.cl-section-row:last-child {
+  margin-bottom: 0;
+}
+.cl-section-row .who {
+  min-width: 0;
+}
+.cl-section-row .who b {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #211d36;
+}
+.cl-section-row .who p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #625e74;
+}
+.cl-section-row .role {
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+/* ── Activity timeline ────────────────────────────────────────────── */
+.cl-activity {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+}
+.cl-activity li {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e6e2ed;
+}
+.cl-activity li:last-child {
+  border-bottom: none;
+}
+.cl-activity .dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #6338db;
+}
+.cl-activity .when {
+  flex-shrink: 0;
+  width: 128px;
+  font-size: 12px;
+  color: #625e74;
+  padding-top: 2px;
+}
+.cl-activity .what {
+  min-width: 0;
+}
+.cl-activity .what b {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #211d36;
+}
+.cl-activity .what p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #625e74;
+}
+.cl-activity .integrity {
+  font-size: 11px;
+  color: #9a93ab;
+  margin-top: 4px;
+}
+.cl-activity .integrity code {
+  font-family: inherit;
+}
+
+/* ── Edit form (in a white panel) ─────────────────────────────────── */
+.cl-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+}
+.cl-form .fd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.cl-form .fd-field span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #31283d;
+}
+.cl-form .fd-field input,
+.cl-form .fd-field select {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid #e0daf0;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #211d36;
+  outline: none;
+}
+.cl-form .fd-field input:focus,
+.cl-form .fd-field select:focus {
+  border-color: #6338db;
+  box-shadow: 0 0 0 3px rgba(99, 56, 219, 0.12);
+}
+.cl-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 560px) {
+  .cl-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.cl-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ── Staff client detail (file-scoped) ───────────────────────────── */
+.cl-detail-status {
+  font-size: 14px;
+  color: #625e74;
+  padding: 6px 0;
+}
+.cl-status-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  margin: 0 8px 8px 0;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #f2f2f5;
+  color: #423d51;
+}

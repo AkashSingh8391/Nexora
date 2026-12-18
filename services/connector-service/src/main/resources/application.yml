@@ -1,0 +1,83 @@
+# Sprint 5 slice 1: the connector framework + bulk-import service. Serves on
+# 8086 (core-app :8080, identity :8082, capture :8085). No Kafka here — the
+# capture handoff writes the EXISTING outbox, which core-app's dispatcher
+# delivers to haawks.documents.captured (no second producer/consumer).
+server:
+  port: ${CONNECTOR_WEB_PORT:8086}
+
+spring:
+  application:
+    name: connector-service
+  # Multipart: the F5 ZIP upload path (bounded — the service's own
+  # haawks.connector.bulk.max-zip-bytes is the domain cap; the Spring
+  # multipart cap is the transport gate in front of it).
+  servlet:
+    multipart:
+      max-file-size: ${CONNECTOR_MAX_ZIP:512MB}
+      max-request-size: ${CONNECTOR_MAX_REQUEST:514MB}
+  # Production/dev default: the shared Docker Postgres on 5433. The `test`
+  # profile (application-test.yml) swaps in H2 and disables Flyway.
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Each service keeps its OWN flyway history table (the shared DB's
+    # migration sets differ — a single shared history + repair() corrupts).
+    table: flyway_connector_service_history
+    baseline-on-migrate: true
+    baseline-version: 0
+    out-of-order: true
+    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://localhost:5433/haawks}}
+    user: ${FLYWAY_USER:${DB_USER:haawks_migrator}}
+    password: ${FLYWAY_PASS:${DB_PASS:haawks_migrator}}
+
+# Object storage (Wasabi / S3-compatible) — the SAME bucket + env contract as
+# core-app/capture-service (the bulk channel uploads where the pipeline
+# fetches from). Empty defaults so a host without WASABI_* env still boots:
+# the client builds with a placeholder endpoint and the first real upload
+# surfaces a clear "storage not configured" error (the item is re-queued).
+wasabi:
+  access-key: ${WASABI_ACCESS_KEY:}
+  secret-key: ${WASABI_SECRET_KEY:}
+  bucket: ${WASABI_BUCKET:haawks-decloud-documents}
+  region: ${WASABI_REGION:eu-west-1}
+  endpoint: ${WASABI_ENDPOINT:https://s3.eu-west-1.wasabisys.com}
+
+# Identity JWT (one shared HMAC secret verifies identity's tokens across
+# services — the fail-closed filter's key).
+identity:
+  jwt-secret: ${IDENTITY_JWT_SECRET:change-me-in-production}
+  issuer: ${IDENTITY_ISSUER:haawks-identity}
+
+# Connector tunables (ConnectorProperties).
+haawks:
+  connector:
+    # The local_folder demo source's base dir on this host (the firm's
+    # consented roots must resolve UNDER it — the SPI fails closed above
+    # it). Empty = the source is unconfigured; its probes report a clean
+    # "not configured" retryable failure rather than crashing.
+    source-base-dir: ${CONNECTOR_SOURCE_BASE_DIR:}
+    bulk:
+      # Where uploaded ZIPs are staged before the queue walks them (per
+      # tenant/firm subdirs; a terminal run's archive is deleted).
+      staging-dir: ${CONNECTOR_BULK_STAGING_DIR:data/connector-bulk-staging}
+      # Hard cap on one uploaded ZIP.
+      max-zip-bytes: ${CONNECTOR_BULK_MAX_ZIP_BYTES:536870912}
+      # A claimed item older than this is re-claimable (the worker died
+      # mid-item; the D-017 stale-claim rule).
+      stale-after-millis: ${CONNECTOR_BULK_STALE_AFTER_MILLIS:300000}
+      # Items claimed per drain tick.
+      drain-batch-size: ${CONNECTOR_BULK_DRAIN_BATCH_SIZE:100}
+      # The scheduled drain runner (recovery lane for retryable failed
+      # items + crashed-worker claims). OFF by default — the request-driven
+      # resume is the primary path.
+      drain-enabled: ${CONNECTOR_BULK_DRAIN_ENABLED:false}
+      drain-poll-millis: ${CONNECTOR_BULK_DRAIN_POLL_MILLIS:15000}
+      # A RETRYABLE failed item re-drives up to this many times before it
+      # is terminal FAILED (the claim's attempts cap).
+      max-item-retries: ${CONNECTOR_BULK_MAX_ITEM_RETRIES:3}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

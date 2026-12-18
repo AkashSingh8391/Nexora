@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "Phase 6 - Client Staff & Partner Assignment",
+    "description": "Assignment = write grant on the client's dedicated file. Set {{base}}, {{firm_admin_jwt}}, {{staff_jwt}}, {{client_id}}, {{staff_user_id}}, {{partner_user_id}}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/"
+  },
+  "variable": [
+    { "key": "base", "value": "http://localhost:8080" },
+    { "key": "firm_admin_jwt", "value": "" },
+    { "key": "staff_jwt", "value": "" },
+    { "key": "client_id", "value": "550e8400-e29b-41d4-a716-446655440000" },
+    { "key": "staff_user_id", "value": "11111111-0000-0000-0000-000000000001" },
+    { "key": "partner_user_id", "value": "11111111-0000-0000-0000-000000000002" }
+  ],
+  "item": [
+    {
+      "name": "Assign staff (expect 201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{firm_admin_jwt}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"userId\": \"{{staff_user_id}}\"\n}" },
+        "url": { "raw": "{{base}}/api/v1/clients/{{client_id}}/assignments", "host": ["{{base}}"], "path": ["api", "v1", "clients", "{{client_id}}", "assignments"] }
+      },
+      "description": "Firm Admin assigns a STAFF/PARTNER/ACCOUNTANT user. 409 on duplicate, 400 for ineligible role, 404 for unknown/cross-firm user."
+    },
+    {
+      "name": "Assign partner (expect 201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{firm_admin_jwt}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"userId\": \"{{partner_user_id}}\"\n}" },
+        "url": { "raw": "{{base}}/api/v1/clients/{{client_id}}/assignments", "host": ["{{base}}"], "path": ["api", "v1", "clients", "{{client_id}}", "assignments"] }
+      }
+    },
+    {
+      "name": "List assignments",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{firm_admin_jwt}}" }],
+        "url": { "raw": "{{base}}/api/v1/clients/{{client_id}}/assignments", "host": ["{{base}}"], "path": ["api", "v1", "clients", "{{client_id}}", "assignments"] }
+      }
+    },
+    {
+      "name": "Revoke assignment (expect 204)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{firm_admin_jwt}}" }],
+        "url": { "raw": "{{base}}/api/v1/clients/{{client_id}}/assignments/{{staff_user_id}}", "host": ["{{base}}"], "path": ["api", "v1", "clients", "{{client_id}}", "assignments", "{{staff_user_id}}"] }
+      },
+      "description": "Soft-deletes the grant (revoked_at). 404 when the user is not assigned."
+    },
+    {
+      "name": "My clients as staff",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{staff_jwt}}" }],
+        "url": { "raw": "{{base}}/api/v1/clients/my-clients", "host": ["{{base}}"], "path": ["api", "v1", "clients", "my-clients"] }
+      },
+      "description": "Only the caller's own assignments (direct grants + work-group memberships). Excludes archived clients."
+    },
+    {
+      "name": "Duplicate assignment (expect 409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{firm_admin_jwt}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"userId\": \"{{staff_user_id}}\"\n}" },
+        "url": { "raw": "{{base}}/api/v1/clients/{{client_id}}/assignments", "host": ["{{base}}"], "path": ["api", "v1", "clients", "{{client_id}}", "assignments"] }
+      },
+      "description": "Run after the first Assign — must 409."
+    }
+  ]
+}

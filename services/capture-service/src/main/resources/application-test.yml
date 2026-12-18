@@ -1,0 +1,58 @@
+spring:
+  datasource:
+    # The `test` DataSourcesConfig profile bean builds its own Hikari H2
+    # pool; these properties keep the auto-configured fallback consistent.
+    url: jdbc:h2:mem:capture_service_test;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  # H2 schema (jobs table + minimal files table) instead of Flyway.
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-h2.sql
+  kafka:
+    # No real broker in the pipeline test: the listener stays idle (no
+    # connect attempts). The @EmbeddedKafka consumer test re-enables it and
+    # points the consumer at the in-process broker via
+    # spring.embedded.kafka.brokers.
+    listener:
+      auto-startup: false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  flyway:
+    enabled: false
+
+haawks:
+  capture:
+    # The V10 drain ticks (@Scheduled, first fire at context start) must not
+    # re-score / re-place rows a test seeded mid-suite — the test profile is
+    # deterministic by construction. The drain stays reachable in tests via
+    # its explicit entry points (AutoFileDrainRunner.runAutoFileDrainOnce /
+    # runUnscoredDrainOnce), so the exact production code path is still
+    # covered without a timer.
+    auto-file-drain-enabled: false
+    unscored-drain-enabled: false
+    # The V14 stranded-capture recovery tick shares the determinism rule: it
+    # must not re-drive a document a test seeded mid-suite. The drain stays
+    # reachable in tests via its explicit entry point
+    # (StrandedCaptureRecoveryDrainRunner.runStrandedDrainOnce), so the exact
+    # production code path is still covered without a timer.
+    stranded-drain-enabled: false
+
+server:
+  port: 0
+
+wasabi:
+  # Deliberately unconfigured in tests: WasabiDocumentStorage reports a clear
+  # "not configured" retryable failure; pipeline tests inject a fake
+  # DocumentStorage. `region` must stay non-empty (the S3Client bean calls
+  # Region.of on it); empty bucket/endpoint keep `configured` = false.
+  region: us-east-1
+  bucket: ""
+  endpoint: ""
+
+logging:
+  level:
+    com.haawks: DEBUG

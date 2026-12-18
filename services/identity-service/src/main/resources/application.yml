@@ -1,0 +1,107 @@
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+spring:
+  application:
+    name: identity-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/haawks}
+    username: ${DB_USER:haawks_app}
+    password: ${DB_PASS:haawks_app}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      # Empty default keeps unauthenticated local dev working; the shared
+      # team Redis (redis://default:...) requires REDIS_PASSWORD to be set.
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DB:0}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Each service keeps its OWN flyway history table. The services share one
+    # Postgres database, but their migration sets differ (identity V1+V4,
+    # core-app V1-V5) — a single shared history table plus repair() corrupts
+    # it (repair drops rows for migrations not on the other service's
+    # classpath, forcing re-runs of already-applied DDL).
+    table: flyway_identity_history
+    baseline-on-migrate: true
+    # Shared-DB setup: both services (and teammates' uncommitted migrations)
+    # add versions to one database from separate history tables, so a version
+    # N+1 can legitimately exist while N is first applied by the OTHER
+    # service. Allow out-of-order applies; each migration stays idempotent.
+    out-of-order: true
+    # Migration credential separation: when FLYWAY_USER/FLYWAY_PASS are set,
+    # Flyway connects as the dedicated migrator role (DDL + role/seed DML,
+    # BYPASSRLS) — NOT as the runtime haawks_app role (NOBYPASSRLS), which
+    # can't create the roles/policies V9 defines. When they are unset, Flyway
+    # inherits the datasource role (DB_USER/DB_PASS) so shared/dev DBs where
+    # the DBA role is the connection user (e.g. .env's postgres) keep
+    # working — V9 creates haawks_migrator + haawks_app on that first run.
+    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://localhost:5433/haawks}}
+    user: ${FLYWAY_USER:${DB_USER:haawks_migrator}}
+    password: ${FLYWAY_PASS:${DB_PASS:haawks_migrator}}
+
+  # SMTP transport for the email-OTP verification module (identity.otp.*).
+  # Accepts the provider's EMAIL_* credential block (EMAIL_HOST / EMAIL_PORT /
+  # EMAIL_SECURE / EMAIL_USER / EMAIL_PASSWORD) with the SMTP_* names as a
+  # fallback; all values env-driven, no secret lives in source.
+  # Boots UNCONFIGURED when the host is empty: /auth/otp/* fail clean
+  # ("not configured") and local dev needs no SMTP.
+  # EMAIL_SECURE=true (typical with port 465) switches the transport to
+  # implicit TLS (SMTPS) via SmtpSecureConfig.
+  mail:
+    host: ${EMAIL_HOST:${SMTP_HOST:}}
+    port: ${EMAIL_PORT:465}
+    username: ${EMAIL_USER:${SMTP_USERNAME:}}
+    password: ${EMAIL_PASSWORD:${SMTP_PASSWORD:}}
+    protocol: ${SMTP_PROTOCOL:smtp}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:true}
+      mail.smtp.connectiontimeout: ${SMTP_CONNECT_TIMEOUT_MS:5000}
+      mail.smtp.timeout: ${SMTP_TIMEOUT_MS:5000}
+      mail.smtp.writetimeout: ${SMTP_WRITE_TIMEOUT_MS:5000}
+
+server:
+  port: ${SERVER_PORT:8082}
+
+# Email-OTP verification module (Send/Verify/Resend). Disabled by default;
+# enable with IDENTITY_OTP_ENABLED=true + the SMTP_* vars above. The code is
+# stored in Redis as a SHA-256 hash (identity:otp:email:*), 5-min TTL, max
+# 5 attempts, 60 s resend cooldown — see OtpProperties.
+identity:
+  # A10 sign-in lockout: per-user failed-password budget (Redis-backed,
+  # shared across replicas) — 429s once the counter reaches the cap within
+  # the sliding window; a successful login clears the counter.
+  login-lockout-max-attempts: ${IDENTITY_LOGIN_LOCKOUT_MAX_ATTEMPTS:5}
+  login-lockout-window-sec: ${IDENTITY_LOGIN_LOCKOUT_WINDOW_SEC:900}
+  otp:
+    enabled: ${IDENTITY_OTP_ENABLED:false}
+    # Sender: EMAIL_FROM_NAME + EMAIL_FROM (the provider block) win when
+    # EMAIL_FROM is set; otherwise the legacy combined IDENTITY_OTP_FROM.
+    from-name: ${EMAIL_FROM_NAME:Haawks Decloud}
+    from-address: ${EMAIL_FROM:}
+    from: ${IDENTITY_OTP_FROM:Haawks Decloud <no-reply@haawks.local>}
+    ttl-sec: ${IDENTITY_OTP_TTL_SEC:300}
+    max-attempts: ${IDENTITY_OTP_MAX_ATTEMPTS:5}
+    resend-cooldown-sec: ${IDENTITY_OTP_RESEND_COOLDOWN_SEC:60}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

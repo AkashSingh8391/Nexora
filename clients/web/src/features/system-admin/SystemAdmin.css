@@ -1,0 +1,461 @@
+/* "Haawks System Admin" — Figma section 257:711 (updated 26 Nov 2026).
+   White 222px sidebar + 72px white top bar on a #f8f8fb canvas.
+   Controls: #f2f1f6 buttons r8 h38 (14 w700 #423d51); mint #e5f0ef
+   stat cards r12; white rows r10 (stroke #e5e3e9) and detail cards
+   r12 (stroke #e4e1ea). */
+.sa-app {
+  display: grid;
+  grid-template-columns: 222px minmax(0, 1fr);
+  min-height: 100svh;
+  background: #f8f8fb;
+  color: #322c40;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* ── Sidebar (Figma 253:1285: 222 wide, white) ─────────────────────── */
+.sa-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding: 24px 12px 0;
+  background: #fff;
+}
+.sa-logo {
+  width: 146px;
+  aspect-ratio: 445 / 160;
+  background: url('../../assets/figma/logo.png') center / 100% 100% no-repeat;
+  margin: 0 0 28px 8px;
+}
+.sa-brand {
+  margin: 0 0 22px 14px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #214d58;
+}
+.sa-nav {
+  display: grid;
+  gap: 8px;
+}
+/* Figma "Navigate · *": 198x40 r8; active #e5f0ef + 15 w700 #214d58,
+   inactive 15 w400 #464452. */
+.sa-nav a {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: #464452;
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+}
+.sa-nav a:hover { background: #f5f4f8; }
+.sa-nav a.on {
+  background: #e5f0ef;
+  color: #214d58;
+  font-weight: 700;
+}
+.sa-user {
+  margin-top: auto;
+  padding: 20px 14px 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* Role monogram avatar: round tinted tile with the first letter of the
+   user's first + last name (same palette as the firm shell's .monogram). */
+.sa-avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f0ebff;
+  color: #6339f4;
+  font-size: 14px;
+  font-weight: 650;
+}
+/* Scoped to the text column (`> div span`) so the .sa-avatar span, which
+   is a sibling of that div, keeps its own display/centering rules. */
+.sa-user strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #353142;
+}
+.sa-user > div span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #64606e;
+}
+
+/* ── Top bar (Figma "Tenant and role": 72px, white, breadcrumb 16 w700) */
+.sa-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sa-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px 0 36px;
+  background: #fff;
+  border-bottom: 1px solid #eeeaf5;
+}
+.sa-top strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: #393447;
+}
+
+/* ── User menu (top bar, right corner) ─────────────────────────────── */
+.sa-usermenu {
+  position: relative;
+}
+/* Figma-style round avatar: #f2f1f6 disc, 40px, person glyph. */
+.sa-usermenu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.sa-usermenu-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px #f0ebff;
+  border-radius: 50%;
+}
+.sa-usermenu-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f2f1f6;
+}
+.sa-usermenu-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 5;
+  width: 220px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid #eeeaf5;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(35, 33, 48, 0.12);
+}
+.sa-usermenu-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #342e42;
+}
+.sa-usermenu-role {
+  margin: 4px 0 14px;
+  font-size: 13px;
+  color: #64606e;
+}
+.sa-usermenu-pop button {
+  width: 100%;
+  height: 38px;
+  border-radius: 8px;
+  background: #f2f1f6;
+  color: #423d51;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sa-usermenu-pop button:hover {
+  background: #e9e7f0;
+}
+.sa-content {
+  padding: 40px 45px 64px 43px;
+}
+
+/* ── Page head ─────────────────────────────────────────────────────── */
+/* Big titles (list pages): 34 w700 #292533; detail titles: 32 w700 #302a40. */
+.sa-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.sa-head h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #292533;
+}
+.sa-head.sm h1 {
+  font-size: 32px;
+  color: #302a40;
+}
+.sa-head p {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: #65616e;
+}
+
+/* ── Stat cards (Figma 246:706: 365x105 #e5f0ef r12) ──────────────── */
+.sa-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.sa-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 105px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #e5f0ef;
+}
+.sa-stat span {
+  font-size: 14px;
+  font-weight: 700;
+  color: #214d58;
+}
+.sa-stat strong {
+  font-size: 31px;
+  font-weight: 700;
+  color: #214d58;
+}
+
+/* ── Row cards (Figma: 1130x88 white r10, stroke #e5e3e9) ─────────── */
+.sa-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 88px;
+  padding: 15px 22px;
+  background: #fff;
+  border: 1px solid #e5e3e9;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+.sa-row:last-child { margin-bottom: 0; }
+.sa-row-text strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  color: #322c40;
+}
+.sa-row-text span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: #635f6d;
+}
+
+/* ── Detail cards (Figma: 1110x101 white r12, stroke #e4e1ea) ─────── */
+.sa-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 101px;
+  padding: 16px 24px;
+  background: #fff;
+  border: 1px solid #e4e1ea;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.sa-detail:last-child { margin-bottom: 0; }
+.sa-detail-text {
+  min-width: 0;
+}
+.sa-detail h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #342e42;
+}
+.sa-detail p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: #625d70;
+}
+
+/* ── Buttons (Figma: #f2f1f6 r8, h38, 14 w700 #423d51) ────────────── */
+/* ── Live console: loading + error chrome (AdminConsole) ─────────────── */
+.sa-loading {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  background: #f8f8fb;
+  color: #625d70;
+  font-size: 15px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+.sa-load-error {
+  margin: 24px 16px;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid #e4e1ea;
+  border-left: 4px solid #d24b4b;
+  border-radius: 10px;
+}
+.sa-load-error strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #342e42;
+}
+.sa-load-error p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #625d70;
+}
+
+/* ── Empty state (live console, no matching data yet) ───────────────── */
+.sa-empty {
+  padding: 28px 24px;
+  background: #fff;
+  border: 1px dashed #d9d5e3;
+  border-radius: 12px;
+}
+.sa-empty h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #342e42;
+}
+.sa-empty p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #625d70;
+}
+
+.sa-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: #f2f1f6;
+  color: #423d51;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sa-btn:hover { background: #e9e7f0; }
+/* 178-180 wide row buttons */
+.sa-btn-row {
+  width: 178px;
+}
+/* 196 wide card buttons */
+.sa-btn-card {
+  width: 196px;
+}
+/* 230 wide "Return to queue" header button */
+.sa-btn-wide {
+  width: 230px;
+}
+
+/* ── Multi-control rows (queue: "View firm" + "Approve") ───────────── */
+.sa-actions {
+  display: flex;
+  align-items: center;
+}
+/* Two buttons side by side: the link keeps its width, the action is compact. */
+.sa-actions-multi {
+  gap: 10px;
+}
+/* Approve: solid brand button, distinct from the neutral #f2f1f6 row button. */
+.sa-btn-approve {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 8px;
+  background: #6339f4;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sa-btn-approve:hover:not(:disabled) {
+  background: #4f28d8;
+}
+.sa-btn-approve:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+/* Short confirmation line above the queue after an approval. */
+.sa-note {
+  margin: 0 0 16px;
+  padding: 12px 18px;
+  background: #e5f0ef;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #214d58;
+}
+
+/* ── Narrow screens ────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .sa-app {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  .sa-side {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    height: auto;
+    padding: 14px 16px;
+  }
+  .sa-logo { margin: 0; width: 84px; }
+  .sa-brand { margin: 0; }
+  .sa-nav {
+    margin-left: auto;
+    flex: 1;
+    min-width: 0;
+    grid-auto-flow: column;
+    overflow-x: auto;
+  }
+  .sa-nav a { height: 34px; min-width: max-content; }
+  .sa-user { display: none; }
+  .sa-top { height: auto; padding: 14px 16px; }
+  .sa-content { padding: 24px 16px 48px; }
+  .sa-head {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sa-head h1 { font-size: 28px; }
+  .sa-head.sm h1 { font-size: 26px; }
+  .sa-stats { grid-template-columns: 1fr; }
+  .sa-row,
+  .sa-detail {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .sa-btn { width: 100%; }
+}

@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    # The `test` DataSourcesConfig profile bean builds its own Hikari H2
+    # pool; these properties keep the auto-configured fallback consistent.
+    url: jdbc:h2:mem:connector_service_test;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  # H2 schema (registry + bulk queue + the pipeline tables the handoff
+  # writes) instead of Flyway.
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-h2.sql
+  flyway:
+    enabled: false
+
+server:
+  port: 0
+
+wasabi:
+  # Deliberately unconfigured in tests: WasabiUploadStorage reports a clear
+  # "not configured" retryable failure; pipeline tests inject a fake
+  # DocumentStorage. `region` must stay non-empty (the S3Client bean calls
+  # Region.of on it); empty bucket/endpoint keep `configured` = false.
+  region: us-east-1
+  bucket: ""
+  endpoint: ""
+
+haawks:
+  connector:
+    # The `local_folder` demo source's base dir for the Spring tests
+    # (created per-test under the service's build dir; see the tests'
+    # @BeforeEach). Empty in plain `test`-profile dev runs.
+    source-base-dir: build/connector-test-source-base
+    bulk:
+      staging-dir: build/test-connector-bulk-staging
+
+logging:
+  level:
+    com.haawks: DEBUG

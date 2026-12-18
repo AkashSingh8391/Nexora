@@ -1,0 +1,136 @@
+{
+    "Rules": [
+        {
+            "RuleArn": "arn:aws:elasticloadbalancing:ap-southeast-2:501683249154:listener-rule/app/haawks-web/f201b79ab0aea742/c7bcdad8385c99a3/06085c45be2a362b",
+            "Priority": "1",
+            "Conditions": [
+                {
+                    "Field": "path-pattern",
+                    "Values": [
+                        "/api/v1/auth*"
+                    ],
+                    "PathPatternConfig": {
+                        "Values": [
+                            "/api/v1/auth*"
+                        ]
+                    }
+                }
+            ],
+            "Actions": [
+                {
+                    "Type": "forward",
+                    "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:501683249154:targetgroup/haawks-identity-tg/6f1670e7f5beacec",
+                    "ForwardConfig": {
+                        "TargetGroups": [
+                            {
+                                "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:501683249154:targetgroup/haawks-identity-tg/6f1670e7f5beacec",
+                                "Weight": 1
+                            }
+                        ],
+                        "TargetGroupStickinessConfig": {
+                            "Enabled": false
+                        }
+                    }
+                }
+            ],
+            "IsDefault": false,
+            "Transforms": []
+        },
+        {
+            "RuleArn": "arn:aws:elasticloadbalancing:ap-southeast-2:501683249154:listener-rule/app/haawks-web/f201b79ab0aea742/c7bcdad8385c99a3/35e105ed1af0c318",
+            "Priority": "2",
+            "Conditions": [
+                {
+                    "Field": "path-pattern",
+                    "Values": [
+                        "/api/v1/devices*"
+                    ],
+                    "PathPatternConfig": {
+                        "Values": [
+                            "/api/v1/devices*"
+                        ]
+                    }
+                }
+            ],
+            "Actions": [
+                {
+                    "Type": "forward",
+                    "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:501683249154:targetgroup/haawks-identity-tg/6f1670e7f5beacec",
+                    "ForwardConfig": {
+                        "TargetGroups": [
+                            {
+                                "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:501683249154:targetgroup/haawks-identity-tg/6f1670e7f5beacec",
+                                "Weight": 1
+                            }
+                        ],
+                        "TargetGroupStickinessConfig": {
+                            "Enabled": false
+                        }
+                    }
+                }
+            ],
+            "IsDefault": false,
+            "Transforms": []
+        },
+        {
+            "RuleArn": "arn:aws:elasticloadbalancing:ap-southeast-2:501683249154:listener-rule/app/haawks-web/f201b79ab0aea742/c7bcdad8385c99a3/397f7afd39fc8ed7",
+            "Priority": "3",
+            "Conditions": [
+                {
+                    "Field": "path-pattern",
+                    "Values": [
+                        "/api*"
+                    ],
+                    "PathPatternConfig": {
+                        "Values": [
+                            "/api*"
+                        ]
+                    }
+                }
+            ],
+            "Actions": [
+                {
+                    "Type": "forward",
+                    "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:501683249154:targetgroup/haawks-core-tg/b5e2c9f3d797e65e",
+                    "ForwardConfig": {
+                        "TargetGroups": [
+                            {
+                                "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:501683249154:targetgroup/haawks-core-tg/b5e2c9f3d797e65e",
+                                "Weight": 1
+                            }
+                        ],
+                        "TargetGroupStickinessConfig": {
+                            "Enabled": false
+                        }
+                    }
+                }
+            ],
+            "IsDefault": false,
+            "Transforms": []
+        },
+        {
+            "RuleArn": "arn:aws:elasticloadbalancing:ap-southeast-2:501683249154:listener-rule/app/haawks-web/f201b79ab0aea742/c7bcdad8385c99a3/01cc85e9d982d359",
+            "Priority": "default",
+            "Conditions": [],
+            "Actions": [
+                {
+                    "Type": "forward",
+                    "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:501683249154:targetgroup/haawks-web-ip-tg/0ffcb45ab5041e9e",
+                    "ForwardConfig": {
+                        "TargetGroups": [
+                            {
+                                "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:501683249154:targetgroup/haawks-web-ip-tg/0ffcb45ab5041e9e",
+                                "Weight": 1
+                            }
+                        ],
+                        "TargetGroupStickinessConfig": {
+                            "Enabled": false
+                        }
+                    }
+                }
+            ],
+            "IsDefault": true,
+            "Transforms": []
+        }
+    ]
+}

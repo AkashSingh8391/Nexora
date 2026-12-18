@@ -1,0 +1,1947 @@
+
+--- Page 1 ---
+HAAWKS DECLOUD
+Product Requirements Document - Full Project
+Global, encrypted, audit-ready cloud storage for regulated firms
+Engineering & Design Specification - prepared for the development team
+Document Product Requirements Document (PRD) - Full Project
+Product Haawks Decloud - Smart Drive & Private Vault
+Version v7.0 - complete specification (supersedes v6; incorporates the
+MVP PRD v1.0 as Phase 1)
+Date July 2026
+Audience Product, Engineering, Design, Security & QA
+Status Confidential - for internal & developer use
+Convention Every requirement carries a phase: [P1] ships in the MVP release;
+[P2] second phase; [P3] third phase. Unmarked requirements
+within a [P1] section are [P1].
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 1 of 53
+--- Page 2 ---
+Contents
+1. Introduction, Purpose & Release Phasing
+2. Product Overview
+3. How the Product Works - Front Stage & Back Stage
+4. User Roles & Permissions
+5. End User - Registration, Login & Account
+6. Cross-Platform Connectors & Capture Engine
+7. Search - Content-Aware & Semantic
+8. AI Auto-Structuring, Compliance Flags & Intelligent Doc
+9. Retention Rules & Lifecycle Management
+10. Audit Trails, Sealing, Blockchain Anchoring & Evidence Packs
+11. File Management, Sharing, Vault & Client Exchange
+12. Communication - Chat, Email Workspace & Notifications
+13. Firm Account, Onboarding & Team Management
+14. Plans & Subscription Tiers
+15. Payments & Billing (incl. Client-to-Firm Payments)
+16. System Admin - Functional Requirements
+17. Analytics & Instrumentation
+18. Security & Compliance Architecture
+19. Non-Functional Requirements
+20. Conceptual Data Model
+21. Shared Platform vs Sector Layer
+22. Assumptions, Constraints & Out of Scope
+23. Glossary
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 2 of 53
+--- Page 3 ---
+1. Introduction, Purpose & Release Phasing
+This Product Requirements Document defines the complete Haawks Decloud product: what it must do,
+how it must behave, and the standards it must meet, across all planned phases. It supersedes PRD v6
+and incorporates the MVP PRD v1.0 as Phase 1. It is the single source of truth for the engineering,
+design, security and QA teams.
+Haawks Decloud is a globally capable, encrypted, audit-ready cloud storage platform with configurable
+regional data residency (UK first, EU next), built for regulated professional services firms - accountants
+first, then solicitors and financial advisers. It is not a workflow tool or practice management platform.
+It is the controlled document layer that sits underneath the tools a firm already uses, replacing the
+fragmented mix of email attachments, shared drives and personal cloud accounts where client
+documents currently end up.
+1.1 What this document covers
+• The firm web application, staff mobile apps, the client mobile app, magic-link client flows,
+the desktop sync agent/watcher and the System Admin panel.
+• Functional requirements for every capability across all phases, written so a developer can
+design and build from them.
+• The connector and capture engine across all sources; classification and client files; content-
+aware and semantic search; retention with evidenced disposal; the audit trail from hash-chain
+sealing through blockchain anchoring; the Private Vault; the client-facing capabilities
+(exchange, onboarding, e-signature, payment locks and payments); the communication layer
+(chat, email workspace, notifications); plans, billing and client-to-firm payments; security
+architecture, analytics, data model and non-functional requirements.
+1.2 How to read this document
+Each functional area is a set of numbered “The system shall…” requirements. Every requirement carries
+a phase tag: [P1] is the MVP release (UK, accountancy, two-plus-two connectors, hash-chain sealing);
+[P2] is the second phase (remaining accountancy connectors, intelligence features, payment automation,
+anchoring, Vault); [P3] is the third phase (verticals beyond accountancy, EU residency, advanced
+signatures, platform APIs). Phase boundaries are delivery sequencing, not architecture: [P1] must be
+built so every later phase is additive.
+1.3 Release phasing summary
+Phase Scope
+[P1] MVP UK, accountancy. Web app for firms; client app + magic links. Connectors:
+Microsoft 365 (mail + OneDrive/SharePoint), Xero, Google Drive, Dropbox;
+manual upload; bulk archive import; client uploads. Classification, client files,
+full-text search. Retention with deletion certificates. Audit: append-only, hash-
+chained, Merkle-batched (anchoring-ready). Evidence packs. Share links +
+watermarking. Client Exchange: onboarding checklists, in-house e-signature
+(SES, unmetered), payment locks (manual unlock). Chat (staff + firm-client).
+Work Groups & Task Assignment. Full email workspace over Microsoft Graph.
+Single-plan Stripe billing. Minimal System Admin. Analytics.
+[P2] QuickBooks, FreeAgent, Sage, TaxCalc, SmartSearch, Gmail connectors;
+desktop watcher; staff mobile capture; cross-device sync. Semantic search;
+Intelligent Doc; compliance-gap detection & absence-based flagging. Ledger-
+sync auto-unlock; native client-to-firm payments (Stripe Connect / GoCardless);
+GoCardless mandate at engagement signature. Blockchain anchoring (Polygon)
+incl. retroactive anchoring of P1 roots. Private Vault. Full screen-capture
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 3 of 53
+--- Page 4 ---
+Phase Scope
+protection. Plan tiers; Bacs Direct Debit. WOPI in-browser Office editing. Client
+group chat & document comments. Expanded System Admin.
+[P3] Legal vertical (matters, ethical walls, Clio/LEAP/DPS, court bundles, conflict
+checks). Financial advisory vertical (suitability chains, vulnerable-customer
+flags, SMCR packs, Intelliflo/Iress). EU data residency & EUR/SEPA billing;
+further regions. AdES/QES signatures via a qualified trust service provider.
+Outbound practice-management integrations (TaxDome, Karbon,
+BrightManager). Public API & webhooks. Shared mailboxes; data escrow
+formalisation.
+Guiding principle
+Firms keep their existing tools. Haawks replaces the messy storage layer beneath them with one
+system built for how regulated firms actually operate - read-only against every connected system,
+no rip-and-replace, no staff retraining, no client accounts.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 4 of 53
+--- Page 5 ---
+2. Product Overview
+2.1 Vision & mission
+Vision: to become the trusted data infrastructure powering professional services firms worldwide.
+Mission: to provide globally available, regionally domiciled, encrypted, audit-ready cloud storage
+designed for regulated firms, addressing the security and compliance gaps caused by fragmented file
+storage - at a highly competitive cost for SMEs.
+2.2 The two-surface architecture
+At full build, every document lives in one of two environments, and the user chooses which:
+• Smart Drive [P1] - the everyday working environment. Files are encrypted at rest and in
+transit but indexed server-side so search, preview, AI auto-structuring, integrations and
+collaboration operate. This is where the bulk of day-to-day work happens, and the only
+environment in Phase 1.
+• Private Vault [P2] - a zero-knowledge environment for the most sensitive records. Files are
+encrypted client-side before they leave the device, so even Haawks cannot read them. AI
+indexing, server-side preview, Office editing and Intelligent Doc do not apply by design; the
+trade-off for maximum confidentiality is that intelligent features are limited. Auto-capture
+never routes into the Vault; movement in is always an explicit user action so client-side keys
+are handled correctly.
+Until the Vault ships, no product, sales or legal copy may claim zero-knowledge encryption; from Vault
+launch, zero-knowledge claims apply to Vault contents only.
+2.3 Target users
+User type Who they are Primary needs
+End User (Staff) Verified professionals in regulated Securely store, organise, search, share,
+firms (5-15 staff) - accountants [P1], sign and deliver client documents;
+solicitors and financial advisers [P3] - work their email; connect existing
+plus their staff. tools; prove compliance without
+effort.
+Firm Admin Practice principal, senior partner, Control access, set retention and
+practice manager or SMCR-named sharing policy, manage connectors
+manager who owns the firm account. and team, oversee storage, export
+audit evidence, manage plan and
+billing.
+Client (external) A client of a firm - not a Haawks Upload requested documents, view
+account holder. Interacts through the shared files, sign and approve, pay for
+client app or magic links (11.6). completed work, message the firm -
+no account, dashboard or workflow of
+their own.
+System Admin Haawks internal operations & Verification workflows, platform
+(Haawks) compliance staff. configuration, governance,
+moderation, analytics and platform-
+wide reporting - metadata and
+governance only.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 5 of 53
+--- Page 6 ---
+2.4 Platforms
+• Web application (responsive, desktop-first) [P1] - the firm’s primary working surface.
+• Client mobile app (iOS / Android) [P1] - the client-facing surface: camera-first uploads,
+viewing, signing, locked deliverables, chat, push notifications; firm-branded.
+• Magic links (browser, no app) [P1] - every client flow fully completable from an emailed
+tokenised link; invitations always carry both paths.
+• Staff mobile apps (iOS / Android) [P2] - scan/share-to-Haawks capture, viewing, approvals
+on the move.
+• Desktop sync agent / watcher (Windows and macOS) [P2] - watches configured local folders,
+auto-captures new and changed files, and mirrors selected Haawks folders locally with offline
+mode and non-destructive conflict resolution.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 6 of 53
+--- Page 7 ---
+3. How the Product Works - Front Stage & Back Stage
+3.1 Front stage - how a firm actually uses Haawks (6 steps)
+Step Stage What happens
+1 Connect Files flow in from Microsoft 365, Xero, Google Drive,
+Dropbox [P1]; QuickBooks, FreeAgent, Sage, TaxCalc,
+Gmail, the desktop watcher and mobile capture [P2];
+Clio/LEAP/DPS and Intelliflo/Iress [P3]; plus manual
+uploads, bulk archive imports and client uploads.
+2 Organise Client files, folder structures, retention rules and audit
+logging are applied automatically by profession the moment
+a file lands - including the historical archive at first
+connection.
+3 Work Staff find, share, sign, deliver and email exactly as they
+always have - no new way of working to learn.
+4 Adopt naturally New files keep landing automatically. Haawks becomes the
+firm’s default storage layer without a forced migration.
+5 Protect & get paid Sensitive files move into the Private Vault [P2]; engagement
+letters and approvals are e-signed; finished work is delivered
+payment-locked and, from [P2], paid in-product.
+6 Prove Audit-ready evidence packs export in two clicks - hash-chain
+verified [P1], independently verifiable on-chain [P2].
+3.2 Back stage - what the firm never sees (5 background processes)
+Step Background process What the system does
+1 Files arrive through one Every document - connector capture, backfill, bulk
+pipeline import, upload, client upload - enters the same
+pipeline: provenance envelope → classification →
+client file → retention class → seal. Vault-bound files
+[P2] split first: encrypted client-side, never indexed.
+2 Industry rules apply The sector folder template, retention schedule, audit
+automatically schema and data model are applied to every incoming
+file according to the firm’s profession.
+3 AI watches in the background Classification and client matching [P1]; semantic
+search, compliance-gap detection and absence-based
+risk flagging [P2] - surfacing issues before they
+become a breach.
+4 Tools stay captured, read-only Connected systems are captured in near real time.
+Haawks never writes to, edits or deletes anything in a
+connected system (6.9); the named exceptions are
+mail draft/send [P1] and payment creation [P2].
+5 Every action gets logged and An append-only, hash-chained audit trail records
+sealed every event, batched under Merkle roots [P1] and
+anchored to a public blockchain [P2] - export-ready
+for any regulator.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 7 of 53
+--- Page 8 ---
+Design implication
+The user-facing experience must feel as simple as the 6-step front stage while the engineering
+team builds the full 5-process back stage underneath it. The product’s promise - compliance
+becomes part of how the system works, not a separate exercise - depends on the back stage
+running silently and reliably.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 8 of 53
+--- Page 9 ---
+4. User Roles & Permissions
+Haawks uses role-based access control (RBAC). Roles are assigned at the firm level by a Firm Admin;
+the System Admin role belongs to Haawks staff only. Permissions are enforced server-side on every
+request, never trusted from the client.
+Role Scope Key capabilities Cannot do
+End User Their own files Upload, organise, preview, search, Change firm-wide
+(Staff) + folders shared share (within firm policy), send retention or sharing
+with them for signature, apply payment policy; access other
+locks, chat, email workspace with staff’s private folders;
+own mailbox, review classification export firm audit logs;
+queue, connect own integrations, manage billing or team.
+view own activity log.
+Firm Admin Whole firm All End User capabilities plus: Read Private Vault
+account team and role management, contents [P2 - zero-
+folder/retention/sharing policy, knowledge]; access other
+connector management, bulk firms’ data; act as
+archive import, firm audit trail and System Admin.
+evidence packs, plan and billing
+management.
+Client Only items Upload against document requests, No account, dashboard,
+(external) explicitly view/download shared items, sign folder browsing, search
+shared or and approve, view and pay locked or workflow; sees
+requested via deliverables, chat with the firm. nothing not explicitly
+the Client shared or requested.
+Exchange
+(11.6)
+System Admin Platform-wide Verification workflows, Read file contents, email
+(Haawks) (metadata & profession/form configuration, content or E2EE chat
+governance governance, moderation, platform content; impersonate
+only) analytics, link revocation, legal users; bypass zero-
+hold, feature flags, per-firm knowledge encryption
+pricing. [P2].
+Privacy boundary (must be enforced in architecture)
+No Haawks role - including System Admin - can read firms’ file contents, email content or end-to-
+end encrypted chat content. Admin oversight operates on metadata, audit events and governance
+actions only. In Phase 1 the boundary is enforced by architecture and access controls and fully
+audited; from the Vault’s launch [P2] it is additionally cryptographic for Vault contents. All copy
+must describe the boundary accurately per phase.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 9 of 53
+--- Page 10 ---
+5. End User - Registration, Login & Account
+5.1 Profession selection & registration
+• The system shall let a user select their profession from a categorised list (Chartered
+Accountant [P1]; Solicitor, Financial Adviser [P3]) as the first step of registration, with a
+brief description of each category and keyword search across the list. [P1 ships with
+accountancy only; the selection architecture ships in P1.]
+• The profession shall drive the sector data model, folder templates, retention schedule and
+connector set applied later (Sections 8 and 9).
+• The system shall present a dynamic sign-up form showing only fields relevant to the selected
+profession, capturing the professional/regulatory registration number (mandatory or optional
+per profession as configured by the System Admin) and an alternate mobile number or email
+as secondary contact.
+• The system shall allow upload of scanned copies or photos of professional licences,
+registration certificates and supporting documents.
+• The system shall verify mobile number and email via OTP during sign-up, enforce the
+password policy, and offer biometric enablement on supported devices.
+5.2 Verification & account activation
+• The system shall show verification status (Pending / Under Review / Approved / Rejected) on
+a dedicated screen and send push and email updates on every status change.
+• The system shall allow re-submission of corrected documents after a rejection, with the
+admin-supplied reason displayed.
+• The system shall allow limited use while verification is pending (profile, wizard progress),
+with client-document features locked until approval; a System Admin pre-verification path
+shall exist for firms vetted outside the product.
+5.3 Login & session management
+• The system shall support login via registered email/mobile + password, or OTP-based login;
+Google and Apple sign-in may be offered where they do not bypass verification.
+• The system shall support MFA (per-user enable/disable; firm policy may enforce) and
+biometric login after the first successful credential-based login.
+• The system shall support password reset via registered email or mobile OTP, with re-
+authentication for password change.
+• The system shall let the user view all active sessions/devices, remotely terminate any session,
+and set a session auto-lock timer (e.g. 5 / 10 / 30 minutes).
+5.4 Profile & account basics
+• The system shall let the user create and edit a professional profile: display name, photo, bio,
+specialisation and practice areas; a verified badge displays once admin-approved.
+• The system shall support profile visibility settings (firm-internal in [P1]; cross-platform
+discovery is [P3] with the contacts layer, 12.1).
+• The system shall let the user submit a re-verification request when credentials change (e.g.
+renewed licence).
+• The system shall let the user manage notification preferences by channel and type, except
+security- and billing-critical messages, which are always delivered.
+• The system shall provide a read-only personal activity view: logins, sessions, devices, own
+file actions, and access analytics for links the user created (10.6).
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 10 of 53
+--- Page 11 ---
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 11 of 53
+--- Page 12 ---
+6. Cross-Platform Connectors & Capture Engine
+Haawks must connect to the storage and workflow tools a firm already uses, let users view every file
+from those platforms inside Haawks, and - critically - automatically pull files into Haawks so it becomes
+the firm’s controlled storage layer without anyone having to migrate manually.
+The core behaviour, in one paragraph
+All files across a firm’s connected platforms can be viewed and opened inside Haawks. Whenever
+a new file appears on a connected source, or arrives via bulk import, manual upload or a client
+upload, it is automatically captured and stored in Haawks under the correct client, folder,
+retention rule and audit log. Capture is strictly read-only against every source system (6.9).
+6.1 Supported capture channels (all phases)
+Channel Phase Capability in Haawks
+Microsoft OneDrive / [P1] Browse, view, read-only capture of
+SharePoint new/changed files in selected locations;
+historical backfill.
+Microsoft 365 mail [P1] Attachment and client-linked message capture
+into the correct client file, linked to source
+metadata; powers the email workspace (12.6).
+Send-as-user is the named write exception.
+Xero [P1] Read-only capture: attachments on
+invoices/bills/bank transactions, Files library,
+finalised reports (accounts, VAT returns),
+contact list, firm’s own sales-invoice status
+(feeds 11.9/15.6). Never ledger, transaction or
+bank-feed data.
+Google Drive [P1] Read-only capture from selected folders;
+backfill. File storage only.
+Dropbox [P1] Read-only capture from selected folders;
+backfill.
+Manual upload / bulk [P1] Web multi-file upload; drag-and-drop folder
+archive import / client trees and ZIPs (6.8); camera-first client uploads
+uploads via the exchange (11.7).
+QuickBooks Online [P2] Same pattern as Xero: attachments, finalised
+reports, contacts, invoice status - read-only.
+FreeAgent [P2] Receipts/bank statement uploads, invoice PDFs,
+contacts, tax timeline (filing deadlines - feeds
+absence flags, 8.3).
+Sage Accounting (cloud) [P2] Transaction attachments, finalised reports,
+contacts, invoice status. Sage 50 desktop is a
+separate, later problem - never assume “Sage” is
+one integration.
+TaxCalc [P2] Filed returns (SA100/CT600), computations,
+statutory accounts, HMRC/Companies House
+submission receipts, filing events. No adequate
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 12 of 53
+--- Page 13 ---
+Channel Phase Capability in Haawks
+public API: capture via a file-watch/export
+agent; a feasibility spike precedes committed
+delivery.
+Gmail / Google Workspace [P2] Mirror of the Microsoft mail connector,
+mail including the email workspace for Gmail firms.
+SmartSearch (or equivalent [P2] Read-only capture of completed ID-verification
+AML/KYC provider) and AML check results into the client file.
+Desktop watcher (Windows [P2] Watches configured local folders; auto-captures
+/ macOS) new and modified files; cross-device sync
+(6.10).
+Staff mobile capture (iOS / [P2] Camera/scan capture and “share to Haawks”
+Android) from any app; new downloads auto-routed by
+rule.
+Clio / LEAP / DPS [P3] Matter-linked document capture, read-only
+(legal vertical).
+Intelliflo / Iress [P3] Suitability and evidence-chain document
+capture, read-only (financial advisory vertical).
+The connector framework must be built generically in [P1] so new connectors are configuration, not re-
+architecture. Every connector is a plug-in behind one shared interface (authenticate; list/backfill; fetch
+document; fetch contacts; fetch events; subscribe/poll for changes). Connectors are deliberately
+“dumb”: they fetch bytes, metadata and events and emit them onto a durable capture queue -
+classification and all business logic live downstream (Section 8), so adding a connector never changes
+the core.
+6.2 Connect & authorise (requirements) [P1]
+• The system shall let a user connect a third-party platform via secure OAuth/official API
+authorisation - the user authorises through the provider’s own login; Haawks never stores
+third-party passwords.
+• The system shall let a user select which folders/accounts/mailboxes to connect, and which to
+exclude, with sensible defaults.
+• The system shall present consent screens in plain language stating exactly what Haawks can
+and cannot do with each connection (for example: “Haawks can see and copy documents
+from your Xero; it can never edit or delete anything in your Xero”), consistent with the read-
+only boundary (6.9).
+• The system shall let the user disconnect any connector at any time, and shall clearly state
+what happens to already-captured files when they do (captured files remain in Haawks; live
+sync stops).
+• The system shall record every connector authorisation, scope change and disconnection in the
+audit trail (Section 10).
+• The system shall detect a broken or revoked connector token and surface it prominently to the
+firm (dashboard banner and notification) - a silently failing connector is treated as a defect of
+the highest severity (consistent with 6.6).
+• Provider approvals (Xero partner programme, Microsoft permissions review, Google OAuth
+app verification for restricted Drive scopes, Dropbox production approval, Intuit [P2]) are
+external dependencies with multi-week lead times and shall be started ahead of the code that
+needs them.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 13 of 53
+--- Page 14 ---
+6.3 View & open files in place [P1]
+• The system shall present files from connected platforms inside the Haawks interface
+alongside native Haawks files, in a single unified view, clearly badged by source.
+• The system shall let the user preview supported file types (PDF, Office documents, images,
+and others) without leaving Haawks and without downloading.
+• The system shall open a connected file for viewing while keeping the original in place;
+capture is triggered by the events in 6.4-6.5, never by modifying the source.
+• Editing in [P1] is download-edit-reupload: re-upload creates a new version (9.3) linked to the
+original.
+• [P2] The system shall let the user edit Microsoft Office files (Word, Excel, PowerPoint)
+directly within Haawks using the Office Online (WOPI) editing experience, saving changes
+back into Haawks as the authoritative copy, creating a new version and logging the edit;
+concurrent co-authoring shall be supported where the integration allows; WOPI editing never
+applies to Private Vault files and never modifies the original on the source platform.
+6.4 The capture model: catalogued vs captured [P1]
+Connection uses a metadata-first model: lightweight metadata is catalogued immediately so a firm gets
+one searchable view across every platform, and a file is captured into Haawks when it is new or changed
+after connection, included in a backfill, opened/downloaded/shared through Haawks, or uploaded. This
+makes first connection fast while backfill (6.7) brings the archive fully under management.
+• The system shall distinguish, clearly and in the audit trail, between a catalogued item
+(metadata indexed, file still resident on the source platform) and a captured item (held in
+Haawks and under its retention, audit and encryption controls), and shall show each item’s
+state to the user.
+• The system shall make clear to the firm that retention rules, sealing and encryption apply to
+captured items, and that catalogued-only items remain subject to the source platform’s
+controls until they are captured.
+• The system shall capture on touch: opening, downloading or sharing a catalogued item
+through Haawks captures it through the standard pipeline.
+6.5 Automatic capture of new files [P1]
+• The system shall, via connected cloud and mail sources, automatically ingest newly added or
+changed files and email attachments into the correct client file - using change notifications
+(webhooks) where the provider supports them and polling fallback, so new documents appear
+within minutes.
+• The system shall apply the AI auto-structuring rules (Section 8) and retention schedule
+(Section 9) to every captured file at the point of capture.
+• The system shall de-duplicate on capture by content hash, so the same document arriving via
+two routes (for example attached to an email and clipped to a Xero transaction) is linked as
+one document with two provenance records, not stored twice.
+• The system shall give the user a clear, reviewable capture log and the ability to set rules per
+connector (file types, sources or folders to include/exclude, file-size limits).
+• [P2] The system shall, via the desktop watcher, detect new or modified files in configured
+local folders and automatically capture them into Haawks under the same rules.
+• [P2] The system shall, on staff mobile, allow new downloads and scanned/captured
+documents to be automatically routed into Haawks, subject to user consent and OS
+permissions.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 14 of 53
+--- Page 15 ---
+• [P2] The system shall never auto-capture into the Private Vault; movement into the zero-
+knowledge Vault is always an explicit, user-initiated action so client-side encryption keys are
+handled correctly.
+6.6 Sync integrity & reliability [P1]
+Practitioner research repeatedly cited silent sync failure in existing tools (“it’s happened to me, don’t
+rely on it”). Reliable, transparent capture is therefore a product requirement, not a nice-to-have.
+• The system shall surface capture status per file and per connector (synced / pending / failed)
+and shall alert the user on failure rather than failing silently.
+• The system shall retry failed transfers with backoff and shall maintain a durable queue so
+nothing is lost if a device or source goes offline.
+• The system shall verify integrity (checksum) on every captured file and flag any mismatch.
+• The system shall throttle capture and backfill per source to respect each provider’s API rate
+limits (for example Xero’s per-minute and per-day caps), queuing work rather than failing, so
+a large backfill never exhausts a firm’s API allowance.
+• The system shall record sync and capture outcomes in the audit trail.
+6.7 Historical backfill & the existing-client promise [P1]
+• The system shall provide an optional bulk-backfill mode that lets a Firm Admin pull a
+connected source’s existing files into Haawks in bulk - bringing the historical archive under
+management - rather than waiting for each file to be touched.
+• The system shall let a Firm Admin scope a backfill (by folder, date range, file type or
+retention relevance) and shall run it in the background with throttling, a clear progress view,
+and resumable, retryable transfers that never fail silently (consistent with 6.6).
+• The system shall create client files for every contact in the connected accounting tool before
+document backfill begins.
+• The system shall organise every backfilled document into those client files using the identical
+taxonomy, folder template, retention classes and sealing as newly captured documents - so a
+firm with 200-300 existing clients ends its first session with every client’s history structured
+identically to a brand-new client’s, with zero manual reorganisation.
+• The system shall route unmatched or low-confidence items to the review queue (8.2) with
+original path shown - never into a junk pile.
+• The system shall de-duplicate during backfill so a file already captured is not stored or
+versioned twice, and shall verify each migrated file by checksum (6.6).
+• The system shall produce a reconciliation report after a backfill - source item count versus
+captured count, with pending-review and failed items listed - so a firm can confirm the
+migration is complete before relying on it, plus the completion summary screen (documents
+captured, clients created, sealed).
+• The system shall support a decommissioning path for a firm leaving a source platform: only
+after captured and reconciled items are confirmed complete shall the system advise that the
+originals may be safely removed; Haawks shall never delete files from a third-party source on
+the firm’s behalf.
+6.8 Bulk archive import [P1]
+• The system shall let a Firm Admin drag-and-drop entire folder trees, or upload ZIP archives,
+of historical documents that no connector reaches (the old server or NAS archive).
+• Imports shall run in the background with progress, be resumable, be de-duplicated by content
+hash against everything already captured, and be checksum-verified; nothing fails silently.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 15 of 53
+--- Page 16 ---
+• Every imported file shall flow through the identical pipeline (client matching, classification,
+folder templating, retention, sealing); the original folder path is preserved in the provenance
+envelope both as evidence of origin and as a classification hint (firms’ old folder names
+usually encode the client and year).
+• Unmatched or low-confidence items shall go to the review queue with the original path
+shown; a bulk-assign action (select many → assign to client) shall exist because archives
+produce clusters of items for the same client.
+• The system shall produce a reconciliation report per import (files received vs filed vs pending
+review vs failed); the firm shall never be required to pre-organise an archive before dumping
+it.
+6.9 Read-only boundary, provenance envelope & connector events [P1]
+• Read-only boundary: the system shall never create, modify or delete anything in a connected
+source system. The connector interface shall expose no write methods, so the boundary is
+enforced structurally, not by convention. Exactly two deliberate exceptions exist across all
+phases: (a) mail draft/send through the user’s own mailbox (12.6) [P1]; and (b) payment
+creation through a payment provider (15.6) [P2]. Nothing else ever writes outward.
+• Documents and evidence only: the system shall capture documents, attachments, finalised
+reports, contact lists, invoice status and connector events - and shall not sync ledgers,
+individual transactions, bank feeds, trial balances or payroll data. Haawks is the storage and
+evidence layer, not an accounting data platform.
+• Provenance envelope: the system shall wrap every captured item in a canonical envelope -
+source system, source record identifier, original path/location, associated client, capture
+timestamp, connector version - and shall seal the envelope together with the file (10.3), so
+origin is independently verifiable. From the envelope onward every item is source-agnostic:
+all downstream behaviour is identical regardless of origin.
+• Connector events: the system shall record, as metadata in one standard event schema from
+[P1], the events a source exposes - invoice paid/unpaid (Xero) now; filing events and
+deadlines (TaxCalc, FreeAgent) in [P2]. Events feed payment-lock automation (11.9, 15.6)
+and absence-based flagging (8.3). The schema ships in [P1] even where consuming features
+ship later.
+6.10 Cross-device sync (the user’s own devices) [P2]
+• The system shall keep a user’s Haawks files and folders synchronised in near real time across
+all of their signed-in devices, so a change made on one device is reflected on the others
+automatically.
+• The system shall provide a desktop sync client (Windows and macOS) that mirrors selected
+Haawks folders to the local file system, so files can be opened and edited in native desktop
+applications and saved changes sync back to Haawks as new versions (9.3).
+• The system shall support selective sync, letting the user choose which folders are kept on
+each device, to control local storage use.
+• The system shall support an available-offline mode that lets a user open and edit chosen files
+without a connection and then reconciles those changes when the device reconnects.
+• The system shall display a clear per-device and per-file sync state and the time of the last
+successful sync, alerting on failure rather than failing silently (consistent with 6.6).
+• The system shall resolve simultaneous edits through the non-destructive conflict flow and
+version history (9.3), and shall never silently overwrite a user’s work.
+• The system shall let a user view and manage synced devices and remotely unlink any device,
+after which that device’s locally synced copies are revoked, consistent with session
+management (5.3).
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 16 of 53
+--- Page 17 ---
+• The system shall preserve the encryption boundary during sync: Smart Drive files sync as
+server-encrypted copies; Private Vault files remain client-side encrypted on every device and
+are never readable by Haawks at any point.
+• The system shall record device link, device unlink and material sync events in the audit trail.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 17 of 53
+--- Page 18 ---
+7. Search - Content-Aware & Semantic
+This section adds the capability for searching the content inside files, and searching by meaning, so a
+user can find a document by what it says rather than what it was named.
+7.1 Full-text content search [P1]
+• The system shall index the text content of stored Smart Drive files - including PDFs, Office
+documents and images (via OCR) - so users can search by words and phrases that appear
+inside documents.
+• The system shall return results ranked by relevance, with a snippet showing the matched text
+in context and a jump-to-match in preview.
+• The system shall let users combine content search with filters: file name, type, date range,
+folder, client/matter, source platform, taxonomy category, retention class and tags.
+• The system shall index catalogued items at metadata level (name, path, source, dates) and
+captured items at full-content level, indicating the difference in results (6.4).
+7.2 Semantic (meaning-based) search [P2]
+• The system shall support semantic search that finds documents by meaning, not only exact
+keywords (e.g. “client onboarding identity check” returns the relevant ID-proofing documents
+even if those exact words are not present).
+• The system shall support natural-language queries (e.g. “engagement letters signed in 2025
+for limited-company clients”).
+• The system shall use the sector data model so search understands sector concepts (tax years
+[P1]; matters, suitability reports [P3]) appropriately per profession.
+7.3 Search and the privacy boundary [P1]
+• The system shall respect access permissions in every result - a user only ever sees matches in
+files they are permitted to access; clients never have search.
+• [P2] The system shall NOT index or semantically search Private Vault contents - zero-
+knowledge encryption makes server-side indexing impossible by design; only file-level
+metadata the user chooses to expose is searchable for Vault items, and the interface makes
+clear which environment a search covers.
+7.4 Saved searches & smart views [P1]
+• The system shall let users save searches and pin them as reusable smart views (e.g. “all
+documents due for retention review this quarter”).
+• The system shall let users star/favourite results for quick access.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 18 of 53
+--- Page 19 ---
+8. AI Auto-Structuring, Compliance Flags & Intelligent Doc
+An intelligent engine that organises documents into the right client file and folder structure
+automatically, based on each industry’s requirements. This is what makes step 2 (“Organise”) of the
+front-stage flow effortless, and it must run identically on connector captures, backfill, bulk imports,
+manual uploads and client uploads.
+8.1 Sector folder templates
+Sector Primary structure Examples of sub-structure
+Accountancy [P1] Per client + tax year Engagement letters, MTD ITSA quarterly
+records, VAT, statutory accounts, AML/KYC,
+approvals & signatures, working papers,
+correspondence.
+Legal [P3] Per matter (a client may Matter file, correspondence, court bundles,
+have many matters) contracts, ethical-wall-restricted folders.
+Financial Per client + product type Suitability reports, fact-finds, meeting notes,
+advisory [P3] vulnerable-customer flags, evidence chain.
+The client (or matter) is always the primary organising unit: a user opens one client and sees everything
+about that client regardless of which tool, mailbox or upload route each document came from. The
+interface never organises primarily by source system. Templates, retention schedules and data models
+are System Admin-configurable (16.3) so verticals are additive.
+8.2 AI classification & routing (requirements) [P1]
+• The system shall automatically classify each incoming file (uploaded or captured) by
+document type against the fixed taxonomy - identity/AML; engagement letters; source
+financial records; compliance outputs; filing evidence; client approvals & signatures; working
+papers; advice & correspondence; internal firm records - and by client/matter.
+• The system shall match documents to clients using the contact lists captured from connected
+sources plus extracted entities (names, references, periods, addresses), so a document files to
+the same client whether it arrived from Xero, email, Drive or a client upload.
+• The system shall extract key entities during classification (client, period, amounts, deadline
+dates) for filing, search filters and retention triggers.
+• The system shall automatically file each document into the correct folder per the sector
+template, creating client/matter and sub-folders as needed.
+• The system shall automatically apply the appropriate retention class (Section 9) and tags at
+the point of filing.
+• The system shall present its proposed classification with a confidence indicator, and shall let
+the user confirm, correct or override it; low-confidence items enter the human review queue
+with context (original path or message subject) and support single and bulk assignment;
+corrections feed back to improve accuracy.
+• The system shall never move a file into the Private Vault automatically [P2] (consistent with
+6.5).
+• The system shall keep a record in the audit trail of how and why each file was classified and
+filed (including AI vs human decision, confidence and corrections).
+8.3 Compliance-gap detection & absence-based flagging [P2]
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 19 of 53
+--- Page 20 ---
+• The system shall scan stored documents and folder structures for compliance gaps relevant to
+the firm’s sector (e.g. missing AML/KYC for a client, missing engagement letter, suitability
+report not on file [P3]).
+• The system shall flag potential risks (e.g. sensitive data found in the wrong place, a document
+overdue for retention review, an externally shared file that should not be).
+• The system shall additionally flag by absence, using connector events (6.9) as triggers: a
+filing event with no corresponding client approval on file; an approaching filing deadline
+(FreeAgent tax timeline) with no source records captured for that client/period; an active
+client with no identity/AML documents or no signed engagement letter on file; an onboarding
+checklist never completed. Absence-based flags report what is missing from storage - they
+never judge the substance of the firm’s professional work.
+• The system shall surface these flags to Firm Admins through a clear dashboard, prioritised by
+risk, with the goal of catching issues before they become a breach.
+• The system shall record all flags and their resolution in the audit trail.
+• Flags shall ship only once capture coverage for the firm is reliable (a flag that is wrong twice
+gets ignored forever); the underlying event schema ships in [P1].
+8.4 Intelligent Doc - AI question-answering over a file [P2]
+Intelligent Doc lets a user open a document and ask questions about it in plain language - for example
+the VAT number on an invoice, or a summary of key dates in an engagement letter - and get an AI
+answer drawn from that file’s own content.
+• The system shall let a user, while viewing a supported Smart Drive file, ask natural-language
+questions about that file and receive an AI-generated answer grounded in the file’s content.
+• The system shall ground every answer in the document itself and cite or link the specific
+passage(s) the answer is drawn from, and shall not fabricate content the file does not support.
+• The system shall confine Intelligent Doc to answering questions about the document’s content
+and shall not provide regulated professional advice (tax, legal or financial); a human remains
+responsible for any professional judgement.
+• The system shall not apply Intelligent Doc to Private Vault files; only Smart Drive content is
+eligible.
+• The system shall enforce access permissions so a user can query only files they are permitted
+to open.
+• The system shall process Intelligent Doc queries within the firm’s selected regional data
+residency and shall not expose client document content to any third party or external model in
+breach of Section 18; document content shall not be used to train external models.
+• The system shall record Intelligent Doc use in the audit trail at the metadata level - which file,
+by whom, when - without recording content.
+• The system shall clearly indicate that answers are AI-generated and should be checked against
+the source document before being relied upon.
+Scope guardrail
+The AI organises, classifies, searches and flags. It does not give regulated professional advice,
+make filing decisions that cannot be reviewed, or act on flags automatically. A human remains in
+control of every consequential action.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 20 of 53
+--- Page 21 ---
+9. Retention Rules & Lifecycle Management
+Regulated firms must keep client documents for defined periods (commonly 5-15 years depending on
+sector and document type) and must be able to demonstrate that records were retained, protected and
+disposed of correctly. Retention is a first-class capability in Haawks.
+9.1 Retention schedules by sector
+Sector Driver Indicative retention
+All sectors UK GDPR / DPA / DUAA Retain only as long as necessary; documented
+2025; EU GDPR for EU- justification; secure disposal with evidence.
+resident firms [P3]
+Accountancy [P1] HMRC (MTD ITSA), AML Tax/accounting records typically 5-6 years;
+Regulations 2017 AML records 5 years from end of relationship.
+Legal [P3] SRA guidance + AML Matter-dependent: AML 5 years; conveyancing
+up to 15 years; others vary.
+Financial FCA SYSC 9.1, Consumer Orderly records retained at least 5 years;
+advisory [P3] Duty, SMCR pension/DB transfer records longer; protected
+against interference.
+9.2 Retention engine (requirements) [P1]
+• The system shall assign every document a retention class, automatically at capture (from
+taxonomy category, Section 8) or manually, with a defined retention period and trigger (e.g.
+“6 years from end of tax year”, “5 years from end of client relationship”).
+• The system shall support retention triggers driven by client state (a firm-set “client
+disengaged” status with date), so post-relationship periods run from a recorded event.
+• The system shall let Firm Admins configure retention schedules per profession, document
+type and folder, within System Admin-set platform maximums and never below regulatory
+minimums.
+• The system shall calculate and display the disposal-eligible date for every document and
+surface upcoming and overdue reviews.
+• The system shall protect documents under active retention from deletion - including by the
+owner - until the retention period expires or an authorised override is recorded.
+• The system shall, when retention expires, route documents to a review/disposal workflow
+rather than deleting silently; disposal requires confirmation and is logged.
+• The system shall, on every confirmed disposal, generate a sealed deletion certificate recording
+what was deleted, when, under which retention policy and authorised by whom, sealed via
+10.3 - so the firm can prove not only what it kept but what it deleted, and under what rule.
+• The system shall apply legal hold (16.5), which overrides retention/disposal and prevents
+deletion during an investigation.
+• The system shall record every retention event - assignment, change, review, hold, disposal -
+in the immutable audit trail (Section 10).
+9.3 Version control & version history [P1]
+• The system shall automatically create a new version of a file whenever it changes - on upload
+of a replacement, on re-upload after editing (6.3), on capture of a changed source file, on
+WOPI edit [P2] or on sync from another device [P2] - without the user having to save
+versions manually.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 21 of 53
+--- Page 22 ---
+• The system shall retain a complete version history for each file, recording for every version
+the author, timestamp, originating source/device and a change note where available.
+• The system shall let a permitted user view a file’s full version history, preview or download
+any previous version, and restore any previous version as the current one without losing the
+intervening versions.
+• The system shall let a user name or label significant versions (for example “signed” or “filed
+with HMRC”) so key milestones are easy to find and restore.
+• The system shall maintain version history at the folder level, recording additions, moves,
+renames and deletions of items within a folder so the state of a folder can be reviewed and
+reconstructed over time.
+• The system shall let Firm Admins configure how many versions, or how long a version
+history, is retained - within plan limits (Section 14) and never below the document’s
+applicable retention requirement (9.1).
+• [P2] The system shall not create server-side version history for Private Vault files; versioning
+for Vault items is handled client-side only, consistent with zero-knowledge encryption.
+9.4 Recycle bin & restore [P1]
+• The system shall provide a recycle bin in which deleted files and folders are retained for a
+configurable recovery window before any permanent disposal, subject to retention and legal-
+hold rules (9.2).
+• The system shall let a user restore a deleted file, or an entire deleted folder together with its
+contents and version history, to its original location or a chosen location.
+• The system shall record deletion, restoration and permanent-disposal events for files and
+folders in the audit trail (Section 10).
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 22 of 53
+--- Page 23 ---
+10. Audit Trails, Sealing, Blockchain Anchoring & Evidence
+Packs
+This is the capability that lets a firm prove compliance on demand. The audit trail must be
+comprehensive, tamper-evident and exportable into evidence packs that satisfy what HMRC and the
+ICO ask for.
+10.1 What must be logged (every event) [P1]
+The system shall capture an immutable, timestamped audit event for at least the following, each
+recording who, what, when, where (device/IP), and the outcome. Both successful and failed actions
+shall be logged - failed actions such as repeated failed logins or permission-denied attempts are often
+the earliest sign of an attack - and the system shall never log the secret itself (for example a password)
+and shall aggregate high-volume noise rather than writing thousands of separate entries. The events
+include:
+• File lifecycle: created, uploaded, captured (with source), catalogued→captured state change,
+viewed, previewed, opened, edited (with version), renamed, moved, copied, downloaded,
+deleted, restored, disposed; screen-capture detected or blocked where the platform reports it
+[P2].
+• Sharing & external access: link created, permission set/changed, password set, expiry set, link
+accessed (by whom where known, when, how many times), link revoked, file shared into a
+chat. For access via a public link without login, record the technical detail available labelled
+as anonymous external; for verified links (email/OTP) record the verified identity; automated
+link-preview bot hits are filtered so counts reflect real views.
+• Access & identity: login, logout, failed login, OTP/MFA events (success and failure),
+biometric enrolment, session start/terminate, device link/unlink [P2], password reset,
+permission-denied failures, role/permission change.
+• Retention & governance: retention class assigned/changed, review due, review completed,
+legal hold placed/lifted, disposal approved/executed, deletion certificate issued.
+• AI & classification: auto-classification decision and confidence, human
+confirmation/override, review-queue resolution; compliance gap flagged, risk flagged, flag
+resolved [P2]; Intelligent Doc query (file, user, time) [P2].
+• Connectors & migration: connector authorised, scope changed, disconnected, sync
+success/failure, capture event, connector event received, backfill and bulk-import runs,
+catalogued-vs-captured state changes, reconciliation results.
+• Signatures & approvals (11.8): signature requested, request viewed, document viewed by
+signer, signed, declined, expired, reminder sent - each with the signer identity assertion and
+evidence-package reference.
+• Payment locks & payments (11.9, 15.6): deliverable locked (with invoice reference), lock
+viewed by client, marked paid / auto-unlocked (with payment source) [P2], manual override
+unlock (with who and why), payment initiated/completed/failed [P2].
+• Client exchange (11.6, 11.7): invitation issued, opened, identity-verified, document uploaded
+against a request, request item completed, reminder sent.
+• Email workspace (12.6): message composed and sent (sender, recipient, client file, template
+used, delivery outcome), client-linked capture, manual link/unlink - mailbox reading itself at
+metadata level only.
+• Chat: metadata level only (consistent with the privacy boundary), never content.
+• Firm & team management: firm created, onboarding milestones, Firm Admin assigned, Terms
+/ DPA acceptance (with version), staff invited/accepted, role change, seat assigned/reassigned
+[P2], leaver deactivated, ownership transfer.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 23 of 53
+--- Page 24 ---
+• Work groups & tasks (13.8): group created/archived, members assigned/removed, task
+created, assigned, status changed, completed, due date changed - so responsibility and
+completion are part of the firm’s evidence.
+• Plans, billing & subscription: plan selected, upgrade/downgrade [P2], trial start/end, charge,
+renewal, payment failure, refund, payment-method update, per-firm price change.
+• Communications: transactional messages sent (type, recipient, timestamp, delivery outcome).
+• Evidence packs: generated and exported (who, scope, when).
+• Admin & verification: registration approved/rejected/on-hold, account
+suspended/reinstated/deleted, configuration change, feature-flag change, announcement
+published [P2].
+10.2 Audit integrity (requirements) [P1]
+• The system shall make audit records append-only: no role - including System Admin - can
+edit or delete an audit record; correction is only ever an appended new event.
+• The system shall hash-chain audit records so that each entry incorporates the previous entry’s
+digest, making the sequence continuous and any removal or alteration of an entry detectable.
+• The system shall record audit events for E2EE chat and Vault items [P2] at the metadata level
+only, preserving the privacy boundary.
+• The system shall retain audit records for at least the longest applicable retention period
+(broadly 5-15 years by sector, per 9.1), protect them under legal hold, and securely dispose of
+them once that period expires; audit records are not retained indefinitely, consistent with data-
+minimisation obligations.
+• The system shall synchronise timestamps to a reliable time source and store them in UTC
+with timezone context.
+10.3 Integrity sealing [P1] & blockchain anchoring [P2]
+The audit system is built in two layers. Layer one ([P1]) ships the audit system complete up to and
+including hash-chaining and Merkle batching; layer two ([P2]) anchors those batches to a public
+blockchain. The design guarantees anchoring can be enabled later as a thin final layer with no rework
+upstream.
+• [P1] The system shall compute a salted, non-reversible digest of every audit event over the
+whole event record, so the digest is high-entropy, non-reversible and non-identifying (not
+personal data).
+• [P1] The system shall batch event digests into a single Merkle root per time window (for
+example each minute) and store each root, with its window and membership proofs, in the
+platform database - so one root covers many events while any single event can still be proven
+on its own.
+• [P1] “Sealing” means: an item’s digest is recorded as an audit event inside the hash chain and
+covered by a Merkle root. The system shall seal: every audit event, provenance envelopes
+(6.9), signature evidence packages (11.8), deletion certificates (9.2) and payment-lock state
+changes (11.9).
+• [P1] The system shall provide a verification function that recomputes any record’s digest,
+chain position and Merkle membership, producing a pass/fail integrity result.
+• [P1] Anchoring-readiness: every place an on-chain reference will live shall carry a nullable
+anchor-reference field; the sealing pipeline shall be a service boundary behind which
+anchoring is enabled per firm by feature flag; Merkle root records shall be retained so
+historical windows can be anchored retroactively; no schema migration or event re-processing
+shall be needed to switch anchoring on.
+• [P2] The system shall write each Merkle root to a public, Ethereum-compatible (EVM)
+blockchain - Polygon, chosen for low cost, speed and wide support, portable to other EVM
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 24 of 53
+--- Page 25 ---
+chains - via a small anchor-registry smart contract; one on-chain write covers the whole batch,
+so cost depends on anchoring frequency, not user or event volume.
+• [P2] The system shall never write file contents, personal data, Vault or chat content to the
+chain - only non-reversible, salted fingerprints and minimal technical metadata; all actual
+records remain in the firm’s regional residency.
+• [P2] The system’s backend shall operate all blockchain interaction: a single platform-
+controlled wallet whose key is held in a secure key store (KMS/HSM), contract-
+administration rights separated under multi-signature control, gas funded centrally as an
+operating cost. No user and no client firm ever holds a wallet, key or gas token.
+• [P2] The system shall reach the chain through an RPC provider, queue anchors durably if it is
+briefly unavailable, wait for sufficient confirmations before treating an anchor as final, and be
+validated on a test network before production; every audit event is captured reliably even if
+the ledger is unavailable.
+• [P2] The system shall anchor historical [P1] windows retroactively at enablement, and shall
+provide an independent verification function letting a Firm Admin, regulator or external
+auditor confirm any event, document or evidence pack against its on-chain anchor - reading
+and verifying needs no wallet, so anyone can verify without trusting Haawks.
+• Honest-claims rule: until [P2] anchoring ships, copy shall describe the trail as “append-only,
+hash-chained and tamper-evident” and shall NOT claim blockchain anchoring or
+independence from Haawks’s systems; from [P2], “tamper-evident and independently
+verifiable” applies - never “tamper-proof”.
+Scope of the blockchain layer [P2]
+Blockchain is a tamper-evidence and independent-verification layer for the audit trail only. It does
+not store documents, personal data, Vault contents or chat messages, and it does not change
+where client data is held. Only non-reversible, salted fingerprints are written to the public chain.
+10.4 Regulator-ready evidence packs [P1]
+A regulator request is the firm’s moment of maximum stress. Haawks must turn hours of reconstruction
+into a two-click export.
+• The system shall let a Firm Admin generate an evidence pack scoped by client/matter, date
+range, document type, user or event type.
+• The system shall produce a pack containing: the relevant documents (or a manifest with
+digests), provenance envelopes, the full chain of audit events, retention status and history,
+access and sharing history, signature evidence packages and approval chains, deletion
+certificates, and a summary cover sheet.
+• The system shall include, for each item, its integrity digest and hash-chain/Merkle proofs
+([P2]: plus blockchain anchor references) with plain instructions to verify, and shall offer an
+automated check that confirms every item and produces a pass/fail integrity report - so a
+regulator can confirm the records are genuine.
+• The system shall export packs in regulator-friendly formats (PDF and CSV/XLSX) with a
+verifiable integrity signature.
+• The system shall tailor pack contents to the firm’s sector so they map to what that regulator
+expects.
+• The system shall generate packs on demand as a Firm Admin self-service action; End User
+staff cannot generate them and Haawks staff cannot (Haawks cannot read file content).
+• The system shall generate large packs in the background with a clear progress indicator, never
+blocking or timing out the interface.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 25 of 53
+--- Page 26 ---
+• [P2] The system shall include Private Vault items and E2EE chat in a pack at the metadata
+level only, never their content.
+• The system shall treat an exported pack as personal data, applying the same secure retention-
+and-disposal discipline to exported copies.
+• The system shall log the generation and export of every evidence pack as an audit event itself.
+10.5 What each regulator typically needs
+Regulator / framework Typically asks to see Haawks evidence-pack content
+HMRC (MTD ITSA, Digital records, who handled Per-client document set,
+AML) [P1] them, retention compliance, upload/edit/access history,
+complete file trail for a client retention status, AML/KYC
+under enquiry. records, client approvals and
+signature evidence, integrity-
+verified manifest.
+ICO (UK GDPR / Access controls, audit logging, Access & permission history,
+DUAA 2025) [P1] breach detection, lawful retention immutable event log,
+and disposal, third-party oversight. retention/disposal records
+including deletion certificates,
+connector authorisations, sharing
+history.
+SRA (legal) [P3] File control, confidentiality, Matter audit trail, access logs,
+retention, ethical-wall ethical-wall events, retention
+enforcement. history.
+FCA (Consumer Duty, Traceable evidence chain from Suitability/evidence chain,
+SYSC 9.1, SMCR) [P3] first contact to outcome; orderly 5- meeting-note and report history,
+year records. SMCR senior-manager evidence
+pack.
+10.6 Audit visibility & access (who can see what) [P1]
+Audit visibility is scoped by role and read-only for everyone: no human role can edit or delete an audit
+record (10.2). The same immutable trail is simply filtered by permission.
+• The system shall let each user view their own activity - logins, sessions and devices, their
+own file actions, and the access analytics for links they created - as a read-only personal
+activity view.
+• The system shall let a Firm Admin view and export the whole firm’s audit trail and generate
+evidence packs (10.4); End User staff cannot export the firm trail.
+• The system shall restrict the System Admin (Haawks) to governance and metadata only, with
+no access to file content, email content or chat content.
+• The system shall provide an investigation view for legal-hold or misconduct cases that is
+available to authorised administrators only and must not reveal to the person under review
+that they are being reviewed.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 26 of 53
+--- Page 27 ---
+11. File Management, Sharing, Vault & Client Exchange
+11.1 File upload & storage [P1]
+• The system shall accept files of any common format (PDF, DOCX, XLSX, JPEG, PNG, ZIP,
+MP4, MP3, etc.) into the firm’s storage.
+• The system shall support multi-file upload with per-file progress.
+• The system shall support folders and sub-folders, and shall co-exist with the AI auto-
+structuring (Section 8).
+• The system shall show storage usage (used / total quota) on a dashboard.
+• The system shall preview common file types in-app without downloading, with the
+provenance badge, seal status, version history and activity visible alongside the preview.
+• The system shall support file search per Section 7 (content-aware), in addition to
+name/type/date/folder filters.
+• The system shall support starring/favourites for quick access.
+11.2 Core file & folder operations [P1]
+• The system shall support creating folders and sub-folders anywhere in a client file or the
+firm’s general storage.
+• The system shall support rename, move (drag-and-drop and dialog), copy and duplicate of
+files and folders - all subject to retention and legal-hold rules and all audit-logged with the
+prior state recorded.
+• The system shall support delete to the recycle bin; retention-protected documents refuse
+deletion with a clear message (9.2).
+• The system shall support restore from the recycle bin (9.4) and download of any permitted
+file.
+• The system shall support bulk selection for move/copy/delete/download within permission
+and retention rules.
+• The system shall support sort (name, date, type, client) and list/grid views.
+11.3 Smart Drive vs Private Vault [P2]
+• The system shall let the user move a file into the Private Vault as an explicit action,
+encrypting it client-side so Haawks cannot read it.
+• The system shall clearly indicate which environment a file is in and the implications (Vault
+items are not server-indexed, previewed server-side, AI-classified, WOPI-edited or Intelligent
+Doc-eligible).
+• The system shall require appropriate key handling for Vault access and shall warn the user
+about the recovery implications of zero-knowledge encryption.
+11.4 File sharing & link generation [P1]
+• The system shall let a user generate a shareable link for any file or folder.
+• The system shall support link permissions: View Only, Download Allowed, or Edit (for
+supported formats) [Edit permission P2 with WOPI].
+• The system shall support link expiry date/time, after which the link is invalid, within Admin-
+set maximums.
+• The system shall support password protection on links.
+• The system shall let users share links into chats with one tap, or copy to clipboard.
+• The system shall provide a Shared Links section to view, manage and revoke any active link.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 27 of 53
+--- Page 28 ---
+• The system shall provide link access analytics (who where known, when, how many times;
+anonymous-external labelled; preview-bot hits filtered) and log all of it in the audit trail.
+• The system shall support external recipients viewing/saving shared files without forcing
+account creation, while still logging access.
+• Share links shall respect payment-lock state (11.9) and are the default attachment mechanism
+in the email workspace (12.6).
+11.5 Screen-capture protection & watermarking
+Haawks reduces the risk of sensitive content being copied off the screen. Where the operating system
+cannot block capture - notably the web, and photographing a screen with a separate camera - Haawks
+detects, deters, watermarks and logs, so capture is discouraged and traceable rather than silently
+possible. Protection is applied by policy to sensitive content.
+• [P1] The system shall overlay a dynamic, per-viewer watermark on protected content -
+showing the viewer’s identity and a timestamp - on share-link and Client Exchange viewing,
+so any capture, including a photograph of the screen, is attributable to the person who took it.
+• [P1] The system shall let a Firm Admin set protection as a policy - by folder or document
+sensitivity - enforced server-side.
+• [P2] The system shall, on iOS and Android, use the operating system’s secure-display
+controls to block screenshots and screen recording of protected content where the OS supports
+it, and shall hide protected content from the app-switcher preview.
+• [P2] The system shall detect screenshot and screen-recording events where the platform
+reports them, record each detection in the audit trail, and may warn the user.
+• [P2] The system shall apply protection consistently wherever protected content is displayed -
+previews, Intelligent Doc, shared-link viewing, the Client Exchange and, where enabled, chat.
+• The system shall make clear that capture by an external camera cannot be technically
+prevented on any platform, relying on watermarking and audit logging as the deterrent and
+forensic control; the product never claims capture is impossible.
+11.6 Client Exchange [P1]
+The Client Exchange is the deliberately limited client-facing side of Haawks: the branded client mobile
+app plus magic links. It exists so a firm’s clients can hand documents in, receive work out, sign, approve,
+pay and message - without Haawks becoming a client portal. A client has no account in the firm sense,
+no dashboard, no folder browsing and no workflow. This boundary is what keeps Haawks a storage
+company on the client side (22.3).
+• The system shall give clients access exclusively through the branded client app (iOS/Android)
+and tokenised magic links, with optional email-OTP verification as a policy the firm sets per
+link or per client; no client account creation is ever required.
+• Every client flow shall be fully completable from the magic-link path alone in any modern
+browser; the app is the richer experience, the link is the guaranteed fallback; invitations
+always carry both paths.
+• The system shall limit the Client Exchange to exactly these capabilities: (a) upload against
+document requests (11.7); (b) view/download items explicitly shared with the client; (c) view,
+sign and approve documents sent for signature (11.8); (d) view payment-locked deliverables
+and their invoice details, and pay where native payments are enabled (11.9, 15.6 [P2]); (e)
+chat with the firm (12.2); (f) document-anchored comments [P2].
+• The system shall show a client only what has been explicitly shared with or requested from
+them - never a browsable view of the firm’s storage.
+• The system shall log every client action on the exchange (invitation opened, identity verified,
+viewed, uploaded, signed, lock viewed, paid [P2]) in the audit trail (10.1), and shall seal client
+uploads through the same capture pipeline as any connector.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 28 of 53
+--- Page 29 ---
+• The system shall apply watermark policy (11.5), link expiry and revocation to the exchange;
+exchange endpoints are rate-limited, token-scoped, expiring and abuse-monitored (18).
+• The exchange shall be fast, mobile-first and branded with the firm’s name and logo - for the
+firm’s clients this surface is the firm, not Haawks; a client flow shall be completable by a
+non-technical person on a phone in under two minutes.
+11.7 Client Onboarding & Document Requests [P1]
+Winning a new client is the moment a firm is most willing to adopt a new process, and the moment the
+highest-liability documents (identity/AML records, the signed engagement letter, prior-year records)
+are created or collected. This capability turns that moment into a checklist the system runs, with every
+arriving document sealed from day one.
+• The system shall let a firm generate a document-request checklist from a template by client
+type (limited company, sole trader, partnership; sector variants [P3]), listing the items
+required (identity documents, proof of address, engagement letter, prior-year
+records/handover pack, authorisations), with templates firm-customisable and items
+addable/removable per client.
+• The system shall equally support document-request templates by type of work, usable at any
+point in the client relationship - not only at onboarding. When a client engages the firm for a
+specific piece of work (for example VAT registration, a self-assessment return, an R&D
+claim, a company sale), a staff member selects the ready-made template for that work type
+and the system sends the client the corresponding document-request list through the same
+exchange flow, with the same per-item states, reminders and pipeline processing. Work-type
+templates are firm-customisable and ship with sensible defaults per sector.
+• The system shall send the client an invitation carrying both the app path and the magic-link
+path (11.6), presenting the checklist and letting the client upload against each item from any
+device, including camera capture with edge detection and multi-page scanning.
+• The system shall track per-item state (requested / received / verified / overdue) and shall show
+the firm a live view of each client’s onboarding progress (13.6).
+• The system shall send automatic reminders for outstanding items on a schedule the firm
+configures, stopping per item when it arrives; every reminder is logged (10.1).
+• The system shall route every uploaded item through the standard pipeline - classification
+(8.2), retention (9), sealing (10.3) - so an onboarding pack is evidence-grade from the moment
+it arrives.
+• The system shall let the firm upload on a client’s behalf, with provenance recording who
+uploaded.
+• The system shall support signature steps embedded in a checklist (for example the
+engagement letter generated from the firm’s template, sent, signed (11.8) and filed as part of
+onboarding).
+• [P2] Completed checklists shall feed absence-based flagging (8.3): an active client whose
+onboarding checklist was never completed is a standing flag.
+11.8 Electronic Signature & Client Approvals [P1]
+Haawks provides its own built-in electronic signature capability - simple electronic signatures (SES)
+with a sealed evidence package - rather than integrating a third-party signing service. Signatures are
+unmetered on every plan (14.2). The two headline uses are engagement letters (11.7) and client
+approvals of accounts and returns before filing - the most legally load-bearing documents a small firm
+handles, and today the most informally handled.
+• The system shall let a permitted user send any Smart Drive document for signature to one or
+more signers (client or internal), with signing order where multiple signers are required, an
+optional message, and a request expiry.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 29 of 53
+--- Page 30 ---
+• The system shall deliver signature requests through the Client Exchange (11.6): the signer
+verifies their email (OTP where policy requires; optional SMS strengthening [P2]), views the
+document (viewing is logged), and signs by click or drawn mark with an explicit statement of
+intent (“I agree to sign this document”).
+• The system shall generate, for every completed signature, an evidence package containing:
+the document hash before and after signing, the signer identity assertion (verified email, and
+phone where used), timestamp, IP address, user agent, the intent statement, and the full
+request-to-completion event chain - and shall seal the evidence package via 10.3.
+• The system shall stamp the final signed PDF with the signature representation and a unique
+reference resolving to the evidence package, and shall file the signed document and its
+evidence package in the client’s file under approvals & signatures, where they are protected
+by retention (9) and exportable in evidence packs (10.4).
+• The system shall support request expiry, decline (with reason), reminders, and cancellation by
+the sender - each logged (10.1).
+• The system shall implement signature levels as an extensible model: SES in [P1]; advanced
+and qualified signatures (AdES/QES) via a qualified trust service provider in [P3]; nothing in
+the design shall preclude them.
+• The system shall not present the capability as suitable for documents with special execution
+requirements (for example deeds requiring witnessing); the firm remains responsible for
+choosing an appropriate signature type, and in-product guidance shall say so plainly.
+11.9 Payment-Locked Deliverables
+A firm can attach a payment lock to a finished piece of work: the client sees that the deliverable exists
+but cannot open it until the linked invoice is paid. The document’s visible existence does the chasing,
+removing the awkward payment conversation.
+• [P1] The system shall let a permitted user mark a firm-created deliverable as locked-until-
+paid, linking it to an invoice reference, amount and currency.
+• [P1] The system shall show the locked deliverable on the Client Exchange with its name, the
+linked invoice reference and amount, and a clear message (for example “Your 2025 accounts
+are ready - pay invoice #214 (£450) to access”); the content itself shall not be previewable,
+downloadable or shareable while locked, on any surface including share links and email
+attachments.
+• [P1] Unlock is manual: the firm’s “Mark paid” unlocks the deliverable and notifies the client;
+an “unlock anyway” override (mandatory reason) exists, because firms need discretion for
+good clients and disputes.
+• [P1] The system shall always show the firm’s own staff the full content regardless of lock
+state - the lock exists only on the client side; every lock, view, unlock and override event is
+logged.
+• [P1] The system shall enforce, in the data model and not merely the interface, that client-
+uploaded documents and clients’ own source records can never be locked - only deliverables
+the firm itself created. This is a professional-conduct boundary (rules on withholding client
+property for unpaid fees), not a preference; in-product guidance shall state it plainly.
+• [P1] The payment-status model shall be one abstraction with three providers - manual (now),
+ledger-sync, native - so later providers slot in without rework.
+• [P2] Ledger-sync: the system shall auto-unlock a deliverable when the linked invoice’s status
+flips to paid in the firm’s connected accounting tool (6.9), with manual override for
+reconciliation lag.
+• [P2] Native: the system shall unlock instantly on confirmed in-exchange payment (15.6).
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 30 of 53
+--- Page 31 ---
+12. Communication - Chat, Email Workspace & Notifications
+12.1 Contacts & discovery [P3]
+• The system shall let users search and connect with verified professionals by name, profession
+or licence number, require an accepted connection request before messaging, support device-
+contact import, and support block/unblock and reporting - shipping with the multi-vertical
+network phase. In [P1]-[P2], chat participants are firm-internal colleagues and the firm’s own
+clients only.
+12.2 Personal & firm-client chat [P1]
+• The system shall support real-time 1-to-1 chat between staff, with delivery and read receipts.
+• The system shall support 1-to-1 firm-client chat, where the client side lives in the client app
+and threads are anchored to the client file - reachable from the client file, with the client
+identified consistently with 8.2 matching.
+• The system shall support sending images, PDFs, audio and documents, and sharing a Haawks
+link directly into chat; documents shared into any chat travel as Haawks share links - access-
+logged and payment-lock-aware - never as unmanaged copies.
+• The system shall support quoted replies, forwarding within the firm, delete-for-me/delete-for-
+all (within a window), starring, in-conversation keyword search, mute, and disappearing-
+message timers [P2].
+12.3 Group chat [P1 internal / P2 client groups]
+• The system shall support internal staff group creation with name, photo and description, and
+configurable size (default max 256).
+• The system shall support text, files, images and Haawks links in groups, plus @mentions.
+• The system shall show member list and roles, and support leave, mute, per-group notification
+preferences, and group keyword search.
+• The system shall support Group Admin controls: add/remove members, change name/photo,
+restrict who can send, promote/demote admins.
+• [P2] Client group chat and document-anchored comments on shared documents.
+12.4 Chat security & privacy [P1]
+• The system shall provide end-to-end encryption (E2EE) for chats, with a verifiable security
+code per conversation.
+• The system shall support locking the chat section with biometrics independently of the main
+app lock (client app).
+• The system shall log chat activity at the metadata level only (consistent with the privacy
+boundary); no Haawks role can read message content.
+12.5 Notifications [P1]
+• The system shall send push notifications for new messages and for verification, sharing,
+signature, lock and compliance events, with configurable sound, vibration and preview
+(show/hide content), and a Do Not Disturb schedule.
+• The system shall send transactional notifications - signature requests, payment-lock notices,
+document-request invitations and reminders, upload confirmations, staff invitations,
+verification outcomes, security alerts and billing events - by email from Haawks’s sending
+domain (firm-branded templates; dedicated transactional provider; SPF/DKIM configured
+properly) and by push in the client app.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 31 of 53
+--- Page 32 ---
+• The system shall record every material transactional communication - type, recipient,
+timestamp, delivery outcome - for audit and support (10.1).
+• Users shall manage notification preferences by channel and type; security- and billing-critical
+messages are always delivered.
+12.6 Email workspace (full inbox in Haawks) [P1]
+Staff read, draft, send and receive their email inside Haawks. Architecture rule, non-negotiable: Haawks
+is an email client over the provider’s API, operating the user’s existing mailbox (Microsoft Graph [P1];
+Gmail [P2]) - it never hosts mail, never issues addresses, never becomes the mail server. Spam filtering,
+deliverability and mailbox storage remain the provider’s; the mailbox stays intact and authoritative, so
+a firm that stops using Haawks loses nothing.
+• The system shall render the user’s mailbox in Haawks: inbox and standard folders, unread
+states, conversation threading, and near-real-time updates via change notifications.
+• The system shall support read, reply, reply-all, forward and compose; drafts shall persist to
+the mailbox via the provider API (so they also appear in Outlook/Gmail); sending is always
+send-as-self.
+• The system shall auto-link messages to client files: mail to/from a known client contact (8.2
+matching) appears in that client’s file as a thread.
+• Only client-linked messages and their attachments shall be captured, classified and sealed into
+Haawks storage (10.3); non-client mail renders live from the mailbox and is not permanently
+stored by Haawks - keeping the firm’s personal and irrelevant mail out of the evidence store
+by design.
+• The system shall let a user manually link or unlink a message/thread to a client where auto-
+matching is wrong or absent; link decisions are logged and feed matching accuracy.
+• The system shall support compose from a client file or document with the client’s address
+pre-filled; attachments default to sealed share links (11.4) - payment-lock-aware - with plain
+attachment as a firm-allowed fallback.
+• The system shall provide a firm-editable template library, shipping with two sets: records
+requests and deadline reminders.
+• Each staff member shall connect only their own mailbox via delegated OAuth, with a consent
+screen stating plainly: “Haawks works with your mailbox on your behalf: it reads your mail to
+show it to you and file client documents, and sends only when you press Send.”
+• Email content shall be processed within the firm’s regional data residency, never used to train
+external models, and covered by the same privacy boundary as documents (Section 4); send
+and client-link events are audited (10.1), mailbox reading itself at metadata level only.
+• Scope: shared mailboxes are [P3]; calendar, mail rules and signature management remain out
+of scope (22.3) - Outlook/Gmail remain the tools for those.
+• Performance: inbox load and message open shall match Outlook-on-the-web responsiveness
+(19), because staff will not tolerate a slower inbox.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 32 of 53
+--- Page 33 ---
+13. Firm Account, Onboarding & Team Management
+Haawks is bought and run by a firm, not by isolated individuals. This section specifies how a firm
+account is created, how its team is invited and provisioned, and how the firm administers its account
+day to day. Individual registration and verification (Section 5) still applies to every member of staff;
+this section sits above it.
+13.1 Firm account creation & the setup wizard [P1]
+• The system shall let a firm create a single firm account, capturing the firm’s legal name,
+trading name, registered address, sector/profession, primary Firm Admin and billing contact.
+• The system shall designate the creating user, or an invited colleague, as the Firm Admin who
+holds firm-level responsibilities (team, plan, billing and governance) under RBAC (Section
+4).
+• The system shall guide a new firm through the connect-first wizard in fixed order: firm profile
+→ accept terms (13.2) → connect mail/storage platform → connect accounting tool →
+optional cloud storage → backfill with live progress → completion summary (documents
+captured, clients created, sealed) → invite staff (13.3) → choose plan (Section 14).
+• Connector steps shall be skippable, with the cost of skipping shown and a persistent non-
+blocking dashboard prompt until at least one source is connected; skip and connect events are
+instrumented (Section 17).
+• The system shall never create accounts or set passwords on a firm’s behalf; each user sets
+their own credentials, and the Firm Admin only invites them.
+• The system shall record firm creation, onboarding milestones and Firm Admin assignment in
+the audit trail (Section 10).
+13.2 Terms, Data Processing Agreement & consents [P1]
+• The system shall present the Terms of Service, Acceptable Use Policy and the GDPR Article
+28 Data Processing Agreement to the Firm Admin, and shall require explicit acceptance
+before the firm account is activated.
+• The system shall record who accepted which version of each agreement and when, and shall
+retain that record in the audit trail as evidence of acceptance.
+• The system shall re-present updated terms for acceptance when they change materially, and
+shall keep the current and previously accepted versions available to the Firm Admin.
+• The system shall capture the firm’s data-processing choices during onboarding (data-
+residency region - UK [P1], UK/EU [P3] - and sub-processor acknowledgement), consistent
+with Section 18.
+13.3 Staff invitation, provisioning & verification [P1]
+• The system shall let a Firm Admin invite staff by email to join the firm, assigning each an
+initial role (Section 4).
+• The system shall require each invited staff member to complete their own registration and
+verification (Section 5) before gaining access to client documents; an invitation does not
+bypass verification.
+• The system shall support bulk invitation (multiple email entry or CSV upload) so a firm can
+onboard its whole team at once.
+• The system shall let a Firm Admin track each invitation’s status (invited / accepted /
+verification pending / active) and re-send or revoke a pending invitation.
+• The system shall let a Firm Admin assign and change a member’s role and permissions at any
+time, enforced server-side.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 33 of 53
+--- Page 34 ---
+• The system shall record every invitation, acceptance, role change and provisioning action in
+the audit trail.
+13.4 Seat management [P2 - with plan tiers]
+• The system shall track the number of seats the firm’s plan includes and the number currently
+assigned, showing seat usage to the Firm Admin.
+• The system shall warn a Firm Admin as the seat limit is approached and let them add seats
+(subject to billing) rather than failing abruptly.
+• The system shall let a Firm Admin reclaim a seat from a departed member without deleting
+that member’s filed documents, which remain under the firm’s retention rules.
+• [P1 has no seat mechanics - the single plan is unmetered on users.]
+13.5 Offboarding & leavers [P1]
+• The system shall let a Firm Admin deactivate a leaver’s access immediately, terminating
+active sessions, revoking the mailbox connection, and unlinking synced devices [P2], while
+preserving every document the leaver filed under the firm’s control.
+• The system shall transfer ownership or stewardship of a leaver’s folders, files and pending
+items (signature requests, locks) to the firm or a nominated member so that no records are
+orphaned.
+• The system shall never delete a leaver’s client documents in breach of retention or legal hold;
+a leaver’s personal account data is handled separately from the firm’s client records.
+• The system shall record deactivation, ownership transfer and access revocation in the audit
+trail.
+13.6 Firm administration dashboard & reporting [P1]
+• The system shall provide a Firm Admin dashboard showing the firm’s users and roles, storage
+usage, connector health (including broken/revoked connections, 6.2), and outstanding
+verifications and invitations.
+• The system shall surface the firm’s compliance posture in one place - retention reviews due,
+capture-log summary, externally shared links, and compliance-gap flags [P2].
+• The system shall provide the per-client document-status view - requested / received / signed /
+locked / paid / archived - as a read-only projection of document states from Sections 9 and 11,
+shown alongside the client’s Work Group task overview (13.8).
+• The system shall provide firm-level activity and usage reporting (uploads, captures, sharing,
+signatures, locks and audit-event volumes) scoped to that firm only, exportable in PDF and
+CSV/XLSX within the firm’s data-governance policy.
+13.7 In-app support & customer success [P1]
+• The system shall provide an in-app help centre and contextual guidance, and shall let any user
+raise a support request from within the product.
+• The system shall provide a support ticketing channel whose status is visible to the requester,
+routing firm-level issues to the Firm Admin where appropriate.
+• The system shall provide guided onboarding assistance - the setup checklist and import help
+(6.7, 6.8) - to get a firm productive quickly.
+• The system shall reflect the support level included in the firm’s plan [P2] and make the
+applicable level clear to the Firm Admin.
+• The system shall record support interactions at the metadata level in the audit trail, without
+exposing document or message content.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 34 of 53
+--- Page 35 ---
+13.8 Work Groups & Task Assignment [P1]
+Firms organise work by putting people, documents and communication around a client or a piece of
+work in one place. A Work Group is that place: a group with assigned members, its own chat, the
+relevant client file context, and tasks with owners, statuses and due dates. This makes Haawks the
+surface where the work is coordinated as well as where its evidence lives.
+• The system shall let a permitted user create a Work Group linked to a client (or a specific
+engagement/work type for that client), with a name, description and assigned members.
+• The system shall give each Work Group: a group chat (12.3), visibility of the linked client file
+(within each member’s permissions), the client’s relevant email threads (12.6), and the
+group’s task list.
+• The system shall let a permitted user create tasks within a group: title, description,
+assignee(s), due date, priority, and linked documents or checklist items (11.7); tasks may also
+be created directly from a document or an email (for example “review this”, “chase this
+item”).
+• The system shall track task status (to do / in progress / waiting on client / done) with the
+assignee updating status; “waiting on client” may link to an outstanding document-request
+item and clear automatically when the item arrives.
+• The system shall notify assignees on assignment, approaching due dates and overdue tasks
+(12.5), and shall show each user a “my tasks” view across all groups, and each Firm Admin a
+per-group and per-client task overview alongside the document-status view (13.6).
+• The system shall record task creation, assignment, status changes and completion in the audit
+trail (10.1) - so who was responsible for what, and when it was done, becomes part of the
+firm’s evidence.
+• [P2] Task-set templates per work type (creating a standard set of tasks when a work-type
+engagement starts); recurring task generation for cyclical work (for example quarterly VAT);
+workload views across staff.
+• Boundary note: Work Groups coordinate people and tasks around documents. Full practice-
+management capabilities - capacity planning, timesheets, billing workflows, ecosystem job
+automation - remain out of scope (22.3).
+13.9 Firm-level communications & notifications [P1]
+• The system shall send transactional communications to the relevant firm contacts by email,
+and in-app where appropriate, for key account events: welcome and onboarding, staff
+invitations, verification outcomes, security alerts and billing events (15.5).
+• The system shall let users manage their notification preferences consistent with 12.5, while
+ensuring security-critical and billing-critical messages are always delivered.
+• The system shall keep a record of material transactional communications sent - type,
+recipient, timestamp and delivery outcome - for audit and support purposes.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 35 of 53
+--- Page 36 ---
+14. Plans & Subscription Tiers
+[P1] ships one plan, priced per firm, unmetered on users and signatures, with a configurable free trial
+and per-firm price overrides. [P2] introduces the full tier structure. The security and compliance core
+(Section 18) is identical on every plan in every phase.
+14.1 Plan tiers [P2]
+Plan Intended firm What is included (high level)
+Starter Very small teams getting Core Smart Drive storage, a small number of seats,
+started the key cloud connectors, standard version history
+and email support.
+Professional Small regulated firms More seats and storage, the full connector set, the
+Private Vault, full version history, regulator evidence
+packs, blockchain-verified audit and priority support.
+Practice Established practices (up The highest seat and storage limits in the target
+to ~15 staff) range, all connectors and workflow integrations,
+advanced retention controls, higher evidence-pack
+volume and enhanced onboarding.
+Custom / Firm+ Firms at the upper edge Negotiated limits, integrations and onboarding within
+of the SME range the product’s SME scope (enterprise firms of 50+
+staff remain out of scope - 22.3).
+14.2 What varies by plan [P2]
+Capability Varies by plan?
+Number of user seats Yes
+Storage quota Yes
+Connectors & workflow integrations available Yes - some advanced connectors on
+higher tiers
+Private Vault (zero-knowledge) Available from a defined tier upward
+Version-history depth and retention Yes - never below retention
+minimums (9.1)
+Regulator evidence-pack volume Yes
+Blockchain-anchored audit verification & export Yes - core logging is always on;
+verification/export features scale by
+tier
+Electronic signatures (11.8) No - unlimited on every plan, in every
+phase. Never metered or capped:
+unlimited signing is a stated
+differentiator against per-envelope
+competitor pricing.
+Client Exchange, document requests & payment locks Available from a defined tier upward;
+volumes not metered.
+Support level and onboarding Yes
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 36 of 53
+--- Page 37 ---
+Capability Varies by plan?
+Security & compliance core (encryption, RBAC, audit No - identical on every plan
+logging, regional residency, Article 28 DPA)
+14.3 Plan selection & management
+• [P1] The system shall offer one plan with a time-limited free trial (System Admin-
+configurable), clear trial state (days remaining, what happens at expiry), and in-product
+upgrade to paid.
+• [P2] The system shall present available plans with limits, features and price in the firm’s
+billing currency so a Firm Admin can compare and choose; monthly and annual cycles;
+upgrade and downgrade with the effect clearly explained before confirmation and proration
+applied (15.3).
+• [P2] The system shall enforce plan limits (seats, storage, connectors, version-history depth,
+evidence-pack volume) and warn as limits approach rather than failing abruptly.
+• The system shall, when a limit is exceeded or a plan lapses, protect existing data and never
+delete files in breach of retention or legal hold; access may be restricted (for example to read-
+only) while compliant retention is preserved.
+• The system shall record plan selection, upgrade, downgrade, trial start/end and limit-related
+events in the audit trail.
+14.4 Plan configuration (System Admin)
+• [P1] The system shall let the System Admin configure trial length and per-firm pricing
+without code deployment.
+• [P2] The system shall let the System Admin define and maintain plans - names, prices, limits,
+included connectors and feature flags - without code deployment, run promotional pricing or
+sector bundles for defined periods, and map each plan’s entitlements to the limit-enforcement
+rules applied to firms.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 37 of 53
+--- Page 38 ---
+15. Payments & Billing (incl. Client-to-Firm Payments)
+This section covers two distinct money flows: the firm paying Haawks (15.1-15.5) and the firm’s clients
+paying the firm (15.6 [P2]). Payment-card data is never stored by Haawks; all card handling is
+performed by PCI-DSS-compliant providers, consistent with Section 18.
+15.1 Payment methods
+Method Phase Notes
+Card (Visa, Mastercard, [P1] Monthly subscription in GBP; processed and
+Apple Pay) via Stripe tokenised by Stripe; Haawks stores only a token and
+card metadata (type, last four digits, expiry), never
+the full number.
+Direct Debit - Bacs [P2] Mandate set up through the provider; suited to
+(GBP) monthly or annual recurring billing; annual billing
+cycles arrive with tiers.
+Direct Debit - SEPA [P3] For EU-resident firms, alongside EUR billing.
+(EUR)
+Bank transfer / invoice [P3] Annual or firm-level plans; invoice issued; access
+provisioned on agreed terms.
+15.2 Payment processing & security [P1]
+• The system shall process all payments through a PCI-DSS-compliant third-party payment
+provider, and shall never store full card numbers, CVV or raw bank credentials on Haawks
+systems.
+• The system shall capture payment details only through the provider’s secure, tokenised flow
+(hosted fields or redirect), so sensitive data never passes through or rests in Haawks.
+• The system shall support strong customer authentication (3-D Secure) where required by
+regulation.
+• The system shall store only the minimum billing metadata needed to manage the subscription
+(token reference, card type, last four digits, expiry, billing contact and address).
+• The system shall keep payment and billing data within the firm’s regional data residency
+where the provider allows.
+15.3 Billing, invoicing & lifecycle
+• [P1] The system shall support monthly billing and shall automatically charge the saved
+payment method on renewal; [P2] annual cycles with proration on plan/seat changes, shown
+before confirmation.
+• The system shall calculate and display applicable VAT and produce a compliant VAT
+invoice/receipt for every charge, downloadable by the Firm Admin and emailed at the time of
+charge (15.5).
+• The system shall handle failed or declined payments through a clear process ([P1] Stripe retry
+defaults with notification and a grace period; [P2] a full dunning schedule) before any change
+to access.
+• The system shall never delete or make unrecoverable any data held under retention or legal
+hold as a result of non-payment; a lapsed account becomes read-only while compliant
+retention is preserved.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 38 of 53
+--- Page 39 ---
+• The system shall support cancellation and refunds in line with the firm’s terms, and shall let a
+Firm Admin export the firm’s data on cancellation.
+• The system shall provide a billing dashboard showing the current plan, next charge date,
+payment method and full invoice/payment history.
+• The system shall record every billing event (charge, renewal, failure, refund, plan change,
+payment-method update, per-firm price change) in the audit trail.
+15.4 Roles & boundaries [P1]
+• The system shall restrict billing and plan management to the Firm Admin role; End User staff
+cannot view or change billing.
+• The system shall require the firm to enter and authorise its own payment details through the
+secure provider flow; Haawks staff and the System Admin never enter or handle a firm’s
+payment details on their behalf.
+Payment-data boundary
+Payment-card data is handled exclusively by the PCI-DSS-compliant payment provider. Haawks
+never stores card numbers or CVV, and never enters payment details on a firm’s behalf - the firm
+always authorises payment itself through the provider’s secure flow.
+15.5 Billing communications & invoice delivery [P1]
+• The system shall automatically deliver each VAT invoice and payment receipt to the firm’s
+billing contact by email at the time of charge, in addition to the billing dashboard, so the firm
+is not relied upon to retrieve it manually.
+• The system shall send proactive billing notifications for upcoming renewals, an approaching
+trial end, a payment method due to expire, and any successful or failed charge.
+• The system shall deliver failure/dunning communications on a defined schedule, telling the
+firm what has happened, what to do and by when, before any change to access.
+• The system shall let a firm nominate one or more billing-contact recipients distinct from the
+Firm Admin, and shall always deliver billing-critical messages regardless of other notification
+preferences.
+• The system shall record every billing communication sent - type, recipient, timestamp and
+delivery outcome - in the audit trail.
+15.6 Client-to-Firm Payments [P2]
+This capability lets a firm’s client pay the firm’s invoice directly on the Client Exchange, instantly
+unlocking a payment-locked deliverable (11.9). The money flows to the firm, not to Haawks, which
+makes Haawks a payments platform (Stripe Connect or the GoCardless partner model) rather than
+merely a merchant - a materially larger build and operational commitment than subscription billing.
+• The system shall let a client pay a locked deliverable’s linked invoice by card or Direct Debit
+on the Client Exchange (11.6), with funds settled to the firm’s own bank account via the
+payment platform; Haawks may take a platform fee per transaction.
+• The system shall onboard each firm to the payment platform under the provider’s own
+KYC/verification flow; Haawks never holds client funds and never handles card data (the
+15.2/15.4 boundary applies identically).
+• The system shall unlock the deliverable immediately on confirmed payment, record the
+payment event in the audit trail (10.1), and hand refunds and disputes to flows operated with
+the payment provider.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 39 of 53
+--- Page 40 ---
+• The system shall support a GoCardless Direct Debit mandate set up at engagement-letter
+signature (11.8), so signing the engagement letter and establishing the payment mandate are
+one client flow.
+• Financial-services regulatory scoping (payment institution / agent status per jurisdiction) shall
+be completed before this capability is committed to a release.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 40 of 53
+--- Page 41 ---
+16. System Admin - Functional Requirements
+The System Admin panel is operated by Haawks staff - always within the privacy boundary (no access
+to file contents, email content or chat content).
+16.1 Registration review & verification [P1]
+• The system shall provide a queue of pending verification requests, filterable by profession,
+date and status.
+• The system shall let an admin open a request and view submitted details and documents.
+• The system shall let an admin approve (triggering activation notifications), reject (with
+mandatory reason and a re-submission path), or place on hold and request more documents.
+• The system shall provide a pre-verification path for firms vetted outside the product, and
+manual registry lookup guidance (e.g. ICAEW/ACCA registers) for reviewers.
+• [P2] The system shall support auto-verification rules per profession where a registry API is
+available, scheduled periodic re-verification campaigns, and flags for accounts with expiring
+licences with proactive user notification.
+16.2 User & firm account management [P1]
+• The system shall let admins search/filter firms and accounts by profession, status, join date,
+region and activity.
+• The system shall let admins suspend/deactivate (with reason and notification), reinstate, and
+permanently delete accounts subject to retention/legal hold.
+• The system shall let admins send direct system messages to users.
+• The system shall maintain a complete audit trail of all account actions and support export
+(CSV/XLSX) within data-governance policy.
+16.3 Profession & form configuration [P2]
+• The system shall let admins add/edit/deprecate profession categories, their required fields and
+mandatory documents - without code deployment.
+• The system shall let admins mark fields mandatory/optional per profession, configure
+acceptable document types, and define verification SLA timelines.
+• The system shall let admins configure the sector folder templates, retention schedules,
+taxonomy and data models that drive Sections 8 and 9, and the checklist and email template
+defaults that drive 11.7 and 12.6.
+• [P1 ships accountancy fixed, with admin-editable defaults for templates, retention and
+checklists.]
+16.4 Storage governance
+• [P1] The system shall let admins configure a content-scanning policy (antivirus on upload
+before availability), maximum file size per upload by type, and platform retention maximums.
+• [P2] The system shall let admins set per-profession storage quotas and provide a platform-
+wide storage utilisation report by profession and tier.
+• [P2] The system shall let admins audit and revoke any publicly active shareable link, and
+configure the maximum permissible link expiry.
+16.5 Legal hold & governance [P1]
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 41 of 53
+--- Page 42 ---
+• The system shall let admins place a legal hold on a firm’s or client’s records, preventing
+deletion during an investigation (overriding retention/disposal per Section 9), and lift it - both
+logged.
+• The investigation view shall follow the rules in 10.6 (authorised administrators only; never
+revealing the review to its subject).
+• [P2] The system shall provide moderation tooling: review of user reports with actions (warn,
+suspend, ban), prohibited file types, aggregated content-blind chat governance metrics, and
+group dissolution in extreme, documented cases.
+16.6 Platform configuration & communication [P1]
+• The system shall support feature flags on all major capabilities to enable/disable features or
+run staged, firm-by-firm rollouts.
+• The system shall let admins manage transactional email/push templates and platform legal
+content versions (ToS, privacy, AUP, DPA).
+• The system shall let admins configure per-firm pricing (Section 14) without code deployment.
+• [P2] The system shall let admins publish system-wide announcements (banners/notifications)
+and maintain the registry of professions, regulatory bodies and integration endpoints.
+16.7 Reporting & analytics [P1]
+• The system shall provide a real-time platform dashboard over the instrumented events
+(Section 17): firms, users, pending verifications, storage utilisation, connector activation rate,
+capture volumes and feature usage - per firm and aggregate.
+• [P2] The system shall support scheduled automated report delivery and export in PDF and
+CSV.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 42 of 53
+--- Page 43 ---
+17. Analytics & Instrumentation [P1]
+Product analytics are wired from first release. The system shall emit events for at least the following,
+queryable per firm and aggregate (16.7):
+• Onboarding: signup started/completed; wizard step reached; connector consent
+viewed/granted/skipped per source; backfill started/completed with counts; completion-
+summary viewed.
+• Capture: documents captured per source per day; catalogued→captured conversions; review-
+queue additions and resolutions (single vs bulk); classification correction rate.
+• Usage: client files opened; searches; uploads; bulk imports; email workspace sessions,
+messages read/sent, client-link events; chat message counts; checklists sent/completed;
+signature requests sent/completed and time-to-sign; locks applied/unlocked; evidence packs
+generated; retention reviews actioned.
+• Client-side: invitations delivered/opened; app-install vs magic-link usage; per-item upload
+completion and time-to-complete; signature completion channel; [P2] payments
+initiated/completed.
+• Commercial: trial started/converted; payment failed; cancelled; [P2] plan changes.
+• Events carry firm id, actor role and surface (web/app/link) and contain no document, email or
+chat content.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 43 of 53
+--- Page 44 ---
+18. Security & Compliance Architecture
+Security is the product. These requirements are non-negotiable and must close before any regulated
+firm loads real client data.
+• [P1] All customer data in UK data residency; the architecture is region-configurable; [P3] EU
+residency ships with residency contractually committed in the DPA per region. All claims
+about exposure to non-domestic data-access laws remain accurate to the actual provider and
+hosting structure.
+• [P1] TLS 1.2+ in transit; server-side encryption at rest for all content and metadata, keys in
+cloud KMS. [P2] Client-side zero-knowledge encryption for the Private Vault.
+• [P1] Least-privilege RBAC server-side on every request; MFA for all users, enforceable by
+firm policy; malware scanning on every upload and capture before availability.
+• [P1] OAuth tokens and mailbox credentials encrypted at rest with revocation detection; Client
+Exchange and magic-link endpoints rate-limited, token-scoped, expiring, abuse-monitored;
+signature and lock state integrity-sealed.
+• [P1] Audit integrity per Section 10 (append-only, hash-chained, Merkle-batched, anchoring-
+ready); [P2] public-chain anchoring with only salted, non-reversible fingerprints ever leaving
+the platform.
+• [P1] Breach detection and reporting workflow supporting the 72-hour regulatory window;
+pre-signed GDPR Article 28 DPA at onboarding (UK GDPR [P1]; EU GDPR for EU firms
+[P3]).
+• [P1] Controls aligned with UK GDPR / DPA / DUAA 2025 and HMRC/AML; [P3]
+SRA/LOCS:23 and FCA SYSC 9.1/Consumer Duty/SMCR alignment for the respective
+verticals.
+• [P1] Independent penetration test before launch with critical/high findings closed; repeated on
+major architectural additions (Vault, payments, anchoring).
+• [P1] Encrypted, geographically redundant backups within the firm’s residency region; defined
+RPO/RTO with tested restores; documented business-continuity and disaster-recovery plan;
+guaranteed firm data export on demand and on exit; [P3] formalised continuity/escrow
+arrangement so records are recoverable even if the service is discontinued.
+18.1 Compliance mapping
+Framework Applies to Where Haawks addresses it
+UK GDPR / DPA / All firms Encryption, RBAC, audit trail, retention
+DUAA 2025 (EU GDPR with evidenced disposal, breach detection,
+[P3]) Article 28 DPA, regional residency.
+HMRC (MTD ITSA) / Accountancy Per-client + tax-year structure, 5-6yr
+AML 2017 [P1] retention, AML/KYC capture at
+onboarding, client approvals & signature
+evidence, evidence packs.
+SRA / LOCS:23 [P3] Legal Matter structure, ethical walls, retention,
+LOCS:23-aligned audit.
+FCA SYSC 9.1 / Financial advisory Evidence chain, vulnerable-customer flags,
+Consumer Duty / SMCR SMCR evidence pack.
+[P3]
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 44 of 53
+--- Page 45 ---
+19. Non-Functional Requirements
+Category Requirement
+Performance Preview and search results ~2 seconds for typical files; email
+workspace matches Outlook-on-the-web responsiveness; backfill, bulk
+import and pack generation in background with progress, never
+blocking the UI.
+Reliability Durable queues; checksum verification on every capture; retries with
+backoff; no silent data loss; per-connector and per-file status always
+visible.
+Availability Target 99.9% uptime for core storage and access; graceful degradation
+when any third-party API is unavailable (cached email state with
+banner; capture queues and resumes; anchoring queues durably [P2]).
+Scalability Architecture supports growth from tens to thousands of firms and
+millions of documents without re-platforming; connector framework
+generic so new connectors are configuration; anchoring cost scales with
+frequency, not volume [P2].
+Usability No staff retraining for core flows; all AI actions reviewable; client
+flows completable on a phone in under two minutes; WCAG 2.1 AA
+where applicable.
+Portability Web, client apps, staff apps [P2] and desktop agent [P2] share one
+backend and consistent behaviour.
+Data integrity Versioning; recycle bin with recovery window; tamper-evident audit;
+integrity digests (and anchors [P2]) on exports.
+Observability System-level logging, monitoring and alerting distinct from the user-
+facing audit trail; connector and anchoring health alerting to operations.
+Maintainability Sector layer (the 20%) cleanly separated from the shared platform (the
+80%) so verticals are added without destabilising the core.
+Service status & incident Public service-status page; proactive incident and maintenance
+communication notifications to Firm Admins; planned maintenance announced in
+advance.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 45 of 53
+--- Page 46 ---
+20. Conceptual Data Model
+A conceptual model to guide design - not a final schema. Phase tags mark entities that first appear after
+P1.
+Entity Key attributes Relationships
+Firm id, name, profession/sector, region, Has Users, ClientParties,
+plan/tier, verification state, retention config, Folders, Files, Connectors,
+policy, price config Subscription, AuditEvents.
+User id, firm_id, role, profession, verification Belongs to Firm; acts on
+status, MFA/biometric, mailbox connection, Files; participates in
+sessions Conversations; owns
+mailbox link.
+ClientParty id, firm_id, name, emails, phone, The organising unit; owns
+client_type, status (active/disengaged + the client file; receives
+date), source contact refs per connector invitations, requests,
+signatures, locks, chat and
+email threads; [P3] matters
+belong to a ClientParty.
+Matter [P3] id, client_id, matter_type, ethical-wall Legal vertical organising
+policy sub-unit; contains
+Folders/Files.
+Folder id, firm_id, client_id (or matter_id [P3]), Tree per client file; contains
+parent_id, template_type, period ref, Files.
+retention_class
+File id, folder_id, client_id, name, type, Has Versions,
+environment (SmartDrive / Vault [P2]), ProvenanceEnvelopes,
+version, checksum, source, ShareLinks,
+taxonomy_category, retention_class, SignatureRequests,
+disposal_date, hold_flag, lock_ref DeliverableLock (0..1),
+Classification, AuditEvents.
+CatalogueItem id, connector_id, source_path, Belongs to Connector;
+source_etag/version, state becomes a File on capture
+(catalogued/captured), checksum or backfill.
+ProvenanceEnvelope file_id, source_system, source_record_id, One or more per File;
+original_path, captured_at, sealed via 10.3.
+connector_version, digest, anchor_ref (null
+until [P2])
+Classification file_id, taxonomy_category, client match, Belongs to File; produced
+confidence, ai_or_human, corrections, flags by the classification service.
+[P2]
+RetentionRule id, scope, category, period, trigger, Applied to Folders/Files;
+max_expiry, disposal_workflow drives lifecycle and
+certificates.
+DeletionCertificate id, file identity, deleted_at, policy_ref, Produced on confirmed
+authoriser, digest, anchor_ref (null until disposal; sealed; pack-
+[P2]) exportable.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 46 of 53
+--- Page 47 ---
+Entity Key attributes Relationships
+Connector id, firm_id (or user_id for mailboxes), type, Feeds the capture pipeline;
+scopes, status, sync_state, last_event emits ConnectorEvents.
+ConnectorEvent id, connector_id, event_type (invoice_status Feeds payment locks and
+[P1]; filing, deadline [P2]), client_ref, absence flags [P2].
+payload metadata, occurred_at
+ComplianceFlag [P2] id, firm_id, client_id, flag_type, trigger Surfaced on the Firm
+event/gap, severity, state (open/resolved), Admin dashboard; audit-
+resolution logged.
+DocumentRequest / id, firm_id, client_id, template_type, Belongs to ClientParty;
+ChecklistItem item_type, state, reminder schedule fulfilled by Files.
+SignatureRequest / id, file_id, client_id, signer(s), order, state, Belongs to File and
+SignatureEvidence level (SES [P1] / AdES / QES [P3]), ClientParty; sealed; pack-
+evidence fields, digest, anchor_ref (null exportable.
+until [P2])
+DeliverableLock id, file_id, invoice_ref, amount, currency, Only on firm-created Files -
+state, unlock_source (manual [P1] / ledger- structurally never on client
+sync / native [P2]), override_reason uploads.
+PaymentTransaction id, firm_id, client_id, lock_ref, provider Client-to-firm payment
+[P2] (stripe_connect / gocardless), amount, fee, (15.6); unlocks
+status, provider refs DeliverableLock; audited.
+ShareLink id, file/folder_id, permission, expiry, Generates access
+password, access_count, revoked, AuditEvents; respects lock
+watermark_policy state.
+EmailThread / id, mailbox ref, thread ref, client_id Client-linked messages
+ClientMessage (nullable until linked), direction, captured produce captured Files +
+flag, template used metadata; unlinked threads
+are live references, content
+not stored.
+Conversation / id, type (staff 1:1 / staff group / firm-client / Content E2EE; metadata-
+Message (chat) client group [P2]), participants, E2EE keys, level audit only.
+metadata
+WorkGroup id, firm_id, client_id (or engagement ref), Has a group Conversation, a
+name, description, members, status task list, and linked client-
+(active/archived) file context (13.8);
+generates AuditEvents.
+Task id, group_id, title, description, assignee(s), Belongs to WorkGroup;
+due_date, priority, status (todo/in “waiting on client” may link
+progress/waiting on client/done), linked a DocumentRequest item
+file/checklist-item refs and auto-clear on receipt;
+generates AuditEvents; [P2]
+created from task-set
+templates or recurrence
+rules.
+ExchangeToken id, client_id, scope Grants client access via app
+(checklist/share/signature/lock/chat/payment or magic link; every use
+[P2]), expiry, otp_policy, usage log logged; rate-limited.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 47 of 53
+--- Page 48 ---
+Entity Key attributes Relationships
+Subscription / Invoice id, firm_id, plan/tier, billing_cycle, seats Belongs to Firm; generates
+[P2], limits, status, provider refs, currency, AuditEvents.
+VAT, charges
+Notification / id, firm_id, recipient, channel, type, status, Records transactional
+Communication timestamp messages.
+AuditEvent id, firm_id, actor, action, target, timestamp Append-only, hash-chained,
+UTC, device/IP, outcome, hash, prev_hash, Merkle-batched, anchored
+merkle_root_ref, ledger_anchor (null until [P2]; references any entity.
+[P2])
+MerkleRootRecord id, window, root digest, event count, proof One per time window;
+data, ledger_anchor (null until [P2]) retained for retroactive
+anchoring.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 48 of 53
+--- Page 49 ---
+21. Shared Platform vs Sector Layer
+80% of the platform is shared across all three sectors. The 20% that changes per sector is what makes
+the product feel built for each buyer. Build the shared platform first; add sector layers on the phase
+schedule.
+Capability Accountancy [P1] Legal [P3] Financial advisory
+[P3]
+Folder structure Client + tax year Per matter Client + product
+Workflow integration Xero [P1]; Clio / LEAP / DPS Intelliflo / Iress
+QuickBooks /
+FreeAgent / Sage /
+TaxCalc [P2]
+Specialist feature 1 MTD ITSA flow Ethical walls Vulnerable-customer
+flags
+Specialist feature 2 Receipt capture Court bundle assembly SMCR evidence pack
+Specialist feature 3 AML 5-yr retention Conflict-check lookup Audit-ready evidence
+chain
+Shared across all three (the 80%): regional domicile & residency, hybrid encryption + Vault [P2], MFA,
+granular RBAC, connectors & capture, content/semantic search, AI auto-structuring, retention engine,
+sealed audit & evidence packs, Article 28 DPA, breach detection, Client Exchange, onboarding &
+document requests, electronic signature, payment-locked deliverables, chat, the email workspace and
+client payments [P2].
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 49 of 53
+--- Page 50 ---
+22. Assumptions, Constraints & Out of Scope
+22.1 Assumptions
+• Firms keep their existing workflow tools; Haawks sits underneath as the storage and evidence
+layer.
+• Connectors use official provider APIs and OAuth; Haawks never stores third-party
+passwords.
+• Clients of firms will not reliably adopt a new app; every client flow is equally completable
+from a magic link.
+• Sector templates, retention schedules and regulatory specifics are Admin-configurable and
+reviewed against current regulation before each vertical launches.
+22.2 Constraints
+• Data residency in the firm’s selected region is mandatory (UK [P1]; UK/EU [P3]) and
+contractually committed in the DPA.
+• Connectors are strictly read-only against source systems, with exactly two deliberate write
+exceptions across all phases: mail draft/send through the user’s own mailbox (12.6) and
+payment creation through a payment provider (15.6 [P2]) - see 6.9.
+• Private Vault [P2] is zero-knowledge: server-side search, preview, AI and Office editing
+cannot apply to Vault contents; key/recovery handling must reflect this.
+• Admin oversight is limited to metadata, audit and governance - never file, email or chat
+content.
+• Honest claims per phase: no zero-knowledge claims before the Vault ships; no
+blockchain/independent-verification claims before anchoring ships; always “tamper-evident”,
+never “tamper-proof”.
+22.3 Out of scope (permanently, all phases)
+• Haawks is not a clinical records system, practice management platform or workflow tool, and
+does not replace the firm’s accounting, tax or legal software.
+• A full client portal: no client accounts, dashboards, folder browsing or client-side workflow.
+The Client Exchange (11.6) is deliberately the ceiling of client-facing functionality.
+• Full practice-management capability beyond Work Groups & Task Assignment (13.8): staff
+capacity planning, timesheets and time recording, billing/WIP workflows, and ecosystem job
+automation remain out of scope. Work Groups (chat + client context + tasks with assignees,
+statuses and due dates) are in scope [P1]; task-set templates and recurring tasks are [P2].
+Outbound integrations feeding document and task status into external practice-management
+tools remain [P3] scope.
+• Accounting data synchronisation (ledgers, individual transactions, bank feeds, trial balances,
+payroll data) - documents, contacts, invoice status and events only (6.9).
+• Third-party e-signature integration - electronic signature is built in-house (11.8).
+• Calendar, mail rules and signature management inside the email workspace - Outlook/Gmail
+remain the tools for those.
+• Customers outside the target regions and enterprise firms (50+ staff) for the plan horizon.
+• Account creation or password entry on a user’s behalf, and automated regulated professional
+advice.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 50 of 53
+--- Page 51 ---
+23. Glossary
+Term Meaning
+Smart Drive Everyday encrypted environment, server-indexed so search, preview,
+AI and integrations work.
+Private Vault [P2] Zero-knowledge environment; files encrypted client-side so even
+Haawks cannot read them.
+Capture Automatic ingestion of a document from any channel into the pipeline.
+Catalogued vs captured Catalogued: metadata indexed, file resident on the source. Captured:
+held in Haawks under retention, audit and encryption controls.
+Provenance envelope Sealed record of a captured document’s origin: source system, record
+id, original path, client, capture time, connector version.
+Read-only boundary Haawks never creates, modifies or deletes anything in a connected
+source system; two named exceptions: send-mail-as-user; payment
+creation [P2].
+Taxonomy Fixed classification set: identity/AML; engagement letters; source
+financial records; compliance outputs; filing evidence; client approvals
+& signatures; working papers; advice & correspondence; internal.
+Client file The single per-client view aggregating documents, email threads, chat,
+checklists, signatures and locks.
+Review queue Where low-confidence classifications wait for human confirmation;
+corrections teach the classifier.
+Backfill Bulk historical capture from a connected source, organising the firm’s
+existing archive automatically.
+Bulk archive import Drag-and-drop/ZIP ingestion of folder trees from storage no connector
+reaches.
+Retention class A rule defining how long a document is kept, its trigger and disposal
+handling.
+Deletion certificate Sealed record generated on confirmed disposal: what, when, which
+policy, authorised by whom.
+Legal hold Override preventing deletion/disposal during an investigation.
+Sealing [P1] Recording a record’s salted digest inside the append-only, hash-chained
+audit trail, covered by a Merkle root per time window.
+Blockchain anchoring Writing each Merkle root to a public EVM chain (Polygon) via an
+[P2] anchor-registry contract so integrity is verifiable independently of
+Haawks; only salted, non-reversible fingerprints on-chain; verification
+needs no wallet.
+Merkle root One fingerprint standing for a whole batch of events while still letting
+any single event be proven.
+Salting Adding a value before hashing so the fingerprint cannot be guessed
+back to the original - keeping it non-identifying.
+Evidence pack Exportable, integrity-verified bundle of documents and history for a
+regulator.
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 51 of 53
+--- Page 52 ---
+Term Meaning
+Client Exchange The limited client-facing surface: client app + magic links for uploads,
+viewing, signing, locked deliverables, chat and payment [P2]. Explicitly
+not a client portal.
+Magic link Tokenised, expiring URL giving a client access to a specific flow
+without an account, optionally gated by email OTP.
+Document request / Per-client list of required documents by client type, fulfilled through the
+checklist exchange, with per-item states and reminders.
+SES / AdES / QES Simple electronic signature (click/draw with sealed evidence) [P1];
+Advanced and Qualified signatures via a qualified trust service provider
+[P3].
+Signature evidence Document hashes before/after, identity assertion, timestamp, IP, user
+package agent, intent statement and full event chain for a completed signature.
+Payment lock Lock on a firm-created deliverable tying client access to an invoice;
+manual [P1], ledger-sync and native unlock [P2]; never applicable to
+client uploads.
+Email workspace Full mail client inside Haawks operating the user’s existing mailbox via
+the provider API; Haawks never hosts mail.
+Client-linked message An email matched to a client; only these are captured and sealed into
+storage.
+Connector event Metadata event from a source system (invoice status, filing, deadline) in
+one standard schema.
+Absence-based flag [P2] A compliance flag raised because an expected document is missing
+from storage, triggered by connector events; reports absence, never
+judges professional work.
+Intelligent Doc [P2] AI question-answering over a Smart Drive document with citations; no
+professional advice; never on Vault files.
+WOPI [P2] The protocol enabling in-browser Office editing of files stored in
+Haawks.
+E2EE End-to-end encryption - only conversation participants can read chat
+content.
+DUAA 2025 Data (Use and Access) Act 2025 - UK data legislation in force from
+February 2026.
+MTD ITSA Making Tax Digital for Income Tax Self Assessment - phased UK
+mandate from April 2026.
+Cross-device sync [P2] Keeping a user’s Haawks files consistent across signed-in devices in
+near real time, with offline mode.
+Version history Retained record of every prior version - author, time, source - viewable
+and restorable.
+PCI-DSS Card-data security standard; card handling by compliant providers,
+never Haawks.
+Work Group A group created around a client or piece of work: assigned members,
+group chat, linked client-file context and a task list (13.8).
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 52 of 53
+--- Page 53 ---
+Term Meaning
+Task A unit of work within a Work Group: assignee, due date, status (to do /
+in progress / waiting on client / done), optionally linked to documents
+or checklist items; fully audit-logged.
+Work-type template A ready-made document-request template for a specific kind of
+engagement (e.g. VAT registration, R&D claim), usable at any point in
+the client relationship (11.7).
+RBAC Role-based access control, enforced server-side on every request.
+Data escrow / exit [P3] Arrangement guaranteeing a firm can export and recover its records,
+including if the service is discontinued.
+End of Product Requirements Document - Haawks Decloud v7.0 (Full Project)
+Confidential. Prepared for the Haawks Decloud development team · July 2026
+Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 53 of 53

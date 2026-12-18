@@ -1,0 +1,24 @@
+.ws-bar-search { position: relative; }
+.ws-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  width: max(100%, min(360px, 85vw));
+  max-height: 55vh;
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid #e4dff2;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px #24174920;
+  text-align: left;
+  color: #25203d;
+  font-size: 14px;
+}
+.ws-suggestions [role=option], .ws-suggestions [role=status] { padding: 10px 12px; border-radius: 8px; }
+.ws-suggestions [role=option] { cursor: pointer; }
+.ws-suggestions [role=option]:is(:hover,[aria-selected=true]) { background: #f1ecff; color: #5733c7; }
+.ws-suggestions :is(strong,small) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-suggestions small { margin-top: 3px; color: #635e79; font-size: 13px; }
+@media (max-width: 700px) { .ws-suggestions { width: 100%; } }

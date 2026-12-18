@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "Phase 5 - Client File Integration",
+    "description": "Client-scoped dedicated client file + client-file detail with folders. Set {{base}} and a {{firm_admin_jwt}} / {{staff_jwt}} in variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/"
+  },
+  "variable": [
+    { "key": "base", "value": "http://localhost:8080" },
+    { "key": "firm_admin_jwt", "value": "" },
+    { "key": "staff_jwt", "value": "" },
+    { "key": "client_id", "value": "550e8400-e29b-41d4-a716-446655440000" },
+    { "key": "client_file_id", "value": "dddddddd-dddd-dddd-dddd-dddddddddddd" }
+  ],
+  "item": [
+    {
+      "name": "Get client dedicated file",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{firm_admin_jwt}}" }],
+        "url": { "raw": "{{base}}/api/v1/clients/{{client_id}}/file", "host": ["{{base}}"], "path": ["api", "v1", "clients", "{{client_id}}", "file"] }
+      },
+      "description": "Self-heals a missing dedicated file. 404 for unknown/foreign-tenant client, 403 for staff without a grant."
+    },
+    {
+      "name": "Get client file by id (with folders)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{firm_admin_jwt}}" }],
+        "url": { "raw": "{{base}}/api/v1/client-files/{{client_file_id}}", "host": ["{{base}}"], "path": ["api", "v1", "client-files", "{{client_file_id}}"] }
+      },
+      "description": "Returns ClientFileResponse including folders[]. 404 for invalid/foreign id."
+    },
+    {
+      "name": "Duplicate dedicated file (expect 409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{firm_admin_jwt}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clientId\": \"{{client_id}}\",\n  \"matterRef\": \"DEFAULT\",\n  \"name\": \"Second default file\"\n}"
+        },
+        "url": { "raw": "{{base}}/api/v1/client-files", "host": ["{{base}}"], "path": ["api", "v1", "client-files"] }
+      },
+      "description": "A client already has its DEFAULT file, so this must 409."
+    },
+    {
+      "name": "Create a matter file (expect 201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{firm_admin_jwt}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clientId\": \"{{client_id}}\",\n  \"matterRef\": \"MATTER-9\",\n  \"name\": \"Matter 9\"\n}"
+        },
+        "url": { "raw": "{{base}}/api/v1/client-files", "host": ["{{base}}"], "path": ["api", "v1", "client-files"] }
+      },
+      "description": "Non-default matter files are legal (multiple per client)."
+    },
+    {
+      "name": "Staff without grant (expect 403)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{staff_jwt}}" }],
+        "url": { "raw": "{{base}}/api/v1/clients/{{client_id}}/file", "host": ["{{base}}"], "path": ["api", "v1", "clients", "{{client_id}}", "file"] }
+      },
+      "description": "A STAFF account with no client-file grant on this file gets 403."
+    }
+  ]
+}

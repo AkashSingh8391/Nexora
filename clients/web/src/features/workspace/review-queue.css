@@ -1,0 +1,1034 @@
+/**
+ * Sprint 4 — Staff · Review and filing (Figma section 671:676).
+ *
+ * Frames: "Review Queue · Staff" (642:910), "Correct classification · Staff"
+ * (648:675), "Review and file · Staff" (666:675). Content-only — the sidebar
+ * and topbar come from Workspace.tsx, exactly like the staff dashboard.
+ */
+
+/* ── Page chrome (list + detail share it) ── */
+
+.rq-content {
+  padding: 30px 0 40px;
+}
+
+.rq-breadcrumb {
+  font-weight: 500;
+  font-size: 15px;
+  color: #696178;
+  margin: 0 0 10px;
+}
+
+.rq-title {
+  font-weight: 700;
+  font-size: 36px;
+  color: #26203b;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.rq-subtitle {
+  font-weight: 400;
+  font-size: 17px;
+  color: #696178;
+  margin: 10px 0 0;
+}
+
+.rq-card {
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 12px;
+  margin-top: 44px;
+  max-width: 1080px;
+}
+
+/* ── Queue list ── */
+
+.rq-list-title {
+  font-weight: 700;
+  font-size: 20px;
+  color: #26203b;
+  padding: 18px 20px 0;
+}
+
+.rq-cols {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.1fr) minmax(150px, 0.6fr) 110px minmax(180px, 1fr) 84px;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 20px 8px;
+}
+
+.rq-colhead {
+  font-weight: 700;
+  font-size: 14px;
+  color: #26203b;
+}
+
+.rq-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.1fr) minmax(150px, 0.6fr) 110px minmax(180px, 1fr) 84px;
+  gap: 12px;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px 0 10px;
+  margin: 4px 10px 0;
+  border: 1px solid #efeaf5;
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.rq-row:last-child {
+  padding-bottom: 0;
+}
+
+.rq-row-wrap {
+  padding: 6px 0 14px;
+}
+
+.rq-row:hover {
+  background: #f8f6fc;
+  border-color: #d9cef0;
+}
+
+.rq-row-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: #26203b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rq-row-cell {
+  font-weight: 400;
+  font-size: 15px;
+  color: #696178;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rq-row-view {
+  font-weight: 700;
+  font-size: 14px;
+  color: #26203b;
+  text-align: right;
+}
+
+/* ── Detail (correct classification / review and file) ── */
+
+.rq-doc-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 12px;
+  margin-top: 44px;
+  padding: 25px 22px;
+  max-width: 1080px;
+  min-height: 110px;
+}
+
+.rq-doc-chip {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: #e8f4ed;
+  color: #26764b;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rq-doc-name {
+  font-weight: 700;
+  font-size: 22px;
+  color: #26203b;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rq-doc-meta {
+  font-weight: 400;
+  font-size: 15px;
+  color: #696178;
+  margin: 6px 0 0;
+}
+
+.rq-details-card {
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 12px;
+  margin-top: 34px;
+  padding: 19px 24px 24px;
+  max-width: 1080px;
+}
+
+.rq-details-title {
+  font-weight: 700;
+  font-size: 22px;
+  color: #26203b;
+  margin: 0;
+}
+
+.rq-fields {
+  display: grid;
+  grid-template-columns: 340px 340px 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.rq-field-label {
+  font-weight: 400;
+  font-size: 15px;
+  color: #696178;
+}
+
+.rq-field-value {
+  font-weight: 700;
+  font-size: 20px;
+  color: #26203b;
+  margin-top: 10px;
+}
+
+.rq-detail-footer {
+  margin-top: 40px;
+}
+
+.rq-type-prompt {
+  font-weight: 700;
+  font-size: 18px;
+  color: #26203b;
+  margin: 0;
+}
+
+.rq-ready {
+  font-weight: 700;
+  font-size: 18px;
+  color: #0f6e4a;
+  margin: 0;
+}
+
+.rq-footnote {
+  font-weight: 400;
+  font-size: 16px;
+  color: #696178;
+  margin: 10px 0 0;
+}
+
+.rq-type-options {
+  display: flex;
+  gap: 18px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.rq-type-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  width: 210px;
+  padding: 0 20px;
+  background: #f0ebf8;
+  color: #604397;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.rq-type-btn:hover {
+  background: #e4ddf5;
+}
+
+.rq-type-btn-selected {
+  background: #6339f4;
+  color: #fff;
+}
+
+.rq-type-btn-selected:hover {
+  background: #552ed6;
+}
+
+/* ── Action row under the cards ── */
+
+.rq-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 34px;
+  max-width: 1080px;
+}
+
+.rq-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 20px;
+  background: #f0ebf8;
+  color: #604397;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rq-btn-ghost:hover {
+  background: #e4ddf5;
+}
+
+.rq-btn-file {
+  height: 38px;
+  min-width: 240px;
+}
+
+/* ── Empty / clear state ── */
+
+.rq-empty {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.rq-empty-title {
+  font-weight: 700;
+  font-size: 20px;
+  color: #26203b;
+  margin: 0;
+}
+
+.rq-empty-sub {
+  font-weight: 400;
+  font-size: 15px;
+  color: #696178;
+  margin: 8px 0 0;
+}
+
+/* ══ Phase 5 — the real worklist (filters + 8-wide rows + pager) ══ */
+
+.rq-filterbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: flex-end;
+  padding: 16px 20px;
+  border-bottom: 1px solid #efeaf5;
+}
+
+.rq-filter-search {
+  flex: 1 1 220px;
+}
+
+.rq-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 150px;
+}
+
+.rq-filter > span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8b849c;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.rq-filter select,
+.rq-filter input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid #e6e2ed;
+  border-radius: 8px;
+  background: #fff;
+  color: #26203b;
+  font: inherit;
+  font-size: 13px;
+}
+
+.rq-filter select:focus,
+.rq-filter input:focus {
+  outline: 2px solid #c7b8f5;
+  outline-offset: -1px;
+}
+
+.rq-filter-wide {
+  flex: 1 1 240px;
+}
+
+/* the 8-column wide worklist (vs. the legacy 5-col .rq-row) */
+.rq-table-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.rq-table-scroll > .rq-cols-wide,
+.rq-table-scroll > .rq-row-wrap {
+  box-sizing: border-box;
+  min-width: 1024px;
+}
+
+.rq-cols-wide {
+  grid-template-columns: minmax(150px, 1.3fr) minmax(100px, 0.7fr) 72px 75px 90px minmax(125px, 1fr) 90px 75px 65px;
+  /* the H4 checkbox gutter on the rows offsets the grid content 36px past
+     the .rq-row's own 20px left inset (20 + 10 margin + 10 padding) */
+  padding-left: 56px;
+}
+
+.rq-row-wide {
+  grid-template-columns: minmax(150px, 1.3fr) minmax(100px, 0.7fr) 72px 75px 90px minmax(125px, 1fr) 90px 75px 65px;
+}
+
+/* H4 — the per-row checkbox sits OUTSIDE the row grid (a checkbox nested in
+   the row <Link> would be invalid HTML and hijack the click); the row card
+   is the flex gutter + the link, which keeps every column aligned. */
+.rq-rowcard {
+  display: flex;
+  align-items: center;
+}
+
+.rq-rowcard .rq-row {
+  flex: 1;
+  min-width: 0;
+}
+
+.rq-row-check {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0 14px 0 4px;
+  accent-color: #6c4cf5;
+  cursor: pointer;
+}
+
+.rq-row-check:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+/* H4 — the bulk-assignment bar (selection pickers + submit + clear) */
+.rq-bulkbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 18px 20px 0;
+}
+
+.rq-bulkbar-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.rq-bulkbar-pickers .rq-filter {
+  min-width: 0;
+}
+
+.rq-bulkbar-pickers .rq-filter input {
+  width: 220px;
+}
+
+.rq-bulkbar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.rq-bulkbar-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #696178;
+  margin-right: 4px;
+}
+
+/* the last bulk call's per-document report (partial-failure display, §4) */
+.rq-bulkreport {
+  margin: 12px 20px 0;
+  padding: 12px 14px;
+  border: 1px solid #f3d9d9;
+  background: #fdf3f3;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #26203b;
+}
+
+.rq-bulkreport-ok {
+  border-color: #cfe8d5;
+  background: #f0faf3;
+}
+
+.rq-bulkreport-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.rq-bulkreport-list li {
+  margin: 4px 0;
+}
+
+.rq-row-reason {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* two confidence values in one cell (classification · matching) */
+.rq-confcell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rq-confval {
+  font-size: 13px;
+  color: #26203b;
+}
+
+.rq-confval-match {
+  color: #696178;
+}
+
+/* the paged footer */
+.rq-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid #efeaf5;
+}
+
+.rq-pager-btn {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid #e6e2ed;
+  background: #fff;
+  color: #604397;
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rq-pager-btn:hover:not(:disabled) {
+  background: #f0ebf8;
+}
+
+.rq-pager-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.rq-pager-meta {
+  font-size: 13px;
+  color: #696178;
+}
+
+.rq-list-error,
+.rq-list-loading {
+  padding: 28px 20px;
+  font-size: 14px;
+  color: #8b849c;
+}
+
+.rq-list-error {
+  color: #b3261e;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ══ Phase 5 — the detail screen (sections A–H + actions) ══ */
+
+.rq-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 1.1fr) minmax(360px, 1fr);
+  gap: 24px;
+  margin-top: 34px;
+  align-items: start;
+}
+
+.rq-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rq-detail-card {
+  margin-top: 0;
+  padding: 19px 22px 22px;
+}
+
+.rq-detail-card .rq-details-title {
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.rq-doc-card-inline {
+  margin-top: 0;
+  padding: 0 0 16px;
+  border-bottom: 1px solid #efeaf5;
+  gap: 14px;
+}
+
+.rq-doc-card-inline .rq-doc-name {
+  font-size: 18px;
+}
+
+.rq-panel-empty {
+  font-size: 14px;
+  color: #8b849c;
+  margin: 0;
+}
+
+.rq-panel-error {
+  font-size: 13px;
+  color: #b3261e;
+}
+
+.rq-kv {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+  margin: 0;
+}
+
+.rq-kv dd {
+  margin-top: 2px;
+}
+
+/* the preview viewers */
+.rq-preview-iframe {
+  width: 100%;
+  height: 420px;
+  border: 1px solid #e6e2ed;
+  border-radius: 8px;
+  background: #f6f4fa;
+}
+
+.rq-preview-imgwrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rq-preview-imgzoom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rq-preview-docx {
+  max-height: 420px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 8px;
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.rq-preview-xlsx {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid #e6e2ed;
+  border-radius: 8px;
+}
+
+.rq-preview-sheettabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid #e6e2ed;
+  background: #f8f6fc;
+  position: sticky;
+  top: 0;
+}
+
+.rq-preview-sheettabs button {
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: #696178;
+  cursor: pointer;
+}
+
+.rq-preview-sheettabs .rq-sheet-active {
+  background: #fff;
+  color: #26203b;
+  font-weight: 600;
+  border-bottom: 2px solid #6339f4;
+}
+
+.rq-ocr-text {
+  max-height: 260px;
+  overflow: auto;
+  background: #f8f6fc;
+  border: 1px solid #e6e2ed;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: #3a3350;
+  margin: 0;
+}
+
+/* confidence bars (F) */
+.rq-confbar {
+  flex: 1;
+  height: 8px;
+  background: #efeaf5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rq-confbar-fill {
+  height: 100%;
+  background: #6339f4;
+  border-radius: 999px;
+}
+
+/* history timeline (H) */
+.rq-history {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rq-history li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  border-bottom: 1px dashed #efeaf5;
+  padding-bottom: 8px;
+}
+
+.rq-history-action {
+  font-weight: 700;
+  font-size: 14px;
+  color: #26203b;
+}
+
+/* the action buttons cluster (right side of .rq-actions) */
+.rq-action-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rq-readonly-note {
+  font-size: 14px;
+  color: #8b849c;
+}
+
+/* the inline reject card */
+.rq-reject-card {
+  margin-top: 24px;
+}
+
+.rq-reject-confirm {
+  background: #fdecec;
+  color: #b3261e;
+  min-width: 180px;
+}
+
+.rq-reject-confirm:hover {
+  background: #f9d9d7;
+}
+
+/* the correction form */
+.rq-correct-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(160px, 1fr)) 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+/* ══ Phase 6 — staff correction + filing surface ══ */
+
+/* the metadata-correction editor */
+.rq-meta-reason {
+  margin-top: 14px;
+}
+
+.rq-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.rq-meta-field {
+  border: 1px solid #efeaf5;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fbfaff;
+}
+
+.rq-meta-field-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.rq-meta-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #696178;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.rq-meta-original {
+  font-size: 13px;
+  color: #8b849c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rq-meta-edit {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.rq-meta-input {
+  flex: 1;
+}
+
+.rq-meta-readonly {
+  font-size: 13px;
+  color: #8b849c;
+  margin: 0;
+}
+
+/* the correction-history trail (§7) */
+.rq-corrections {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.rq-corr-row {
+  border: 1px solid #efeaf5;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rq-corr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rq-corr-field {
+  font-size: 12px;
+  font-weight: 700;
+  color: #26203b;
+}
+
+.rq-corr-values {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.rq-corr-orig {
+  color: #b3261e;
+  text-decoration: line-through;
+  word-break: break-word;
+}
+
+.rq-corr-arrow {
+  color: #8b849c;
+}
+
+.rq-corr-new {
+  color: #0f6e4a;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.rq-corr-meta {
+  font-size: 12px;
+  color: #8b849c;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* the client-assignment panel (§4) */
+.rq-client-assign {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rq-client-search {
+  width: 100%;
+}
+
+.rq-client-assign-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.rq-filter-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8b849c;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+
+.rq-client-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: #26203b;
+  margin: 0;
+}
+
+.rq-client-pick {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.rq-client-pick .rq-filter,
+.rq-client-pick select {
+  flex: 1;
+}
+
+/* the filing-status panel (Phase 7 §8) */
+.rq-filing {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.rq-filing-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ══ Phase 5/6 — responsive ══ */
+
+@media (max-width: 1200px) {
+  .rq-cols-wide,
+  .rq-row-wide {
+    grid-template-columns: minmax(140px, 1.2fr) minmax(90px, 0.8fr) 68px 72px 82px minmax(110px, 1fr) 82px 70px 60px;
+  }
+
+  /* the checkbox gutter keeps its 36px width; the row's default insets
+     (10px margin + 20px padding) put the grid content at 30px → 36px */
+  .rq-cols-wide {
+    padding-left: 36px;
+  }
+
+  .rq-correct-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .rq-table-scroll > .rq-cols-wide,
+  .rq-table-scroll > .rq-row-wrap {
+    min-width: 0;
+  }
+
+  .rq-cols,
+  .rq-row {
+    grid-template-columns: minmax(140px, 1.2fr) minmax(120px, 0.7fr) 84px minmax(140px, 1fr) 64px;
+    gap: 8px;
+  }
+
+  .rq-cols-wide,
+  .rq-row-wide {
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+  }
+
+  .rq-row-wide {
+    padding: 10px;
+    margin: 4px 10px;
+  }
+
+  /* collapsed layout: the row's own insets shrink (10px margin + 10px
+     padding = 20px) → the gutter offset drops to 26px */
+  .rq-cols-wide {
+    padding-left: 26px;
+  }
+
+  .rq-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rq-correct-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rq-kv {
+    grid-template-columns: 1fr;
+  }
+
+  .rq-fields {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .rq-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rq-meta-grid,
+  .rq-client-assign-grid {
+    grid-template-columns: 1fr;
+  }
+}

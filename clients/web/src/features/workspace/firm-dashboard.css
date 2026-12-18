@@ -1,0 +1,3812 @@
+/* "Firm Workspace — Dashboard" (Figma 95:23) + review-queue dialogs
+   (195:795/802/809). Rendered inside the existing workspace shell, so the
+   sidebar/top bar come from WorkspaceShell; this covers the page content.
+   Palette: panel #fff r12 stroke #e6e2ed, text #211d36 (headings) /
+   #625e74 (muted), buttons #f2f1f6 r8 (14 w700 #423d51), primary #6338db. */
+
+/* ── Page head (title 32 w700; actions right) ──────────────────────── */
+.fd {
+  display: block;
+}
+.fd-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.fd-head h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #211d36;
+}
+.fd-head p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #625e74;
+}
+.fd-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+/* Staged-upload confirmation under the actions row (no backend storage yet —
+   object storage is a P2 item). Soft purple tint echoing the page accent. */
+.fd-upload-note {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #f0ebfc;
+  color: #4a2f8f;
+  font-size: 13px;
+  font-weight: 500;
+}
+/* Figma: #f2f1f6 r8 h38, 14 w700 #423d51 ("Firm settings"/"Create new"). */
+.fd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 8px;
+  background: #f2f1f6;
+  color: #423d51;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fd-btn:hover {
+  background: #e9e7f0;
+}
+.fd-btn-primary {
+  background: #6338db;
+  color: #fff;
+}
+.fd-btn-primary:hover:not(:disabled) {
+  background: #4f28d8;
+}
+/* Lavender secondary button (Figma 146:312 "Cancel"): #f2eff7 r9,
+   15 w700 #644698. */
+.fd-btn-lav {
+  height: 44px;
+  border-radius: 9px;
+  background: #f2eff7;
+  color: #644698;
+}
+.fd-btn-lav:hover:not(:disabled) {
+  background: #e9e4f3;
+}
+.fd-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ── Metric cards (Figma: 275x127 #fff r12, stroke #e6e2ed) ────────── */
+.fd-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.fd-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 127px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 12px;
+  text-align: left;
+  font-family: inherit;
+}
+/* The "Awaiting review" / "Pending signatures" cards open the Figma
+   dialogs — same visual card, cursor + hover affordance. */
+.fd-metric-link {
+  cursor: pointer;
+  transition: box-shadow 0.12s ease;
+}
+.fd-metric-link:hover {
+  box-shadow: 0 2px 10px rgba(33, 29, 54, 0.08);
+}
+.fd-metric-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px #f0ebff;
+}
+.fd-metric > span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #625e74;
+}
+.fd-metric strong {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #211d36;
+}
+.fd-metric small {
+  margin-top: auto;
+  font-size: 11px;
+  color: #625e74;
+}
+/* 33x33 #f2f2f5 r9 icon tile, top-right of each card. */
+.fd-metric-icon {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 9px;
+  background: #f2f2f5;
+}
+.fd-metric {
+  position: relative;
+}
+.fd-metric > .fd-metric-icon {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+}
+.fd-metric-icon img {
+  width: 17px;
+  height: 17px;
+}
+
+/* ── Inbox (Mailbox 237:680) + Reporting (237:808) page shells ────────
+   Title 34 w700 #282337, sub 16 w400 #625d70; full-width white cards
+   r12 stroke #e4e2eb (min-h 112), title 18 w700 #302a40, body 14 w400
+   #625d70, 220x38 buttons (primary #6338db, secondary #f2f1f6). */
+.fd-page-head {
+  margin-bottom: 24px;
+}
+.fd-page-head h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #282337;
+}
+.fd-page-head p {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #625d70;
+}
+.fd-listcard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 112px;
+  padding: 24px 28px;
+  background: #fff;
+  border: 1px solid #e4e2eb;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.fd-listcard:last-child {
+  margin-bottom: 0;
+}
+.fd-listcard-text {
+  min-width: 0;
+}
+.fd-listcard h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #302a40;
+}
+.fd-listcard p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #625d70;
+}
+.fd-listcard-btn {
+  flex-shrink: 0;
+  width: 220px;
+  padding: 0;
+}
+/* File-icon chip inside a list-card title (Clients page, live mode). */
+.fd-listcard h3 .fd-file-icon {
+  display: inline-flex;
+  vertical-align: -7px;
+  margin-right: 8px;
+}
+/* Muted count line above the live client-files list. */
+.fd-loading-note {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #625e74;
+}
+
+/* ── Two columns (Figma: 744 recent + 377 attention, 18 gap) ────────── */
+.fd-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.fd-panel {
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+}
+.fd-panel h2 {
+  margin: 0;
+  padding: 13px 19px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #211d36;
+  border-bottom: 1px solid #e6e2ed;
+}
+.fd-recent {
+  --fd-recent-columns: 28px minmax(0, 1.2fr) minmax(0, 1fr) minmax(112px, 0.75fr);
+}
+/* Recent documents table: header 14 w700 #625e74, rows separated by 1px
+   #e6e2ed hairlines; file icon 28x28 #f2f2f5 r8. */
+.fd-table-head {
+  display: grid;
+  grid-template-columns: var(--fd-recent-columns);
+  gap: 12px;
+  padding: 11px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #625e74;
+  border-bottom: 1px solid #e6e2ed;
+}
+.fd-table-row {
+  display: grid;
+  grid-template-columns: var(--fd-recent-columns);
+  gap: 12px;
+  align-items: center;
+  padding: 12px 18px;
+  font-size: 14px;
+  border-bottom: 1px solid #e6e2ed;
+}
+.fd-table-row > :not(.fd-file-icon) {
+  min-width: 0;
+}
+.fd-table-head span:last-child,
+.fd-table-row > span:last-child {
+  white-space: nowrap;
+}
+.fd-table-row:last-child {
+  border-bottom: none;
+}
+.fd-table-row b {
+  display: block;
+  min-width: 0;
+  font-weight: 700;
+  color: #211d36;
+}
+.fd-dashboard-document-link {
+  display: block;
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #211d36;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.fd-dashboard-document-link:hover {
+  color: #6338db;
+  text-decoration: underline;
+}
+.fd-table-row span:not(.fd-file-icon) {
+  color: #625e74;
+}
+.fd-table-client {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fd-media-results .fd-table-head,
+.fd-media-results .fd-table-row {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) minmax(110px, 0.8fr) minmax(60px, 0.45fr);
+}
+.fd-media-results .fd-media-file-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #211d36;
+  font-weight: 700;
+}
+.fd-media-results .fd-media-file-name {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fd-media-results .fd-media-file-name:hover {
+  color: #6338db;
+  text-decoration: underline;
+}
+.fd-media-results .fd-media-open-link {
+  display: block;
+  flex: 0 0 auto;
+  padding: 0;
+  border-top: 0;
+  white-space: nowrap;
+}
+.fd-media-client {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fd-media-dismiss {
+  flex: none;
+  margin-left: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.fd-media-action-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b42318;
+  font-size: 13px;
+}
+.fd-file-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #f2f2f5;
+}
+.fd-file-icon img {
+  width: 17px;
+  height: 17px;
+}
+.fd-empty-line {
+  margin: 0;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #625e74;
+}
+
+/* Firm Dashboard's live review queue: General Inbox uploads are visible
+   here while processing and remain linked to the staff decision screen. */
+.fd-dashboard-review {
+  --fd-dashboard-review-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) 140px;
+  margin-top: 18px;
+}
+.fd-dashboard-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 19px;
+  border-bottom: 1px solid #e6e2ed;
+}
+.fd-dashboard-review-head h2 {
+  padding: 0;
+  border: 0;
+}
+.fd-dashboard-review-head p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #625e74;
+}
+.fd-dashboard-review-head > a {
+  color: #6537a8;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.fd-dashboard-review-head > a:hover {
+  text-decoration: underline;
+}
+.fd-dashboard-review-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fd-dashboard-review-list li + li {
+  border-top: 1px solid #e6e2ed;
+}
+.fd-dashboard-review-columns {
+  display: grid;
+  grid-template-columns: var(--fd-dashboard-review-columns);
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px;
+  border-bottom: 1px solid #e6e2ed;
+  background: #faf9fc;
+  color: #625e74;
+  font-size: 12px;
+  font-weight: 700;
+}
+.fd-dashboard-review-list a {
+  display: grid;
+  grid-template-columns: var(--fd-dashboard-review-columns);
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  color: #625e74;
+  font-size: 13px;
+  text-decoration: none;
+}
+.fd-dashboard-review-list a:hover {
+  background: #faf9fc;
+}
+.fd-dashboard-review-name {
+  display: block;
+  max-width: 42ch;
+  min-width: 0;
+  overflow: hidden;
+  color: #211d36;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fd-dashboard-review-list a > span:nth-child(2) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fd-dashboard-review-state {
+  justify-self: end;
+  color: #6537a8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.fd-dashboard-review-col-status {
+  justify-self: end;
+  text-align: right;
+}
+@media (max-width: 620px) {
+  .fd-dashboard-review {
+    --fd-dashboard-review-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) max-content;
+  }
+  .fd-dashboard-review-columns,
+  .fd-dashboard-review-list a {
+    gap: 8px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+  .fd-dashboard-review-name { max-width: 28ch; }
+}
+
+/* Needs attention: rows 13 w700 title + 12px body, hairline dividers. */
+.fd-attention-row {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  border-bottom: 1px solid #e6e2ed;
+  background: #fff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fd-attention-row:last-of-type {
+  border-bottom: none;
+}
+.fd-attention-row:hover {
+  background: #faf9fc;
+}
+.fd-attention-row:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #e4dcf5;
+}
+.fd-attention-row b {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #211d36;
+}
+.fd-attention-row p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #625e74;
+}
+.fd-attention-link {
+  display: block;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6537a8;
+  text-decoration: none;
+  border-top: 1px solid #e6e2ed;
+}
+.fd-attention-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Dialog (Figma 195:795/802/809): opaque #120e24 page, white card
+   515x236 r14, stroke #d9d4e5. Title 24 w700 #31283d; body 14 w500;
+   #f0ebf8 buttons r8 (full-width action, 115px close), 14 w700 #604397. ── */
+.fd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(18, 14, 36, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.fd-modal {
+  background: #fff;
+  border: 1px solid #d9d4e5;
+  border-radius: 14px;
+  padding: 28px;
+}
+.fd-dialog {
+  width: 515px;
+  min-height: 236px;
+  box-sizing: border-box;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #d9d4e5;
+  border-radius: 14px;
+}
+.fd-dialog h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #31283d;
+}
+.fd-dialog p {
+  margin: 16px 0 24px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #31283d;
+}
+.fd-dialog-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: #f0ebf8;
+  color: #604397;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.fd-dialog-btn:hover {
+  background: #e8e0f3;
+}
+.fd-dialog-btn-full {
+  width: 100%;
+}
+.fd-dialog-btn-close {
+  width: 115px;
+  margin-top: 24px;
+}
+
+/* ── Rename document dialog (Figma 150:703–712) ───────────────────────
+   White 510×310 r14 card, #d9d4e5 stroke + 0 12 36 shadow. 26px title,
+   a "Current name:" line, a "New filename" label, a 44px lavender field
+   (bg #f5f2f9, #cfd1db 1.5px stroke, r8), and Cancel (#f2eff7) + a
+   purple "Save name" (#6946ae) button, 44px r9, right-aligned. */
+.fd-dialog-rename {
+  width: 510px;
+  max-width: 100%;
+  min-height: 310px;
+  box-sizing: border-box;
+  padding: 28px 29px;
+  background: #fff;
+  border: 1px solid #d9d4e5;
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(15, 9, 36, 0.26);
+}
+.fd-dialog-rename h3 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #302a43;
+}
+.fd-dialog-rename-current {
+  margin: 24px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #6c6179;
+}
+.fd-dialog-rename-label {
+  display: block;
+  margin-top: 56px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #302a43;
+}
+.fd-dialog-rename-input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 16px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1.5px solid #cfd1db;
+  border-radius: 8px;
+  background: #f5f2f9;
+  font-family: inherit;
+  font-size: 16px;
+  color: #302a43;
+  outline: none;
+}
+.fd-dialog-rename-input::placeholder {
+  color: #8b82a8;
+}
+.fd-dialog-rename-input:focus {
+  border-color: #6338db;
+  box-shadow: 0 0 0 3px rgba(99, 56, 219, 0.14);
+  background: #fff;
+}
+.fd-dialog-rename-error {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c0392b;
+}
+.fd-dialog-rename-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 70px;
+}
+/* Cancel: #f2eff7 r9, 44h, #634699 text (Figma 150:711). */
+.fd-dialog-rename-actions .fd-dialog-btn {
+  height: 44px;
+  min-width: 84px;
+}
+/* Save name: #6946ae r9, 44h, white text (Figma 150:709). */
+.fd-dialog-rename-save {
+  min-width: 112px;
+  background: #6946ae;
+  color: #fff;
+}
+.fd-dialog-rename-save:hover:not(:disabled) {
+  background: #5a3a95;
+}
+.fd-dialog-rename-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Confirm move to recycle bin (Figma 153:626) ─────────────────────────
+   White 505×300 r14 card, #d9d4e5 stroke + 0 12px 36px shadow. 24px title,
+   an 18px bold subject (the file name / count), two 16px body lines, and a
+   right-aligned Cancel (#f2eff7, #644699 text) + a deep-maroon "Move to
+   recycle bin" (#94334f), 44h r9. */
+.fd-dialog-recycle {
+  width: 505px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #d9d4e5;
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(15, 9, 36, 0.26);
+  outline: none;
+}
+.fd-dialog-recycle h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #302a43;
+}
+.fd-dialog-recycle-subject {
+  margin: 10px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #302a43;
+  overflow-wrap: anywhere;
+}
+.fd-dialog-recycle-line {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 500;
+  color: #302a43;
+}
+/* Action row: right-aligned, Cancel + the maroon confirm button (44h r9). */
+.fd-dialog-recycle-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.fd-dialog-recycle-actions .fd-dialog-btn {
+  height: 40px;
+  min-width: 84px;
+}
+/* Move to recycle bin: #94334f r9, 44h, white text (Figma 153:633). */
+.fd-dialog-recycle-confirm {
+  min-width: 174px;
+  height: 40px;
+  border: none;
+  border-radius: 9px;
+  background: #94334f;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fd-dialog-recycle-confirm:hover:not(:disabled) {
+  background: #7e2b42;
+}
+.fd-dialog-recycle-confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Create share link dialog (Figma 135:167 form / 135:207 success) ──
+   White 540w r14 card, #d9d4e5 stroke + 0 12px 36px shadow. 29px title,
+   16px sub, a lavender document-context chip, 46px white select/input
+   fields (#cfd1db 1.5px stroke, r8), right-aligned Cancel (#f2eff7) +
+   purple "Create link" (#6946ae). Success view swaps in a #f4f1f8 link
+   row with a Copy link button. */
+.fd-dialog-share {
+  width: 540px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 28px 31px;
+  background: #fff;
+  border: 1px solid #d9d4e5;
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(15, 9, 36, 0.26);
+}
+.fd-dialog-share h3 {
+  margin: 0;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #322b40;
+}
+.fd-dialog-share-sub {
+  margin: 16px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #696074;
+}
+.fd-dialog-share-sub-muted {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #70667a;
+}
+/* The shared document / folder name context chip (Figma 135:170). */
+.fd-dialog-share-context {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: #f4f0fb;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #322b40;
+}
+.fd-dialog-share-label {
+  display: block;
+  margin: 26px 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #322b40;
+}
+/* 46h white select (Figma 468:692 etc): purple label text + caret. */
+.fd-dialog-share-select {
+  width: 100%;
+  height: 46px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1.5px solid #cfd1db;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #604397;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%234a2f8f' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+/* 46h text input (password, Figma 468:700-style neutral field). */
+.fd-dialog-share-input {
+  width: 100%;
+  height: 46px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1.5px solid #cfd1db;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #322b40;
+  outline: none;
+}
+.fd-dialog-share-input::placeholder {
+  color: #8b82a8;
+}
+.fd-dialog-share-input:focus,
+.fd-dialog-share-select:focus {
+  border-color: #6338db;
+  box-shadow: 0 0 0 3px rgba(99, 56, 219, 0.14);
+}
+.fd-dialog-share-error {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c0392b;
+}
+/* Right-aligned action row (Figma 135:176 / 178). */
+.fd-dialog-share-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 28px;
+}
+/* Cancel: #f2eff7 r9, 46h, #59446f text. */
+.fd-dialog-share-actions .fd-dialog-btn {
+  min-width: 84px;
+  height: 46px;
+}
+/* Create link: #6946ae r9, 46h, white text. */
+.fd-dialog-share-create {
+  min-width: 111px;
+  height: 46px;
+  border: none;
+  border-radius: 9px;
+  background: #6946ae;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fd-dialog-share-create:hover:not(:disabled) {
+  background: #5a3a95;
+}
+.fd-dialog-share-create:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* Success view: the minted URL chip + Copy link button (Figma 135:211/216). */
+.fd-dialog-share-linkrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 10px 12px;
+  background: #f4f1f8;
+  border-radius: 9px;
+}
+.fd-dialog-share-url {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  color: #322b40;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Copy link: #6946ae r9, 46h, white. */
+.fd-dialog-share-copy {
+  flex: none;
+  height: 46px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 9px;
+  background: #6946ae;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fd-dialog-share-copy:hover {
+  background: #5a3a95;
+}
+
+/* ── Narrow screens ────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .fd-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fd-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fd-head {
+    flex-direction: column;
+  }
+}
+@media (max-width: 560px) {
+  .fd-metrics {
+    grid-template-columns: 1fr;
+  }
+  .fd-dialog {
+    width: 100%;
+  }
+}
+
+/* ── "New Client" form modal (Figma: full-width stacked fields) ─── */
+.fd-modal--new-client {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.fd-modal--new-client h3 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #211d36;
+}
+.fd-modal--new-client .fd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.fd-modal--new-client .fd-field span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #31283d;
+}
+.fd-modal--new-client .fd-field input,
+.fd-modal--new-client .fd-field select {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid #e0daf0;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #211d36;
+  outline: none;
+}
+.fd-modal--new-client .fd-field input::placeholder {
+  color: #8b82a8;
+}
+.fd-modal--new-client .fd-field input:focus,
+.fd-modal--new-client .fd-field select:focus {
+  border-color: #6338db;
+  box-shadow: 0 0 0 3px rgba(99, 56, 219, 0.12);
+}
+.fd-modal--new-client .fd-field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%234a2f8f' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+.fd-modal--new-client .fd-field select option {
+  background: #fff;
+  color: #211d36;
+}
+.fd-modal--new-client .fd-field-error {
+  font-size: 12px;
+  color: #c0392b;
+  font-style: normal;
+}
+.fd-new-client-hint {
+  margin: 0;
+  font-size: 13px;
+  color: #625e74;
+  text-align: center;
+}
+.fd-new-client-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+.fd-btn-create {
+  min-width: 130px;
+}
+
+/* ── Select files modal (Figma: dropzone + action row) ─────────── */
+.fd-modal--select-files {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.fd-modal--select-files h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #211d36;
+}
+.fd-select-files-context {
+  margin: -8px 0 0;
+  font-size: 14px;
+  color: #625e74;
+}
+.fd-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 140px;
+  padding: 24px;
+  border: 2px dashed #d4ccf0;
+  border-radius: 12px;
+  background: #f3efff;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+  text-align: center;
+}
+.fd-dropzone:hover,
+.fd-dropzone--active {
+  background: #ece5ff;
+  border-color: #b8a9f5;
+}
+.fd-dropzone-primary {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #31283d;
+}
+.fd-dropzone-secondary {
+  margin: 0;
+  font-size: 13px;
+  color: #7a7290;
+}
+
+/* ── "Ready to upload" step (Sprint 3 — Upload · Ready to upload) ── */
+.fd-modal--ready {
+  max-width: 520px;
+}
+/* Lavender file rows: name (bold, dark) over "Type · Size" (muted). */
+.fd-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.fd-file-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #f4f1f9;
+}
+.fd-file-meta {
+  min-width: 0;
+  flex: 1;
+}
+/* × button (top-right of each row) — deselects that file. */
+.fd-file-remove {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #625e74;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.fd-file-remove:hover {
+  background: #e6e1f7;
+  color: #211d36;
+}
+.fd-file-meta b {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #211d36;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fd-file-meta p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #625e74;
+}
+/* Inline "add more" dropzone under the file rows (dashed purple, + icon). */
+.fd-add-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 96px;
+  padding: 16px;
+  border: 2px dashed #d4ccf0;
+  border-radius: 12px;
+  background: #faf8ff;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+  text-align: center;
+}
+.fd-add-more:hover,
+.fd-add-more--active {
+  background: #f3efff;
+  border-color: #b8a9f5;
+}
+.fd-add-more-plus {
+  font-size: 22px;
+  font-weight: 400;
+  color: #6030c9;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+.fd-add-more-primary {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #6030c9;
+}
+.fd-add-more-secondary {
+  margin: 0;
+  font-size: 12px;
+  color: #7a7290;
+}
+/* Helper line above the action buttons. */
+.fd-ready-hint {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #31283d;
+}
+
+/* ── "Upload to" destination block (dashboard client + folder picker) ── */
+.fd-destination {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fd-destination-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #31283d;
+}
+.fd-destination select {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid #e0daf0;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  color: #211d36;
+  outline: none;
+  cursor: pointer;
+}
+.fd-destination select:focus {
+  border-color: #6338db;
+  box-shadow: 0 0 0 3px rgba(99, 56, 219, 0.12);
+}
+.fd-destination select:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.fd-destination-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ── Phase 1 · General Inbox Tray: the "General inbox" destination card
+   (replaces the client-file picker on firm-level surfaces) + per-file
+   progress on the uploading step. ── */
+.fd-inbox-dest {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #e0daf0;
+  border-radius: 8px;
+  background: #f7f5fc;
+}
+.fd-inbox-dest-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #6338db;
+}
+.fd-inbox-dest b {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #211d36;
+}
+.fd-inbox-dest p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #625d70;
+}
+/* Per-file "· NN%" on the uploading step (Phase 1). */
+.fd-file-progress-pct {
+  color: #6338db;
+  font-weight: 600;
+}
+/* One-line post-upload processing note on the complete step (Phase 1). */
+.fd-complete-note {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f0ebf8;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #302a43;
+}
+
+/* ── "Uploading" step (Sprint 3 — Upload · Uploading, Figma 146:303) ── */
+/* One full-width progress bar: track #e4dfee r4, fill #7652b9. */
+.fd-file-progress {
+  margin-top: 8px;
+}
+.fd-file-progress-track {
+  height: 8px;
+  border-radius: 4px;
+  background: #e4dfee;
+  overflow: hidden;
+}
+.fd-file-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: #7652b9;
+  transition: width 0.2s ease;
+}
+/* "Uploading… 64%" label below-left of the bar. */
+.fd-uploading-label {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #302a43;
+}
+/* The uploading-step "Preview connection loss" pill (Figma 494:845):
+   #f0ebf8 r8, 14 w700 #604397. */
+.fd-btn-preview {
+  height: 38px;
+  border-radius: 8px;
+  background: #f0ebf8;
+  color: #604397;
+}
+.fd-btn-preview:hover:not(:disabled) {
+  background: #e8e0f3;
+}
+/* Completed step: check tile + green "done" rows. */
+.fd-complete-check {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.fd-file-row--done {
+  background: #f3f0fb;
+}
+.fd-file-row--done .fd-file-meta p {
+  color: #2fbf8f;
+  font-weight: 600;
+}
+.fd-file-done {
+  flex-shrink: 0;
+  color: #2fbf8f;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ── Smart Drive page (Figma "Firm Workspace — Smart Drive" 52:119) ──
+   Page head (32 w700 #211d36 + 14 sub) comes from .fd-page-head; the
+   Recycle bin / Shared links / Upload files buttons align to the title
+   baseline on the right (.fd-page-head is a plain block, so scope flex
+   here rather than restyling every empty-state page). */
+/* Bottom-align the two blocks so Recycle bin / Shared links / Upload files
+   sit on the subtitle line ("Browse and search…"), not the big title. */
+.fd-sd .fd-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+/* The title block keeps its own width so the subtitle doesn't wrap under
+   the buttons on narrow viewports. */
+.fd-sd .fd-page-head > div:first-child {
+  min-width: 0;
+}
+/* The action row: Recycle bin → Shared links → Upload files, vertically
+   centered against the title (Figma 52:151/139:353/144:264). */
+.fd-sd .fd-head-actions {
+  align-items: center;
+  gap: 12px;
+}
+/* Recycle bin / Shared links (Figma 144:264 / 139:353): lavender
+   #f2eff7 r8, 13 w700 #614697. Overrides .fd-btn's default gray fill. */
+.fd-sd .fd-sd-btn {
+  background: #f2eff7;
+  color: #614697;
+}
+.fd-sd .fd-sd-btn:hover:not(:disabled) {
+  background: #e9e4f3;
+}
+/* Upload files (Figma 52:151): purple #6339f4 r8, 13 w700 white,
+   upload icon + label. */
+.fd-sd .fd-sd-upload {
+  gap: 8px;
+}
+.fd-sd .fd-sd-upload img {
+  width: 17px;
+  height: 17px;
+}
+
+/* Figma row: fixed-width search field (587) + "All sources" chip hugging
+   it (20px gap) …… "Browse clients" pushed to the right edge. */
+.fd-sd-search {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+/* Document search input (Figma 52:155): 587x41 white, 1.5px #e6e2ed
+   stroke, r8, 12px #625e74 text, 17px search icon at left 11px / text at
+   left 38px. Explicit width so it can never stretch to fill the row;
+   clamps to 100% only on narrow screens. */
+.fd-sd-search-input {
+  position: relative;
+  width: 587px;
+  max-width: 100%;
+  min-width: 260px;
+  flex: none;
+  height: 41px;
+}
+.fd-sd-search-input .fd-sd-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  width: 17px;
+  height: 17px;
+  pointer-events: none;
+}
+.fd-sd-search .fd-sd-search-input input[type="search"] {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0 14px 0 38px;
+  border: 1.5px solid #e6e2ed;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  color: #211d36;
+  outline: none;
+}
+.fd-sd-search-input input::placeholder {
+  color: #625e74;
+}
+.fd-sd-search-input input:focus {
+  border-color: #6338db;
+  box-shadow: 0 0 0 3px rgba(99, 56, 219, 0.12);
+}
+/* "All sources" filter chip (Figma 52:160): 86x24 #f0ebff r7, 11 w700
+   #6339f4 — a plain chip, no chevron. */
+.fd-sd-search select {
+  min-width: 128px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #d9d4e5;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #453565;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  appearance: auto;
+}
+/* "Browse clients" action (Figma 157:724): #f0ebf8 r8, 12 w700 #604397. */
+.fd-sd-browse {
+  margin-left: auto;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: #f0ebf8;
+  color: #604397;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.fd-sd-browse:hover {
+  background: #e8e0f3;
+}
+/* Section label ("Client folders"): 17 w700 #211d36, Figma 52:162. */
+.fd-sd-section-label {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #211d36;
+}
+/* Client-folder cards (Figma 52:163-177): white r11 stroke #e6e2ed,
+   67px, 34px lavender folder tile + 15 w700 #211d36 name. */
+.fd-sd-folders {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+/* Each card is a <Link> to /files/:cfId (the client-file page). Reset the
+   anchor's default underline/color so it reads as a card. */
+.fd-sd-folder-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 67px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid #e6e2ed;
+  border-radius: 11px;
+  background: #fff;
+  font-family: inherit;
+  text-decoration: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fd-sd-folder-card:hover {
+  background: #faf9fc;
+}
+.fd-sd-folder-card.is-selected {
+  border-color: #6338db;
+  box-shadow: 0 0 0 3px rgba(99, 56, 219, 0.14);
+}
+.fd-sd-folder-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #f0ebff;
+}
+.fd-sd-folder-tile img {
+  width: 17px;
+  height: 17px;
+}
+.fd-sd-folder-name {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #211d36;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Documents card (Figma 52:178): white r12 stroke #e6e2ed. */
+.fd-sd-docs-card {
+  padding: 14px 0 6px;
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.fd-sd-docs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px;
+  margin-bottom: 6px;
+}
+.fd-sd-docs-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #211d36;
+}
+/* "+ New folder" action on the Documents head (Figma 144:264-ish):
+   #f2eff7 r8, 12 w700 #614697. */
+.fd-sd-new-folder {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #f2eff7;
+  color: #614697;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fd-sd-new-folder:hover {
+  background: #e9e4f3;
+}
+/* Documents table (Figma 52:178-224): 14 w700 #625e74 head, hairline
+   dividers, 28px lavender doc-icon tile, 14 w700 #211d36 name + 14 #625e74
+   muted cells, inline text actions right-aligned. */
+.fd-sd-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.fd-sd-table thead th {
+  text-align: left;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #625e74;
+  border-top: 1px solid #e6e2ed;
+  border-bottom: 1px solid #e6e2ed;
+}
+/* Fixed proportions keep every column visible; the document name is the
+   flexible text column, while checkbox/star and action columns stay narrow. */
+.fd-sd-table.has-write th:nth-child(1) { width: 3%; }
+.fd-sd-table.has-write th:nth-child(2) { width: 33%; }
+.fd-sd-table.has-write th:nth-child(3) { width: 3%; }
+.fd-sd-table.has-write th:nth-child(4) { width: 19%; }
+.fd-sd-table.has-write th:nth-child(5) { width: 12%; }
+.fd-sd-table.has-write th:nth-child(6) { width: 9%; }
+.fd-sd-table.has-write th:nth-child(7) { width: 13%; }
+.fd-sd-table.has-write th:nth-child(8) { width: 8%; }
+.fd-sd-table.read-only th:nth-child(1) { width: 40%; }
+.fd-sd-table.read-only th:nth-child(2) { width: 22%; }
+.fd-sd-table.read-only th:nth-child(3) { width: 13%; }
+.fd-sd-table.read-only th:nth-child(4) { width: 9%; }
+.fd-sd-table.read-only th:nth-child(5) { width: 11%; }
+.fd-sd-table.read-only th:nth-child(6) { width: 5%; }
+.fd-sd-table tbody td {
+  padding: 12px 18px;
+  border-bottom: 1px solid #e6e2ed;
+}
+.fd-sd-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.fd-sd-table th.fd-sd-star-heading { width: 3%; }
+.fd-sd-table tbody td.fd-sd-star-cell {
+  min-width: 32px;
+  padding-right: 4px;
+  padding-left: 4px;
+  text-align: center;
+}
+.fd-sd-table tbody td.fd-sd-check {
+  min-width: 32px;
+  padding-right: 4px;
+  padding-left: 4px;
+  text-align: center;
+}
+/* First column: icon tile + name inline. */
+.fd-sd-doc-cell {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+.fd-sd-doc-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #f2eeff;
+}
+.fd-sd-doc-tile img {
+  width: 17px;
+  height: 17px;
+}
+/* The document name is the preview trigger (Figma 195:717 "Find a
+   document"): a plain text button inside the flex cell. */
+.fd-sd-doc-name {
+  flex: 1 1 0;
+  max-width: 42ch;
+  min-width: 0;
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-weight: 700;
+  color: #211d36;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fd-sd-doc-name:hover {
+  color: #6030c9;
+  text-decoration: underline;
+}
+/* Muted cells (Client / Source / Last updated). */
+.fd-sd-muted {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #625e74;
+}
+/* Inline row actions (Download / Move / History / …): small text links,
+   right-aligned, wrapping on narrow widths. */
+.fd-sd-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+.fd-sd-actions button {
+  border: none;
+  background: none;
+  padding: 0;
+  margin-left: 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6537a8;
+  cursor: pointer;
+}
+.fd-sd-actions button:first-child {
+  margin-left: 0;
+}
+.fd-sd-actions button:hover {
+  text-decoration: underline;
+}
+.fd-sd-actions .fd-sd-danger {
+  color: #d03b3b;
+}
+
+/* ── Per-row three-dot (⋯) actions menu (Figma 456:808 "More") ─────────
+   A 30px square ghost trigger at the row's right edge; the open menu is a
+   white r8 card, #e6e2ed stroke, 3px shadow, 320px min-width, items
+   32px tall with an 8px icon gutter. Danger items (Delete) tint red on
+   hover. */
+.fd-sd-kebab {
+  position: relative;
+  display: inline-flex;
+}
+.fd-sd-kebab-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: #625e74;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.fd-sd-kebab-trigger:hover {
+  background: #f0edf8;
+  color: #211d36;
+}
+.fd-sd-kebab-trigger[aria-expanded='true'] {
+  background: #f0edf8;
+  color: #211d36;
+}
+/* Rendered `position: fixed` at the trigger's viewport position (the docs
+   card's `overflow: hidden` would clip an in-flow menu); top/left come from
+   the inline style in DocRowMenu. */
+.fd-sd-kebab-menu {
+  position: fixed;
+  z-index: 40;
+  min-width: 190px;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 10px;
+  box-shadow:
+    0 1px 2px rgba(20, 12, 44, 0.06),
+    0 8px 24px rgba(20, 12, 44, 0.12);
+}
+/* Icon-guttered rows: a fixed 18px glyph column keeps every label
+   perfectly aligned, hover tints the whole row (glyph included). */
+.fd-sd-kebab-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #211d36;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fd-sd-kebab-item + .fd-sd-kebab-item {
+  margin-top: 2px;
+}
+.fd-sd-kebab-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: #625e74;
+}
+.fd-sd-kebab-item:hover {
+  background: #f0edf8;
+  color: #211d36;
+}
+.fd-sd-kebab-item:hover .fd-sd-kebab-glyph {
+  color: #6030c9;
+}
+/* Delete: danger tint on both glyph and label. */
+.fd-sd-kebab-item.is-danger {
+  color: #d03b3b;
+}
+.fd-sd-kebab-item.is-danger .fd-sd-kebab-glyph {
+  color: #d03b3b;
+}
+.fd-sd-kebab-item.is-danger:hover {
+  background: #fdecec;
+  color: #b32424;
+}
+.fd-sd-kebab-item.is-danger:hover .fd-sd-kebab-glyph {
+  color: #b32424;
+}
+/* Subtle divider between the read actions and the destructive one. */
+.fd-sd-kebab-item.is-danger {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #f0edf4;
+}
+/* Empty / loading row. */
+.fd-sd-empty {
+  padding: 28px 18px;
+  font-size: 14px;
+  color: #625e74;
+  text-align: center;
+}
+/* Folder tree under the table (collapsed by default view). */
+.fd-sd-folders-tree {
+  margin-top: 14px;
+  padding: 6px 18px 10px;
+  border-top: 1px solid #e6e2ed;
+}
+.fd-sd-folders-tree .fd-sd-section-label {
+  font-size: 12px;
+  color: #625e74;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+/* ── Smart Drive · narrow screens ────────────────────────────────── */
+@media (max-width: 900px) {
+  .fd-sd-folders {
+    grid-template-columns: 1fr;
+  }
+  .fd-sd-actions {
+    white-space: normal;
+  }
+  .fd-sd-actions button {
+    margin-left: 10px;
+  }
+}
+
+/* ── Recycle Bin (firm-level): sortable table header ─────────────────
+   Reuses the Smart Drive document-table shell (.fd-sd-docs-card /
+   .fd-sd-table); only the header's sort buttons and the action column
+   differ. */
+.fd-rb-table thead th {
+  padding: 10px 18px;
+}
+.fd-rb-table thead th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #625e74;
+  cursor: pointer;
+}
+.fd-rb-table thead th button:hover {
+  color: #211d36;
+}
+.fd-rb-arrow {
+  font-size: 12px;
+  color: #6339f4;
+}
+.fd-rb-arrow-idle {
+  color: #c8c4d4;
+}
+.fd-rb-table .fd-sd-actions button {
+  margin-left: 10px;
+}
+
+/* ── Smart Drive · Media trio (Figma "Smart Drive and media" 356:681 /
+   356:1410 / 356:2119) ─────────────────────────────────────────────────
+   Shared workspace shell: breadcrumb + 36px title + subtitle, the
+   List/Small grid/Large grid view chips, then either the video
+   thumbnail-card grid (3×336) or Photos/Audio file rows (white 95px
+   cards, r12). All Figma tokens: #f8f7fb canvas handled by .fd; chips
+   are #f0edfa r9 (active #4d2ea3 white); row cards are white r12 with
+   a #613de1 "Open preview" / #f0edfa "Upload …" 205×48 r9 action. */
+
+/* Breadcrumb line above the page title (Figma 356:682): 15 #645d76. */
+.fd-page-head .fd-media-crumb {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #645d76;
+}
+/* Figma media title is 36px / #241f39 — slightly larger than the shared
+   34px .fd-page-head h1. */
+.fd-media-page .fd-page-head h1 {
+  font-size: 36px;
+  color: #241f39;
+}
+.fd-media-page .fd-page-head p:last-child {
+  color: #514b61;
+}
+.fd-media-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.fd-media-upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+.fd-media-upload-button img,
+.fd-media-upload-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* View-toggle chip row (Figma 456:778 / 523:876). */
+.fd-media-views {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+.fd-media-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 4px 0 22px;
+}
+.fd-media-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fd-media-search input,
+.fd-media-sort select {
+  height: 38px;
+  box-sizing: border-box;
+  border: 1px solid #e2ddec;
+  border-radius: 9px;
+  background: #fff;
+  color: #382b52;
+  font: inherit;
+  font-size: 13px;
+}
+.fd-media-search input {
+  width: min(220px, 36vw);
+  padding: 0 11px;
+}
+.fd-media-sort {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #514b61;
+  font-size: 13px;
+}
+.fd-media-sort select { padding: 0 9px; }
+.fd-media-chip {
+  box-sizing: border-box;
+  padding: 10px 13px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: #f0edfa;
+  color: #382b52;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fd-media-chip[aria-selected='true'].is-active,
+.fd-media-chip.is-active {
+  background: #4d2ea3;
+  color: #fff;
+  border-color: #4d2ea3;
+}
+.fd-media-chip:focus-visible {
+  outline: 2px solid #8e75d4;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Video thumbnail card grid (Figma 456:790): 3-up 336px cards, white,
+   #e8e3f1 stroke, r13; 310×164 pastel thumbnail with a play mark. */
+.fd-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.fd-media-grid.is-large {
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+}
+.fd-media-card-link {
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fd-media-card-link:hover,
+.fd-media-card-link:focus-visible {
+  border-color: #9b82db;
+  box-shadow: 0 3px 12px rgb(56 43 82 / 10%);
+  outline: none;
+}
+.fd-media-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  background: #fff;
+  border: 1px solid #e8e3f1;
+  border-radius: 13px;
+}
+.fd-media-card-wrap {
+  position: relative;
+  min-width: 0;
+}
+.fd-media-card-actions {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+}
+.fd-media-thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 164px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #d9d0eb;
+  color: #6537a8;
+  font-size: 28px;
+}
+.fd-media-thumb img,
+.fd-media-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fd-media-thumb-audio {
+  flex-direction: column;
+  gap: 12px;
+}
+.fd-media-thumb-audio audio {
+  width: min(90%, 360px);
+}
+/* The Figma frames cycle three pastel fills across the three cards. */
+.fd-media-thumb-1 {
+  background: #e6e1ee;
+}
+.fd-media-thumb-2 {
+  background: #dcd5f3;
+}
+.fd-media-card-name {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: #34294b;
+  font-family: inherit;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fd-media-card-name:hover {
+  color: #6030c9;
+  text-decoration: underline;
+}
+.fd-media-card-meta {
+  margin: 0;
+  font-size: 12px;
+  color: #777083;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fd-media-no-results {
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #e8e3f1;
+  border-radius: 12px;
+  background: #fff;
+  color: #625e74;
+}
+
+/* Photos / Audio file rows (Figma 356:1414 / 2123): white 95px cards,
+   r12, name 19 w700 #241f39 / meta 15 #514b61, 205×48 r9 action on the
+   right (#613de1 "Open preview" or #f0edfa "Upload …"). */
+.fd-media-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.fd-media-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 95px;
+  box-sizing: border-box;
+  padding: 19px 24px;
+  background: #fff;
+  border-radius: 12px;
+}
+.fd-media-row-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #241f39;
+}
+.fd-media-row-meta {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: #514b61;
+}
+.fd-media-row-btn {
+  flex-shrink: 0;
+  width: 205px;
+  height: 48px;
+  border: none;
+  border-radius: 9px;
+  background: #613de1;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fd-media-row-btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: default;
+}
+/* The "Upload a file" row's lavender variant (Figma 356:1425). */
+.fd-media-row-btn-lavender {
+  background: #f0edfa;
+  color: #4f3987;
+}
+
+/* ── Smart Drive · Media · narrow screens ─────────────────────────── */
+@media (max-width: 900px) {
+  .fd-media-page-head {
+    align-items: flex-start;
+  }
+  .fd-media-row {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 0;
+  }
+  .fd-media-row-btn {
+    width: 100%;
+  }
+}
+@media (max-width: 620px) {
+  .fd-media-page-head {
+    flex-direction: column;
+  }
+  .fd-media-upload-button {
+    width: 100%;
+  }
+  .fd-media-tools {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .fd-media-search {
+    flex: 1;
+  }
+  .fd-media-search input {
+    width: 100%;
+  }
+  .fd-media-grid.is-large {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Smart Drive · document preview workspace ───────────────────────── */
+.fd-preview-icon {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+.fd-preview-icon-button {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  border: 1px solid #e6e2ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #514b61;
+  cursor: pointer;
+}
+.fd-preview-icon-button:hover { background: #f5f2fa; color: #4d2ea3; }
+.fd-preview-sidebar { width: 384px; }
+.fd-preview-tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid #e6e2ed;
+  background: #fff;
+}
+.fd-preview-tab {
+  position: relative;
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: #6e687a;
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fd-preview-tab .fd-preview-icon { width: 15px; height: 15px; }
+.fd-preview-tab.is-active { color: #4d2ea3; font-weight: 600; }
+.fd-preview-tab.is-active::after {
+  position: absolute;
+  right: 8px;
+  bottom: 0;
+  left: 8px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: #613de1;
+  content: '';
+}
+.fd-preview-document-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #e6e2ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #34294b;
+  font-size: 13px;
+  font-weight: 600;
+}
+.fd-preview-document-title > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fd-preview-immersive { background: #111827; }
+.fd-preview-exit-fullscreen {
+  position: fixed;
+  z-index: 2;
+  top: 14px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 9px;
+  background: rgb(17 24 39 / 88%);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .fd-preview-sidebar { width: 320px; }
+}
+@media (max-width: 620px) {
+  .fd-preview-sidebar { width: min(100vw, 360px); }
+  .fd-preview-tab { padding: 0 8px; }
+}
+
+/* ── Smart Drive drill-down (Figma 131:68 / 132:112) ─────────────────────
+   Back link + "Documents in root" / "Folders" cards and the flat
+   document + folder rows that replace the recursive folder tree. */
+
+/* Back link (Figma 131:69 / 132:113 "← Smith Ltd folders"): 14 w700
+   #6749a8 ghost button, small rounded hit-area. */
+.fd-sd-drill-back {
+  margin-bottom: 12px;
+}
+.fd-sd-drill-back button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background: #f0edf8;
+  color: #6749a8;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fd-sd-drill-back button:hover {
+  background: #e9e2f6;
+  color: #4d2ea3;
+}
+
+/* Flat row container inside a docs card (both the 132:112 document list
+   and the 131:68 folder list). */
+.fd-sd-drillrows {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+.fd-sd-folder-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #eeeaf2;
+  color: #332451;
+  text-decoration: none;
+}
+.fd-sd-folder-link:hover { background: #f8f5fc; }
+.fd-sd-folder-link .fd-sd-muted { margin-left: auto; }
+
+/* Document row (Figma 132:127): small lavender format tile + name, a
+   "Preview →" purple link, and the ⋯ actions menu right-aligned. */
+.fd-sd-drillrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  border-bottom: 1px solid #eeeaf2;
+}
+.fd-sd-drillrow:last-child {
+  border-bottom: none;
+}
+.fd-sd-drillrow-tile {
+  flex: none;
+  width: 40px;
+  height: 33px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #efebf8;
+  color: #624a90;
+  font-size: 10px;
+  font-weight: 700;
+}
+.fd-sd-drillrow-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+/* The name is the preview trigger. */
+.fd-sd-drillrow-name {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #211d36;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fd-sd-drillrow-name:hover {
+  color: #6030c9;
+  text-decoration: underline;
+}
+.fd-sd-drillrow-meta {
+  margin: 0;
+  font-size: 12px;
+  color: #625e74;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fd-sd-drillrow-preview {
+  flex: none;
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6949aa;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fd-sd-drillrow-preview:hover {
+  text-decoration: underline;
+}
+.fd-sd-drillrow-actions {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Folder row (Figma 131:86): folder tile + name / path, a document count,
+   and an "Open folder →" link that drills in. Whole row is a button. */
+.fd-sd-folderrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-bottom: 1px solid #eeeaf2;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fd-sd-folderrow:last-child {
+  border-bottom: none;
+}
+.fd-sd-folderrow:hover {
+  background: #f8f6fb;
+}
+.fd-sd-folderrow-tile {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.fd-sd-folderrow-tile img {
+  width: 24px;
+  height: 24px;
+}
+.fd-sd-folderrow-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fd-sd-folderrow-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #211d36;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fd-sd-folderrow-path {
+  font-size: 12px;
+  color: #625e74;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fd-sd-folderrow-count {
+  flex: none;
+  font-size: 13px;
+  color: #61586d;
+  white-space: nowrap;
+}
+/* Drive v2: small Share shortcut between the doc count and "Open folder".
+   Nested inside the row <button>, so rendered as a role=button span — the
+   styles make it read as a quiet link, highlighted on hover of itself. */
+.fd-sd-folderrow-share {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #61586d;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s;
+}
+.fd-sd-folderrow-share:hover {
+  background: #efeaf6;
+  color: #6743a8;
+}
+.fd-sd-folderrow-open {
+  flex: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6743a8;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fd-sd-folderrow:hover .fd-sd-folderrow-open {
+  text-decoration: underline;
+}
+
+/* ── Folder drag-and-drop move (Smart Drive "Folders" card) ────────────────
+   The row is a <div> (buttons don't drag reliably in some browsers): the
+   name/tile cluster + "Open folder" stay the click-to-open targets; the
+   whole row is the drag source AND the drop target. */
+.fd-sd-folderrow-nameclick {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: grab;
+}
+.fd-sd-folderrow-nameclick:focus-visible {
+  outline: 2px solid #6338db;
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+/* The dragged row itself: lifted, dimmed, "grabbing" cursor. */
+.fd-sd-folderrow.is-dragging {
+  opacity: 0.45;
+  background: #f4f0fb;
+}
+.fd-sd-folderrow.is-dragging .fd-sd-folderrow-nameclick {
+  cursor: grabbing;
+}
+/* A VALID drop destination: lavender ring + tint. */
+.fd-sd-folderrow.is-drop-target {
+  background: #f0ebfa;
+  box-shadow: inset 0 0 0 2px #6743a8;
+  border-radius: 6px;
+}
+/* A PROHIBITED destination (itself / descendant): maroon ring + tint. */
+.fd-sd-folderrow.is-drop-invalid {
+  background: #f9edf1;
+  box-shadow: inset 0 0 0 2px #94334f;
+  border-radius: 6px;
+  cursor: not-allowed;
+}
+/* The "move to root" drop zone, shown only mid-drag. */
+.fd-sd-rootdrop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  border: 2px dashed #b9a6e8;
+  border-radius: 8px;
+  background: #fbf9fe;
+  color: #6743a8;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+.fd-sd-rootdrop.is-active {
+  border-color: #6338db;
+  background: #f0ebfa;
+}
+
+/* ── "Move folder?" confirm dialog ─────────────────────────────────────────
+   White 505w r14 card (same surface as the recycle-bin confirm): a 24px
+   title, an 18px bold "from → to" subject, a 16px helper line, and a
+   right-aligned Cancel (#f2eff7) + purple "Move folder" (#6946ae) button
+   row. Errors render inline in maroon. */
+.fd-dialog-move {
+  width: 505px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 28px 27px;
+  background: #fff;
+  border: 1px solid #d9d4e5;
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(15, 9, 36, 0.26);
+  outline: none;
+}
+.fd-dialog-move h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #302a43;
+}
+.fd-dialog-move-subject {
+  margin: 18px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #302a43;
+  overflow-wrap: anywhere;
+}
+.fd-dialog-move-arrow {
+  color: #6743a8;
+  font-weight: 700;
+  padding: 0 6px;
+}
+.fd-dialog-move-line {
+  margin: 14px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #6c6179;
+}
+.fd-dialog-move-error {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c0392b;
+}
+/* Action row: right-aligned, Cancel + purple confirm (44h r9, like the
+   other firm dialogs). */
+.fd-dialog-move-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 30px;
+}
+.fd-dialog-move-actions .fd-dialog-btn {
+  height: 44px;
+  min-width: 84px;
+}
+.fd-dialog-move-confirm {
+  min-width: 132px;
+  height: 44px;
+  border: none;
+  border-radius: 9px;
+  background: #6946ae;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fd-dialog-move-confirm:hover:not(:disabled) {
+  background: #5a3a95;
+}
+.fd-dialog-move-confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Two drill-down cards stack with a small gap. */
+.fd-sd-docs-card + .fd-sd-docs-card {
+  margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .fd-sd-drillrow,
+  .fd-sd-folderrow {
+    flex-wrap: wrap;
+  }
+  .fd-sd-folderrow-count {
+    width: 100%;
+    order: 5;
+  }
+}
+
+/* ── Drive v2 (V28): status strip, sort/view toolbar, bulk bar, grid, drop ── */
+
+/* Toolbar row (sort / starred / view toggle) sits right of the card head. */
+.fd-sd-docs-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* §7.2 status strip: a row of filter pills, each carrying a live count. */
+.fd-sd-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fd-sd-status-pill {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #61586d;
+  background: #ffffff;
+}
+.fd-sd-status-pill:hover {
+  border-color: #6743a8;
+  color: #6743a8;
+}
+.fd-sd-status-pill.is-on {
+  background: #6743a8;
+  border-color: #6743a8;
+  color: #ffffff;
+}
+
+/* Sort / starred / view controls. */
+.fd-sd-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.fd-sd-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #61586d;
+  cursor: pointer;
+}
+.fd-sd-tool select {
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 600;
+  color: #61586d;
+  cursor: pointer;
+  max-width: 70px;
+}
+.fd-sd-tool.is-on {
+  border-color: #6743a8;
+  color: #6743a8;
+}
+.fd-sd-view-toggle {
+  display: inline-flex;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.fd-sd-view-toggle .fd-sd-tool {
+  border: 0;
+}
+
+/* The per-row status cell (a select for writers, a badge for readers). */
+.fd-sd-status-select {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  color: #61586d;
+  padding: 2px 6px;
+}
+
+/* Star toggle next to the document name / tile. */
+.fd-sd-star {
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1;
+  color: #9b93a8;
+  cursor: pointer;
+  padding: 0 2px;
+  vertical-align: middle;
+}
+.fd-sd-star:hover {
+  color: #d9a514;
+}
+.fd-sd-star.is-on {
+  color: #d9a514;
+}
+
+/* Bulk bar — appears above the table when a selection is active. */
+.fd-sd-bulkbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: #f4f0fa;
+  border: 1px solid #d9cdf2;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin: 8px 0;
+  font-size: 12px;
+  color: #4a3f5a;
+}
+.fd-sd-bulkbtn {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  color: #61586d;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.fd-sd-bulkbtn:hover:not(:disabled) {
+  border-color: #6743a8;
+  color: #6743a8;
+}
+.fd-sd-bulkbtn.is-danger:hover:not(:disabled) {
+  border-color: #d24f4f;
+  color: #d24f4f;
+}
+.fd-sd-bulkbtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.fd-sd-bulk-status {
+  margin-left: auto;
+  font-weight: 600;
+}
+.fd-sd-bulk-status.is-err {
+  color: #d24f4f;
+}
+
+/* Bulk-selection checkbox column + selected-row highlight. */
+.fd-sd-check {
+  width: 26px;
+  padding: 0 4px;
+}
+.fd-sd-check input {
+  accent-color: #6743a8;
+}
+tr.is-selected td {
+  background: #f7f4fc;
+}
+
+/* Grid view: tiles with a star, status badge and selection tick. */
+.fd-sd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  padding: 10px 2px;
+}
+.fd-sd-tile {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: grab;
+}
+.fd-sd-tile:hover {
+  border-color: #d9cdf2;
+}
+.fd-sd-tile.is-selected {
+  border-color: #6743a8;
+  box-shadow: 0 0 0 2px #efe9fb;
+}
+.fd-sd-tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.fd-sd-tile-top input {
+  accent-color: #6743a8;
+}
+.fd-sd-tile-star {
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  color: #9b93a8;
+  cursor: pointer;
+}
+.fd-sd-tile-star.is-on {
+  color: #d9a514;
+}
+.fd-sd-tile-name {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #241f2e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fd-sd-tile-name:hover {
+  color: #6743a8;
+}
+.fd-sd-tile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.fd-sd-tile-sub {
+  font-size: 11px;
+  color: #8b8398;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Drag-drop upload onto the documents card. */
+.fd-sd-dropzone.is-drop-active {
+  outline: 2px dashed #6743a8;
+  outline-offset: -2px;
+  background: #faf8fd;
+}
+
+/* Public share page watermark overlay (policy-gated, V28). */
+.fd-share-watermark {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-around;
+  opacity: 0.4;
+}
+.fd-share-watermark span {
+  writing-mode: vertical-rl;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #4a3f5a;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 3px;
+  padding: 4px 2px;
+  margin: 2px;
+  user-select: none;
+}
+
+.fd-sd-dropzone .fd-sd-docs-head {
+  flex-wrap: wrap;
+  row-gap: 12px;
+  margin-bottom: 12px;
+}
+.fd-sd-dropzone .fd-sd-docs-tools {
+  flex: 1 0 100%;
+  justify-content: space-between;
+  margin-top: 0;
+}
+.fd-sd-dropzone .fd-sd-status-strip {
+  align-items: center;
+}
+.fd-sd-dropzone .fd-sd-status-pill,
+.fd-sd-dropzone .fd-sd-tool {
+  min-height: 32px;
+}
+.fd-sd-table-scroll {
+  overflow-x: auto;
+}
+.fd-sd-table-scroll .fd-sd-table th {
+  width: auto;
+}
+
+/* ── Recycle Bin (Figma "Recycle bin and recovery", 144:273 / 153:689 /
+   144:332) ─────────────────────────────────────────────────────────────────
+   The page is the firm-styled ".fd" surface: a lavender "← Smart Drive"
+   back pill, the 35px "Recycle bin" head, a white r14 panel with a
+   lavender column-header strip (File & original folder / Deleted by /
+   Deleted on / Recover by + Actions), white 76h rows with a hairline
+   divider, purple Restore (#6946ae) / lavender View hold (#f1eef7,
+   #624293 text) buttons, and a green "File restored" confirmation strip
+   (#e5f2ec, #2f6350/#36594b text) with a lavender "Open original folder". */
+.fd-rb {
+  background: #f8f7fc;
+}
+/* Back pill (Figma 144:274): #f1eef7 r8, 38h, #624293 13 w700. */
+.fd-rb-backrow {
+  display: flex;
+  margin: 4px 0 18px;
+}
+.fd-rb-backpill {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: #f1eef7;
+  color: #624293;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.fd-rb-backpill:hover {
+  background: #ece6f4;
+}
+/* Keep the Recycle Bin title and bulk actions on the same top-aligned row. */
+.fd-rb .fd-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.fd-rb .fd-page-head > div:first-child {
+  min-width: 0;
+}
+/* Keep bulk actions on the first row and the sort dropdown aligned beneath
+   them, with the view toggle on the left. */
+.fd-rb-head-actions {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas: 'view actions' '. sort';
+  align-items: center;
+  justify-items: end;
+  gap: 8px 12px;
+}
+.fd-rb-actionrow {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fd-rb-view-toggle {
+  grid-area: view;
+  display: inline-flex;
+  align-self: flex-end;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid #e6e2ed;
+  border-radius: 9px;
+  background: #fff;
+}
+.fd-rb-view-toggle button {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #625e74;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.fd-rb-view-toggle button.is-active {
+  background: #4d2ea3;
+  color: #fff;
+}
+.fd-rb-confirm-delete { min-width: 150px; }
+.fd-rb-sortlabel {
+  grid-area: sort;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #625e74;
+}
+/* Figma-style select: #cfd1db 1.5px stroke, r8, white, purple label. */
+.fd-rb-sortselect {
+  height: 38px;
+  padding: 0 12px;
+  border: 1.5px solid #cfd1db;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #604397;
+  cursor: pointer;
+}
+.fd-rb-sortselect:focus {
+  outline: none;
+  border-color: #6338db;
+  box-shadow: 0 0 0 3px rgba(99, 56, 219, 0.14);
+}
+/* Head bulk actions (Figma 763:719 / 763:723): a 38h r8 purple "Restore
+   all" + a 37h r9 maroon "Delete all", side by side in the head. */
+.fd-rb-restoreall {
+  height: 38px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 8px;
+  background: #6946ae;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fd-rb-restoreall:hover:not(:disabled) {
+  background: #5a3a95;
+}
+.fd-rb-restoreall:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.fd-rb-deleteall {
+  height: 38px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 9px;
+  background: #e5392e;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fd-rb-deleteall:hover:not(:disabled) {
+  background: #d32f2f;
+}
+.fd-rb-deleteall:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (max-width: 640px) {
+  .fd-rb .fd-page-head {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .fd-rb-head-actions {
+    align-self: flex-end;
+  }
+}
+/* Row / select-all checkbox (Figma "Checkbox / clear"): 16px white,
+   #cbd5e1 1px stroke, r4, 28px hit target. */
+.fd-rb-cell-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fd-rb-check {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #6338db;
+  cursor: pointer;
+}
+/* Deleted items panel (Figma 144:278): white r14, 22px inset. */
+.fd-rb-panel {
+  margin-top: 14px;
+  padding: 22px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 9, 36, 0.06);
+}
+.fd-rb-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.fd-rb-panel-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #302a43;
+}
+.fd-rb-selected-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.fd-rb-selected-restore,
+.fd-rb-selected-delete {
+  min-height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fd-rb-selected-restore {
+  background: #6946ae;
+  color: #fff;
+}
+.fd-rb-selected-restore:hover:not(:disabled) {
+  background: #5a3a95;
+}
+.fd-rb-selected-delete {
+  background: #e5392e;
+  color: #fff;
+}
+.fd-rb-selected-delete:hover:not(:disabled) {
+  background: #d32f2f;
+}
+.fd-rb .fd-rb-confirm-delete {
+  background-color: #e5392e;
+}
+.fd-rb .fd-rb-confirm-delete:hover:not(:disabled) {
+  background-color: #d32f2f;
+}
+.fd-rb-selected-restore:disabled,
+.fd-rb-selected-delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* Empty state (Figma "Workspace — Empty Recycle bin"): centred icon +
+   title + helper inside the panel. */
+.fd-rb-empty {
+  padding: 46px 20px;
+  text-align: center;
+}
+.fd-rb-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: #f4f0fb;
+}
+.fd-rb-empty h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #302a43;
+}
+.fd-rb-empty p {
+  margin: 8px auto 0;
+  max-width: 420px;
+  font-size: 14px;
+  color: #685e74;
+}
+/* Column header strip (Figma 144:280): #f6f3f9 r4, 37h, 12px w700
+   #302a43 labels. Grid matches the row grid below. */
+.fd-rb-thead {
+  display: grid;
+  grid-template-columns: 40px minmax(260px, 1.6fr) minmax(140px, 0.6fr) minmax(110px, 0.5fr) minmax(110px, 0.5fr) minmax(130px, 0.5fr);
+  gap: 12px;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  background: #f6f3f9;
+  border-radius: 5px;
+  margin-bottom: 2px;
+}
+.fd-rb-th {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #302a43;
+  text-align: left;
+  cursor: pointer;
+}
+.fd-rb-th:not(.fd-rb-th-static):hover {
+  color: #6743a8;
+}
+.fd-rb-th.is-active {
+  color: #6743a8;
+}
+.fd-rb-th-static {
+  cursor: default;
+}
+.fd-rb-th-action {
+  justify-content: flex-end;
+}
+/* Row (Figma 144:285): white 76h, 16px padding, hairline #efeaf3
+   divider, name 14 w700 #302a43 + 12px #685e74 subline, 13px medium
+   values, "On hold" in #94334f. */
+.fd-rb-row {
+  display: grid;
+  grid-template-columns: 40px minmax(260px, 1.6fr) minmax(140px, 0.6fr) minmax(110px, 0.5fr) minmax(110px, 0.5fr) minmax(130px, 0.5fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 68px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #efeaf3;
+}
+.fd-rb-row:last-child {
+  border-bottom: none;
+}
+.fd-rb-items { display: block; }
+.fd-rb-panel.is-grid .fd-rb-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  padding: 12px;
+}
+.fd-rb-panel.is-grid .fd-rb-grid-item {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e8e3f1;
+  border-radius: 12px;
+  background: #fff;
+}
+.fd-rb-panel.is-grid .fd-rb-row {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px 12px;
+  min-height: 0;
+  padding: 14px;
+  border: 0;
+}
+.fd-rb-panel.is-grid .fd-rb-cell-check {
+  position: absolute;
+  top: 13px;
+  left: 12px;
+}
+.fd-rb-panel.is-grid .fd-rb-cell-name {
+  grid-column: 1 / -1;
+  min-height: 36px;
+  padding-left: 26px;
+}
+.fd-rb-panel.is-grid .fd-rb-cell-by,
+.fd-rb-panel.is-grid .fd-rb-cell-date {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+.fd-rb-panel.is-grid .fd-rb-cell-by::before { content: 'Deleted by'; color: #777083; }
+.fd-rb-panel.is-grid .fd-rb-cell-date:not(.is-held):nth-child(4)::before { content: 'Deleted on'; color: #777083; }
+.fd-rb-panel.is-grid .fd-rb-cell-date:not(.is-held):nth-child(5)::before { content: 'Recover by'; color: #777083; }
+.fd-rb-panel.is-grid .fd-rb-cell-date.is-held::before { content: 'Recover by'; color: #777083; }
+.fd-rb-panel.is-grid .fd-rb-cell-action {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  margin-top: 3px;
+}
+.fd-rb-panel.is-grid .fd-rb-holdline { margin: 0 14px 14px; }
+.fd-rb-cell {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #302a43;
+}
+.fd-rb-cell-name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fd-rb-doc-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #302a43;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fd-rb-doc-path {
+  font-size: 12px;
+  color: #685e74;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fd-rb-cell-date.is-held {
+  color: #94334f;
+  font-weight: 700;
+}
+.fd-rb-cell-action {
+  display: flex;
+  justify-content: flex-end;
+}
+/* Restore (Figma 144:292): #6946ae r8, 38h, white 13 w700. */
+.fd-rb-restore {
+  height: 38px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 8px;
+  background: #6946ae;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fd-rb-restore:hover:not(:disabled) {
+  background: #5a3a95;
+}
+.fd-rb-restore:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* View hold (Figma 144:301): #f1eef7 r8, 38h, #624293 13 w700. */
+.fd-rb-viewhold {
+  height: 38px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 8px;
+  background: #f1eef7;
+  color: #624293;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fd-rb-viewhold:hover {
+  background: #ece6f4;
+}
+/* The hold-detail expander line. */
+.fd-rb-holdline {
+  padding: 8px 16px 12px;
+  margin-top: -1px;
+  background: #fbf6f8;
+  font-size: 12px;
+  color: #7e2b42;
+}
+/* Pager — quiet links, right-aligned meta. */
+.fd-rb-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 2px;
+}
+.fd-rb-pager-btn {
+  border: none;
+  background: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6743a8;
+  cursor: pointer;
+}
+.fd-rb-pager-btn:hover:not(:disabled) {
+  background: #f4f0fb;
+}
+.fd-rb-pager-btn:disabled {
+  color: #a9a2b8;
+  cursor: not-allowed;
+}
+.fd-rb-pager-meta {
+  font-size: 12px;
+  color: #685e74;
+}
+/* Narrow screens: the fixed 5-column grid collapses to a card per row. */
+@media (max-width: 900px) {
+  .fd-rb-thead {
+    display: none;
+  }
+  .fd-rb-head-actions {
+    grid-template-columns: auto auto;
+    justify-items: start;
+    align-self: stretch;
+  }
+  .fd-rb-actionrow { justify-self: start; }
+  .fd-rb-sortlabel { justify-self: end; }
+  .fd-rb-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 6px;
+    min-height: 0;
+    padding: 14px 12px;
+  }
+  .fd-rb-cell {
+    align-self: start;
+  }
+  .fd-rb-cell-name {
+    grid-column: 1 / -1;
+  }
+  .fd-rb-cell-by::before {
+    content: 'Deleted by · ';
+    font-size: 11px;
+    color: #685e74;
+  }
+  .fd-rb-cell-date::before {
+    content: 'Deleted on · ';
+    font-size: 11px;
+    color: #685e74;
+  }
+  .fd-rb-cell-date + .fd-rb-cell-action {
+    grid-column: 2;
+  }
+}
+
+/* ── Restore confirmation dialog (Figma 153:735 "Restore VAT return Q3") ──
+   White 493×279 r14 card, #d9d4e5 stroke + 0 12px 36px shadow (the
+   .fd-overlay already darkens the backdrop). 24px title, 17px bold
+   document name, 16px helper line, 17px bold folder path, and a
+   right-aligned Cancel (#f2eff7, #644698) + purple "Restore file"
+   (#6946ae), 44h r9. */
+.fd-rb-restore-dialog {
+  width: 493px;
+  max-width: 100%;
+  min-height: 279px;
+  box-sizing: border-box;
+  padding: 27px;
+  background: #fff;
+  border: 1px solid #d9d4e5;
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(15, 9, 36, 0.26);
+  outline: none;
+}
+.fd-rb-restore-dialog h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #302a43;
+}
+/* The restored document name (Figma 153:738): 17px bold, under the title. */
+.fd-rb-restore-name {
+  margin: 42px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #302a43;
+  overflow-wrap: anywhere;
+}
+/* Helper line (Figma 153:737): 16px medium. */
+.fd-rb-restore-line {
+  margin: 14px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #302a43;
+}
+/* The original folder path (Figma 153:738): 17px bold. */
+.fd-rb-restore-path {
+  margin: 14px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #302a43;
+  overflow-wrap: anywhere;
+}
+/* Action row (Figma 153:739 / 741): right-aligned Cancel + Restore file,
+   44h r9. */
+.fd-rb-restore-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 34px;
+}
+.fd-rb-restore-actions .fd-dialog-btn {
+  min-width: 84px;
+  height: 44px;
+}
+/* Restore file (Figma 153:741): #6946ae r9, 44h, white 15 w700. */
+.fd-rb-restore-confirm {
+  min-width: 115px;
+  height: 44px;
+  border: none;
+  border-radius: 9px;
+  background: #6946ae;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fd-rb-restore-confirm:hover:not(:disabled) {
+  background: #5a3a95;
+}
+.fd-rb-restore-confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* ── File Explorer destination browser (Smart Drive move/copy, spec §10) ── */
+
+/* The browser body scrolls; the tree panel is capped so deep hierarchies
+   stay navigable without the whole modal running off the screen. */
+.fd-fb-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+.fd-fb-panel {
+  min-height: 0;
+  max-height: 46vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #eeeaf2;
+  border-radius: 10px;
+  padding: 4px;
+}
+/* One client: a full-width expand/collapse row (File Explorer tree-group). */
+.fd-fb-client-block {
+  border-bottom: 1px solid #f2eff6;
+}
+.fd-fb-client-block:last-child {
+  border-bottom: none;
+}
+.fd-fb-client {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #211d36;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.fd-fb-client:hover {
+  background: #f8f6fb;
+}
+.fd-fb-client.is-open {
+  background: #f5f3fa;
+}
+.fd-fb-chev {
+  flex: none;
+  width: 12px;
+  color: #625e74;
+  font-size: 12px;
+}
+.fd-fb-glyph {
+  flex: none;
+  font-size: 15px;
+  line-height: 1;
+}
+.fd-fb-client-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fd-fb-client-count {
+  flex: none;
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6743a8;
+  background: #efeaf6;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.fd-fb-client-count.is-off {
+  color: #8a8498;
+  background: #f2eff6;
+}
+
+/* Folder tree: nodes are rows; the chevron column + depth padding give the
+   Windows-File-Explorer nesting feel. */
+.fd-fb-tree {
+  padding: 2px 0 6px;
+}
+.fd-fb-tree-item {
+  padding-left: 26px;
+}
+.fd-fb-noderow {
+  display: flex;
+  align-items: center;
+}
+.fd-fb-nodehas {
+  flex: none;
+  width: 20px;
+  border: none;
+  background: none;
+  padding: 0;
+  margin-right: 4px;
+  color: #625e74;
+  font-size: 11px;
+  cursor: pointer;
+  text-align: center;
+}
+.fd-fb-node {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: #3a3550;
+  padding: 6px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: left;
+}
+.fd-fb-node:hover:not(:disabled) {
+  background: #f4f1fa;
+}
+.fd-fb-node:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+/* The picked destination is unmissable: filled, violet, bold. */
+.fd-fb-node.is-selected {
+  background: #6743a8;
+  color: #fff;
+  font-weight: 700;
+}
+.fd-fb-node.is-selected .fd-fb-glyph {
+  filter: brightness(1.6);
+}
+.fd-fb-node-count {
+  font-size: 11px;
+  color: #8a8498;
+  background: #f2eff6;
+  border-radius: 999px;
+  padding: 0 7px;
+  line-height: 16px;
+}
+.fd-fb-node.is-selected .fd-fb-node-count {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+}
+/* Cross-client (browse-only) trees are dimmed as a whole. */
+.fd-fb-noderow.is-dimmed .fd-fb-node {
+  color: #8a8498;
+}
+
+/* States. */
+.fd-fb-empty {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #8a8498;
+}
+.fd-fb-empty.is-off {
+  font-style: italic;
+}
+.fd-fb-retry {
+  border: none;
+  background: none;
+  color: #6743a8;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0;
+}
+.fd-fb-error {
+  font-size: 13px;
+  font-weight: 600;
+  color: #b3261e;
+  background: #fdecea;
+  border: 1px solid #f5c6c2;
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+.fd-fb-note {
+  font-size: 12px;
+  color: #8a8498;
+  line-height: 1.4;
+}
+.fd-fb-note.is-warn {
+  color: #8a6d1a;
+  background: #fbf3d9;
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+
+/* The pinned confirm strip: chosen path + action. */
+.fd-fb-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid #d9d2e6;
+  background: #f5f3fa;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.fd-fb-confirm-text {
+  min-width: 0;
+}
+.fd-fb-crumb {
+  font-size: 13px;
+  color: #3a3550;
+  line-height: 1.5;
+}
+.fd-fb-crumb-path {
+  font-weight: 700;
+  color: #6743a8;
+  word-break: break-word;
+}
+@media (max-width: 520px) {
+  .fd-fb-confirm {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* §5.2: the persistent, non-blocking connect-a-source prompt — a soft
+tinted strip under the dashboard head, gone once a source is connected. */
+.fd-connectors-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border: 1px solid #e4e2eb;
+  border-radius: 12px;
+  background: #f0ebfc;
+}
+.fd-connectors-prompt b {
+  display: block;
+  font-size: 14px;
+  color: #282337;
+}
+.fd-connectors-prompt p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #625d70;
+}
+.fd-connectors-prompt .fd-btn {
+  flex-shrink: 0;
+}
+
+.fd.fd-create-options { display: grid; gap: 12px; padding: 0; }
+.fd-create-options .fd-listcard { min-height: 0; padding: 16px; margin: 0; flex-wrap: wrap; gap: 12px; }
+.fd-create-options .fd-listcard .fd-btn { width: auto; min-width: 124px; }

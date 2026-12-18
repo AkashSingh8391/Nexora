@@ -1,0 +1,468 @@
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('../../assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.login-page {
+  /* Same scale unit the artwork layout uses, so the absolutely-positioned
+     "Back to home" pill tracks the design at every viewport. */
+  --u: min(calc(100cqw / 1672), max(.6px, calc((100svh - 52px) / 945)));
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100svh;
+  container-type: inline-size;
+  font-family: 'Inter Variable', Arial, sans-serif;
+  color: #05052a;
+  background: #f6f3ff;
+}
+
+/* Top-left "← Back to home" pill (Figma 201:1287: bg #f0ebf8, r7, text #604397). */
+.login-back {
+  position: absolute;
+  top: calc(17 * var(--u));
+  left: calc(41 * var(--u));
+  z-index: 1;
+  padding: calc(6 * var(--u)) calc(12 * var(--u));
+  border-radius: calc(7 * var(--u));
+  background: #f0ebf8;
+  color: #604397;
+  font-size: calc(12.5 * var(--u));
+  font-weight: 700;
+  text-decoration: none;
+}
+.login-back:hover { background: #e6ddf5; }
+.login-layout {
+  /* All artwork positions share the original 1672 by 941 frame coordinates. */
+  --u: min(calc(100cqw / 1672), max(.6px, calc((100svh - 52px) / 945)));
+  display: grid;
+  grid-template-columns: calc(816 * var(--u)) calc(799 * var(--u));
+  justify-content: center;
+  padding-right: calc(57 * var(--u));
+  align-items: center;
+  background: url('../../assets/figma/background.png') center / 100% 100% no-repeat;
+}
+.login-brand { padding-block: clamp(12px, calc(50svh - 400 * var(--u) - 26px), calc(70 * var(--u))) clamp(12px, calc(50svh - 368 * var(--u) - 26px), calc(102 * var(--u))); }
+.login-illustration {
+  background-image: url('../../assets/figma/brand-art.png');
+  background-repeat: no-repeat;
+  background-size: calc(1672 * var(--u)) calc(941 * var(--u));
+}
+.login-logo {
+  /* Clean transparent Figma export (node 14:7) instead of the old
+     white-plated sprite slice. */
+  width: calc(445 * var(--u));
+  height: calc(160 * var(--u));
+  margin-left: calc(145 * var(--u));
+  background: url('../../assets/figma/logo.png') center / 100% 100% no-repeat;
+}
+.login-intro { margin: calc(41 * var(--u)) 0 0 calc(118 * var(--u)); }
+.login-intro h1, .login-card h2 { font-weight: 700; line-height: 1.2; }
+.login-intro h1 { font-size: calc(44 * var(--u)); color: #05042a; }
+.login-intro p, .login-description {
+  font-size: calc(27 * var(--u));
+  line-height: 1.2963;
+}
+.login-intro p {
+  max-width: calc(660 * var(--u));
+  margin-top: calc(20 * var(--u));
+  color: #323163;
+  letter-spacing: -.015em;
+}
+.login-illustration {
+  /* Extra air between the intro copy and the illustration (user request,
+     on top of the Figma ~50u baseline). */
+  margin: calc(76 * var(--u)) 0 0 calc(75 * var(--u));
+  width: calc(680 * var(--u));
+  height: calc(305 * var(--u));
+  background-position: calc(-75 * var(--u)) calc(-534 * var(--u));
+}
+/* Base card box — shared by the login step (313:1952) and the password
+   step (328:915), which are the SAME 502x586 r24 box in Figma. A common
+   min-height makes both steps render at identical size. */
+/* Base card box — shared by the login step (313:1952) and the password
+   step (328:915), which are the SAME 502x586 r24 box in Figma.
+   FIXED size: 500x586 px at every viewport, and --u is pinned to 0.8px
+   inside the card so its interior type/margins no longer rescale with the
+   window either. */
+.login-card {
+  --u: .8px;
+  width: 500px;
+  min-height: 586px;
+  justify-self: center;
+  box-sizing: border-box;
+  margin-bottom: 0;
+  padding: calc(44 * var(--u)) calc(53 * var(--u)) calc(58 * var(--u));
+  border-radius: calc(28 * var(--u));
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 calc(25 * var(--u)) calc(45 * var(--u)) rgb(98 86 179 / 16%);
+}
+.login-progress, .login-progress li, .login-submit, .login-security { display: flex; align-items: center; }
+.login-progress { justify-content: center; gap: calc(24 * var(--u)); }
+.login-progress li {
+  gap: calc(14 * var(--u));
+  font-size: calc(15 * var(--u));
+  font-weight: 600;
+  white-space: nowrap;
+  color: #414176;
+}
+/* Figma 313:1956: 61px connector between the two step badges. */
+.login-progress li:first-child::after {
+  content: "";
+  width: calc(71 * var(--u));
+  height: max(1px, calc(1.5 * var(--u)));
+  margin-left: calc(12 * var(--u));
+  background: #8b4aff;
+}
+/* Figma 313:1953/313:1957: 31px step badges. */
+.login-progress li span {
+  display: grid;
+  place-items: center;
+  width: calc(36 * var(--u));
+  aspect-ratio: 1;
+  font-size: 1.1em;
+  color: #52528e;
+  background: url('../../assets/figma/upcoming.svg') center / contain no-repeat;
+}
+.login-progress li[aria-current] { color: #05052a; font-weight: 700; }
+.login-progress li[aria-current] span { color: white; background-image: url('../../assets/figma/current.svg'); }
+/* Figma 313:1960: 29px w700 heading — sized to the shared card width so it
+   stays on one line like the frame. */
+.login-card h2 { margin-top: calc(40 * var(--u)); font-size: calc(34 * var(--u)); line-height: 1.25; }
+/* Figma 313:1961: 16px instruction. */
+.login-description { margin-top: calc(12 * var(--u)); font-size: calc(19 * var(--u)); color: #414176; overflow-wrap: anywhere; }
+.login-email-form { margin-top: calc(36 * var(--u)); }
+/* Figma 313:1962: 17px w700 label. */
+.login-email-form label { display: block; font-size: calc(19 * var(--u)); font-weight: 700; line-height: 1.25; }
+/* Figma 313:1963: 410x54 r9 field, 1.6u #dfd8ff border. */
+.login-email-field { position: relative; margin-top: calc(11 * var(--u)); }
+.login-email-field img {
+  position: absolute;
+  left: calc(18 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(22 * var(--u));
+  pointer-events: none;
+}
+.login-email-field input {
+  width: 100%;
+  height: calc(63 * var(--u));
+  padding-inline: calc(60 * var(--u)) 12px;
+  border: max(1px, calc(2 * var(--u))) solid #dfd8ff;
+  border-radius: calc(10 * var(--u));
+  background: white;
+  font-size: calc(18 * var(--u));
+  font-weight: 500;
+}
+.login-email-field input::placeholder { color: rgb(5 5 42 / 50%); }
+/* Figma 313:1965: 410x49 r10 gradient (#8d4bff → #6720f7) primary button. */
+.login-submit {
+  width: 100%;
+  min-height: calc(57 * var(--u));
+  justify-content: center;
+  gap: calc(26 * var(--u));
+  border-radius: calc(12 * var(--u));
+  color: white;
+  font-size: calc(19 * var(--u));
+  font-weight: 500;
+  background: linear-gradient(90deg, #8d4bff, #6720f7);
+}
+.login-email-form .login-submit { margin-top: calc(27 * var(--u)); }
+.login-submit img { width: calc(24 * var(--u)); }
+.login-submit:disabled { opacity: .6; }
+
+button.login-back {
+  cursor: pointer;
+  font-family: inherit;
+  border: 0;
+}
+
+/* ── Password step content (Figma 328:915: 502x586 @1440 → ~583u, r24).
+   The box itself is the shared .login-card base above. */
+.login-pw-card {
+  font-size: 15px;
+}
+.login-pw-card .login-progress-compact {
+  margin-bottom: calc(40 * var(--u));
+}
+.login-pw-card h2 {
+  margin: 0;
+  font-size: calc(34 * var(--u));
+}
+.login-pw-card .login-email-echo {
+  margin: calc(19 * var(--u)) 0 0;
+  font-size: calc(19 * var(--u));
+}
+.login-pw-card .login-password-form {
+  margin-top: calc(59 * var(--u));
+  gap: 0; /* margins set the rhythm (Figma 338:*) */
+}
+.login-pw-card .login-password-form label {
+  font-size: calc(17 * var(--u));
+}
+/* Figma 338:694: the lock glyph sits inside the focused field. */
+.login-password-field {
+  position: relative;
+  display: block;
+  margin-top: calc(10 * var(--u));
+}
+.login-password-field img {
+  position: absolute;
+  left: calc(19 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(23 * var(--u));
+  height: calc(23 * var(--u));
+  pointer-events: none;
+}
+/* Show/hide toggle pinned to the field's right edge. */
+.login-password-eye {
+  position: absolute;
+  right: calc(14 * var(--u));
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  z-index: 1;
+}
+.login-password-eye svg { display: block; }
+/* No visible focus box on the eye — matches the input (which has outline:none).
+   The global :focus-visible ring in index.css would otherwise wrap the icon. */
+.login-password-eye:focus,
+.login-password-eye:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.login-pw-card .login-password-form input {
+  height: calc(63 * var(--u));
+  /* right padding clears the eye toggle (30u wide, 14u from the edge) */
+  padding: 0 calc(56 * var(--u)) 0 calc(56 * var(--u));
+  border: max(1px, calc(2 * var(--u))) solid #7953da;
+  border-radius: calc(10 * var(--u));
+  background: white;
+  font-size: calc(19 * var(--u));
+  color: #282436;
+  outline: none;
+}
+/* Figma 328:983: solid #6737e4 (not the page's gradient), white w700 text. */
+.login-pw-card .login-password-form .login-submit {
+  margin-top: calc(29 * var(--u));
+  min-height: calc(57 * var(--u));
+  border-radius: calc(10 * var(--u));
+  font-size: calc(17 * var(--u));
+  background: #6737e4;
+  font-weight: 700;
+}
+.login-pw-card .login-password-form .login-submit:hover:not(:disabled) {
+  background: #5629d4;
+}
+.login-pw-card .login-otp-switch {
+  margin-top: calc(28 * var(--u));
+  min-height: calc(56 * var(--u));
+  border-radius: calc(10 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+/* Figma 338:698 "or" flanked by 338:699/700 hairlines (#e7e3ee), + 338:701 */
+.login-or-divider {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  margin-top: calc(28 * var(--u));
+  font-size: calc(15 * var(--u));
+  color: #746d81;
+}
+.login-or-divider i {
+  flex: 1;
+  height: max(1px, calc(1 * var(--u)));
+  background: #e7e3ee;
+}
+.login-otp-helper {
+  margin: calc(16 * var(--u)) 0 0;
+  font-size: calc(15 * var(--u));
+  color: #635c70;
+}
+
+/* Full two-step stepper (Figma 338:680: 28u #6c42f5 badges, #a78bfa
+   connector, 15u w600 #101828 labels). */
+/* Figma 338:680: the stepper is centered in the card (x896–1198) with a
+   fixed 78px connector between the 24px badges. */
+.login-progress-compact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(11 * var(--u));
+  font-size: calc(15 * var(--u));
+  font-weight: 600;
+  color: #101828;
+}
+.login-progress-compact b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(28 * var(--u));
+  aspect-ratio: 1;
+  font-size: calc(14 * var(--u));
+  font-weight: 700;
+  color: white;
+  background: #6c42f5;
+  border-radius: 50%;
+}
+.login-progress-compact .badge-done svg {
+  display: block;
+}
+.login-progress-compact .connector {
+  width: calc(90 * var(--u));
+  height: max(2px, calc(2 * var(--u)));
+  border-radius: 999px;
+  background: #a78bfa;
+}
+.login-progress-compact span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+}
+.login-email-echo {
+  margin: calc(10 * var(--u)) 0 0;
+  font-size: calc(16 * var(--u));
+  color: #282436;
+  overflow-wrap: anywhere;
+}
+.login-password-form {
+  margin-top: calc(24 * var(--u));
+  display: grid;
+  gap: calc(12 * var(--u));
+}
+.login-password-form label {
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  color: #282436;
+}
+.login-password-form input {
+  width: 100%;
+  box-sizing: border-box;
+  height: calc(44 * var(--u));
+  padding: 0 14px;
+  border: 1.5px solid #7953da;
+  border-radius: 9px;
+  background: white;
+  font-size: calc(15 * var(--u));
+  color: #282436;
+  outline: none;
+}
+.login-password-form input::placeholder {
+  color: rgb(5 4 42 / 45%);
+}
+.login-password-form .login-submit {
+  min-height: calc(44 * var(--u));
+  border-radius: 9px;
+  font-size: calc(15 * var(--u));
+}
+.login-otp-switch {
+  width: 100%;
+  min-height: calc(44 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 9px;
+  background: #f4f1fc;
+  color: #5836a3;
+  font: inherit;
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  cursor: pointer;
+}
+.login-otp-switch:disabled {
+  opacity: .55;
+  cursor: default;
+}
+/* Figma 313:1967: 410x70 r13 #f4efff note, shield + divider + 14.5px text. */
+.login-security {
+  margin: calc(58 * var(--u)) 0 0;
+  padding: calc(15 * var(--u)) calc(20 * var(--u));
+  min-height: calc(81 * var(--u));
+  border-radius: calc(15 * var(--u));
+  background: #f4efff;
+  color: #171747;
+}
+.login-security img { width: calc(33 * var(--u)); flex-shrink: 0; }
+.login-security::after {
+  content: "";
+  order: 1;
+  height: calc(32 * var(--u));
+  width: max(1px, calc(2 * var(--u)));
+  flex-shrink: 0;
+  margin-inline: calc(15 * var(--u)) calc(19 * var(--u));
+  background: #a06aff;
+}
+.login-security p { order: 2; font-size: calc(17 * var(--u)); line-height: 1.3; letter-spacing: -.009em; }
+.login-registration {
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
+/* Figma 313:1980: white pill, r10, #334155 w700 text + arrow. */
+.login-resume-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: #fff;
+  color: #334155;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgb(98 86 179 / 14%);
+}
+.login-resume-pill span { font-size: 14px; }
+/* "Register Your Firm" reads as the action word of the pill. */
+.login-resume-pill .login-reg-link {
+  color: #6339f4;
+  margin: 0 2px;
+}
+@media (min-width: 801px) {
+  .login-security p span { display: block; }
+  .login-progress, .login-email-form .login-submit { padding-left: calc(14 * var(--u)); }
+}
+@media (max-width: 800px) {
+  .login-back { top: 16px; left: 16px; padding: 6px 12px; border-radius: 7px; font-size: 12px; }
+  .login-layout { --u: .78px; display: flex; flex-direction: column; justify-content: center; padding: 64px 16px 32px; }
+  .login-brand { padding: 0 0 24px; }
+  .login-logo { --u: .53px; margin: 0; }
+  .login-intro, .login-illustration { display: none; }
+  .login-card { width: min(100%, 540px); margin: 0; padding: 24px clamp(16px, 4vw, 32px); }
+  .login-progress { gap: 10px; }
+  .login-progress li { gap: 6px; font-size: 14px; }
+  .login-progress li span { width: 30px; }
+  .login-progress li:first-child::after { width: clamp(12px, 5vw, 45px); margin-left: 4px; }
+  .login-card h2 { font-size: 28px; }
+  .login-description, .login-email-form label, .login-submit { font-size: 18px; }
+  .login-security { margin-inline: 0; padding: 14px; }
+  .login-security::after { margin-inline: 12px; }
+  .login-security p { font-size: 14px; }
+}
+
+/* Same fixed box as the login/password cards (500x586, base .login-card). */
+.verify-card { width:500px; justify-self:center; padding:calc(44 * var(--u)) calc(53 * var(--u)) calc(58 * var(--u)); font-size:clamp(14px,1vw,17px); }
+.verify-card .login-progress { --u:clamp(.42px,.038vw,.65px); }
+.verify-card h2 { font-size:clamp(24px,2.1vw,35px); }
+.verify-card .login-description,.verify-card .login-submit {font-size:clamp(15px,1.1vw,19px);}
+.verify-card .login-security { margin-inline:0; padding:1em; gap:.6em; }
+.verify-card .login-security p {font-size:.85em;}
+.verify-card .login-security img {width:20px;}
+.verify-card .login-security::after {margin-inline:.3em;}
+.mfa-badge {width:fit-content;margin:auto;color:#6339f4;background:#f4efff;border-radius:20px;padding:4px 12px;font-size:.85em;}
+@media(max-width:800px){.verify-card{width:min(100%,540px);padding:24px 16px;}}
+.login-page {grid-template-columns:minmax(0,1fr);}

@@ -1,0 +1,104 @@
+/*
+ * Haawks Decloud — Design tokens (Sprint 01)
+ * ─────────────────────────────────────────────────────────────────────
+ * Single source of truth for code. 1:1 mirror of
+ * figma/01-DESIGN-SYSTEM/tokens.json (the Figma source of truth).
+ *
+ * Change flow (see figma/06-SYSTEM-PARITY.md):
+ *   1. edit tokens.json + this file (same values, same names)
+ *   2. re-run the Figma import plugin / Tokens Studio sync
+ *   3. web client picks this file up automatically (bound in
+ *      tailwind.config.js + index.css)
+ *
+ * Naming: --color-* / --space-* / --radius-* / --font-* / --motion-*
+ * so Tailwind keys and Figma variable paths match 1:1.
+ */
+
+:root {
+  /* ── Brand (primary actions, selected states) ──────────────────── */
+  --color-brand-50: #eff4ff;
+  --color-brand-100: #dbe7ff;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #1a56db;
+  --color-brand-900: #0c2d6b;
+
+  /* ── Neutrals ───────────────────────────────────────────────────── */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-900: #0f172a;
+
+  /* ── Semantic / status ─────────────────────────────────────────── */
+  --color-success: #16a34a; /* granted, healthy, verified */
+  --color-warning: #d97706; /* pending, read-only role badge */
+  --color-danger: #dc2626;  /* errors, destructive, suspended */
+  --color-info: #0284c7;    /* OTP codes, hints, notices */
+
+  /* ── Surfaces & text roles ─────────────────────────────────────── */
+  --color-surface-canvas: #f8fafc; /* page background */
+  --color-surface-card: #ffffff;   /* cards, modals, sidebar */
+  --color-surface-subtle: #f1f5f9; /* inset wells, hover fills */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-text-on-brand: #ffffff;
+  --color-border-default: #e2e8f0;
+  --color-border-strong: #94a3b8;
+  --color-border-focus: #3b82f6;
+
+  /* ── Typography ────────────────────────────────────────────────── */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --text-xs: 12px; /* 12/16 */
+  --text-sm: 14px; /* 14/20 */
+  --text-base: 16px; /* 16/24 */
+  --text-lg: 18px; /* 18/28 */
+
+  /* ── Spacing (4pt grid) ────────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Radii ─────────────────────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 6px; /* buttons, inputs */
+  --radius-lg: 8px; /* cards, modals */
+  --radius-full: 9999px;
+
+  /* ── Sizing ────────────────────────────────────────────────────── */
+  --shell-sidebar: 240px;
+  --shell-icon-rail: 64px;
+  --shell-content-max: 896px;
+  --shell-content-padding: 24px;
+  --control-height-sm: 32px;
+  --control-height-md: 36px;
+  --control-height-lg: 44px;
+
+  /* ── Motion ────────────────────────────────────────────────────── */
+  --motion-fast: 120ms; /* hover/focus feedback */
+  --motion-base: 200ms; /* modals, toasts, transitions */
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Focus ring ────────────────────────────────────────────────── */
+  --focus-ring: 0 0 0 2px var(--color-border-focus);
+}
+
+/*
+ * Per-firm branding hook: a firm theme overrides ONLY the brand block
+ * (--color-brand-*) at document scope. Semantic status colours,
+ * neutrals, type and motion stay fixed — they never drift between firms.
+ */

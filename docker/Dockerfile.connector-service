@@ -1,0 +1,7 @@
+FROM eclipse-temurin:25-jre-jammy
+ARG JAR=services/connector-service/build/libs/connector-service-0.1.0-SNAPSHOT.jar
+WORKDIR /app
+COPY ${JAR} app.jar
+ENV CONNECTOR_WEB_PORT=8086 CONNECTOR_BULK_DRAIN_ENABLED=true CONNECTOR_BULK_STAGING_DIR=/data/imports
+EXPOSE 8086
+ENTRYPOINT ["java","-XX:MaxRAMPercentage=75.0","-jar","app.jar"]

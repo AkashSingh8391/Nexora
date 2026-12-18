@@ -1,0 +1,255 @@
+/**
+ * Sprint 6 — Staff · Search + capture log highlights (F3.2 / F3.4).
+ *
+ * Feature-local styles for the /staff/search page (the sidebar / topbar come
+ * from Workspace.tsx, exactly like the staff dashboard and review queue).
+ * The Figma staff palette, same convention as review-queue.css.
+ */
+
+/* ── Content wrapper ── */
+
+.search-page {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+/* The SectionTitle / Card primitives the page is built from carry their
+   Tailwind classes; the feature layers below add the Figma staff tokens. */
+
+/* ── Search form card ── */
+
+.search-form-card {
+  margin-top: 24px;
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 12px;
+  padding: 20px 24px;
+  width: 100%;
+}
+
+.search-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 16px;
+  align-items: end;
+}
+
+.search-form-actions {
+  display: flex;
+  align-items: flex-end;
+}
+
+.search-form-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-width: 110px;
+  padding: 0 18px;
+  background: #6339f4;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.search-form-btn:hover {
+  background: #552ed6;
+}
+
+.search-form-btn:disabled {
+  background: #d9cef0;
+  cursor: not-allowed;
+}
+
+/* ── Results card ── */
+
+.search-results-card {
+  margin-top: 24px;
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 12px;
+  padding: 20px 24px 24px;
+  width: 100%;
+}
+
+.search-results-title {
+  font-weight: 700;
+  font-size: 20px;
+  color: #211d36;
+  margin: 0;
+}
+
+.search-results-head,
+.search-hit-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1.4fr 1fr 100px;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-results-head {
+  padding: 0 10px 8px;
+}
+
+.search-results-head span {
+  font-weight: 700;
+  font-size: 13px;
+  color: #696178;
+}
+
+.search-hit-row {
+  min-height: 54px;
+  padding: 10px;
+  margin: 4px 0 0;
+  border: 1px solid #efeaf5;
+  border-radius: 4px;
+}
+
+.search-hit-row:hover {
+  background: #f8f6fc;
+  border-color: #d9cef0;
+}
+
+.search-hit-cell {
+  font-weight: 400;
+  font-size: 14px;
+  color: #696178;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.search-hit-cell-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #211d36;
+}
+
+.search-hit-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 14px;
+  color: #211d36;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+a.search-hit-name:hover {
+  color: #6339f4;
+  text-decoration: underline;
+}
+
+.search-hit-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.search-results-empty,
+.search-results-loading {
+  padding: 24px 0;
+}
+
+/* ── Capture log card ── */
+
+.capture-log-card {
+  margin-top: 24px;
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 12px;
+  padding: 20px 24px 24px;
+  width: 100%;
+}
+
+.capture-log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1edf7;
+}
+
+.capture-log-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.capture-log-main {
+  min-width: 0;
+}
+
+.capture-log-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.capture-log-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: #211d36;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.capture-log-meta {
+  font-weight: 400;
+  font-size: 12px;
+  color: #696178;
+  margin: 4px 0 0;
+}
+
+/* ── Preview footnote ── */
+
+.search-preview-note {
+  font-weight: 400;
+  font-size: 12px;
+  color: #696178;
+  margin: 18px 0 0;
+}
+
+/* ── Responsive ── */
+
+
+.search-form-grid > * { min-width: 0; }
+.search-form-actions { justify-content: flex-end; gap: 12px; align-items: stretch; }
+.search-clear { padding: 0 12px; color: #5932bc; font-weight: 600; border-radius: 8px; }
+.search-clear:hover { background: #f2edff; }
+.search-results-table { margin-top: 18px; }
+.search-hit-cell > span { white-space: normal; max-width: 100%; }
+.capture-log-line { flex-wrap: wrap; overflow-wrap: anywhere; }
+@container (max-width: 950px) {
+  .search-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search-results-head { display: none; }
+  .search-hit-row { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; }
+  .search-hit-cell-name { grid-column: 1 / -1; }
+  .search-hit-cell:not(.search-hit-cell-name)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #524765;
+  }
+}
+@container (max-width: 520px) {
+  .search-form-grid, .search-hit-row { grid-template-columns: minmax(0, 1fr); }
+  .search-form-card, .search-results-card, .capture-log-card { padding: 16px; }
+}

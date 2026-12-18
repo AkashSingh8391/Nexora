@@ -1,0 +1,37 @@
+# Haawks web client â€” nginx static + API reverse-proxy image.
+#
+# Mirrors the Vite dev proxy split (clients/web/vite.config.ts):
+#   /api/v1/auth -> identity-service :8082
+#   /api         -> core-app         :8080
+#
+# Boot-resilient + retargetable: the nginx config is an envsubst TEMPLATE
+# (docker/nginx/default.conf.template) rendered at container start. Upstream
+# hosts come from the CORE_UP / IDENTITY_UP env vars (defaults baked below;
+# the ECS task definition overrides them with the Cloud Map DNS names
+# haawks-core-app.haawks-dev / haawks-identity-service.haawks-dev). nginx
+# resolves upstreams at REQUEST time via the VPC DNS server
+# (169.254.169.254) â€” the container therefore boots even while the Java
+# services or their DNS records are still coming up (the previous image
+# resolved upstreams at config-load and crash-looped).
+FROM node:22-alpine AS build
+WORKDIR /web
+COPY clients/web/package*.json ./
+RUN npm ci
+COPY clients/web/ .
+RUN npm run build
+
+FROM nginx:1.27-alpine
+COPY --from=build /web/dist /usr/share/nginx/html
+COPY docker/nginx/default.conf.template /etc/nginx/templates/default.conf.template
+# Default upstreams = HOSTNAME ONLY (the port is literal in the nginx
+# template: proxy_pass http://$core_up:8080 â€” a port baked into the
+# variable makes nginx try to DNS-resolve "host:port" as one FQDN -> 502).
+# The ECS task definition sets the real Cloud Map names.
+ENV CORE_UP=haawks-core-app.haawks-dev
+ENV IDENTITY_UP=haawks-identity-service.haawks-dev
+# Restrict envsubst to these two vars (egrep regex) so nginx config
+# variables ($host, $uri, $ident_up, $core_up) are NOT clobbered at render.
+ENV CAPTURE_UP=haawks-capture-service.haawks-dev
+ENV CONNECTOR_UP=haawks-connector-service.haawks-dev
+ENV NGINX_ENVSUBST_FILTER='^(CORE_UP|IDENTITY_UP|CAPTURE_UP|CONNECTOR_UP)$'
+CMD ["nginx","-g","daemon off;"]

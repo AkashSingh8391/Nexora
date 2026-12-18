@@ -1,0 +1,217 @@
+# D-003: the staff-facing REST facade (ReviewStaffController) needs a servlet
+# web layer; the service now serves on 8085 (core-app :8080, identity :8082).
+# The Kafka worker behaviour is unchanged — the HTTP surface is additive.
+server:
+  port: ${CAPTURE_WEB_PORT:8085}
+
+spring:
+  application:
+    name: capture-service
+  kafka:
+    # The producer side (Smart Drive capture) publishes to this topic; this
+    # service owns the consumer. KAFKA_BROKERS env overrides the local
+    # default; the consumer group is fixed so every replica of this service
+    # shares the queue (one job is processed by exactly one instance).
+    bootstrap-servers: ${KAFKA_BROKERS:localhost:9094}
+    consumer:
+      group-id: capture-service
+      auto-offset-reset: earliest
+      # String payloads: the JSON is parsed in-app (ObjectMapper), so no
+      # spring-kafka JSON deserializer bean is needed on the wire.
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    # The optional DOCUMENT_METADATA_EXTRACTED pointer event (and any future
+    # outbound event) goes out on String keys/values too.
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  # Production/dev default: the shared Docker Postgres on 5433. The `test`
+  # profile (application-test.yml) swaps in H2 and disables Flyway.
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Each service keeps its OWN flyway history table. The services share one
+    # Postgres database, but their migration sets differ — a single shared
+    # history table plus repair() corrupts it. capture-service's own table.
+    table: flyway_capture_service_history
+    baseline-on-migrate: true
+    out-of-order: true
+    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://localhost:5433/haawks}}
+    user: ${FLYWAY_USER:${DB_USER:haawks_migrator}}
+    password: ${FLYWAY_PASS:${DB_PASS:haawks_migrator}}
+
+# Object storage (Wasabi / S3-compatible) — same env contract as core-app.
+# Empty defaults so a host without WASABI_* env still boots: the client
+# builds with a placeholder endpoint and the first real fetch fails clean
+# ("storage not configured") rather than crashing the context.
+wasabi:
+  access-key: ${WASABI_ACCESS_KEY:}
+  secret-key: ${WASABI_SECRET_KEY:}
+  bucket: ${WASABI_BUCKET:haawks-decloud-documents}
+  region: ${WASABI_REGION:eu-west-1}
+  endpoint: ${WASABI_ENDPOINT:https://s3.eu-west-1.wasabisys.com}
+
+# Worker tunables (DocumentProcessingProperties).
+haawks:
+  capture:
+    # A retryable storage failure re-queues up to this many times before the
+    # job goes terminal FAILED. Terminal failures (document not found / not
+    # owned by this firm / too large / sha mismatch) fail immediately.
+    max-retries: ${CAPTURE_MAX_RETRIES:3}
+    retry-delay-millis: ${CAPTURE_RETRY_DELAY_MILLIS:1000}
+    # The drain loop recovers QUEUED jobs a crashed worker left behind.
+    # Off by default: the Kafka listener is the primary trigger.
+    drain-enabled: ${CAPTURE_DRAIN_ENABLED:false}
+    drain-poll-millis: ${CAPTURE_DRAIN_POLL_MILLIS:15000}
+    drain-batch-size: ${CAPTURE_DRAIN_BATCH_SIZE:20}
+    # D-017: a PROCESSING row older than this is reclaimed by the drain
+    # runner (its worker died mid-job). The re-drive is safe — the claim
+    # re-stamps started_at, and both the job store (UNIQUE tenant/event)
+    # and the OCR step's existsForEvent guard make a re-drive a no-op
+    # where it should be.
+    drain-stale-after-millis: ${CAPTURE_DRAIN_STALE_AFTER_MILLIS:300000}
+    failure-backoff-millis: ${CAPTURE_FAILURE_BACKOFF_MILLIS:30000}
+    # V9 delayed retry: a re-queued job is eligible to be claimed again only
+    # once its backoff delay has elapsed (next_retry_at = now + retry-delay +
+    # failure-backoff × attempt). This scheduled tick (ON by default) is what
+    # actually re-drives due jobs — without it a re-queued retry would wait
+    # for the next event or the crash-recovery drain (off by default).
+    retry-tick-enabled: ${CAPTURE_RETRY_TICK_ENABLED:true}
+    retry-tick-poll-millis: ${CAPTURE_RETRY_TICK_POLL_MILLIS:5000}
+    # Cap on the object size a single worker buffers from Wasabi.
+    max-document-bytes: ${CAPTURE_MAX_DOCUMENT_BYTES:262144000}
+    # Recover AUTO_PROCESS rows if an event or the main-line placement was
+    # interrupted. Filing still requires every confidence/evidence gate.
+    auto-file-drain-enabled: ${CAPTURE_AUTO_FILE_DRAIN_ENABLED:true}
+    auto-file-drain-poll-millis: ${CAPTURE_AUTO_FILE_DRAIN_POLL_MILLIS:30000}
+    auto-file-drain-batch-size: ${CAPTURE_AUTO_FILE_DRAIN_BATCH_SIZE:20}
+    auto-file-drain-max-attempts: ${CAPTURE_AUTO_FILE_DRAIN_MAX_ATTEMPTS:3}
+    # Re-score LIVE classified rows whose DOCUMENT_CLASSIFIED event was lost.
+    unscored-drain-enabled: ${CAPTURE_UNSCORED_DRAIN_ENABLED:true}
+    unscored-drain-poll-millis: ${CAPTURE_UNSCORED_DRAIN_POLL_MILLIS:30000}
+    unscored-drain-batch-size: ${CAPTURE_UNSCORED_DRAIN_BATCH_SIZE:20}
+    # Re-arm the auto-file drain's attempt budget for records that have a
+    # staff correction newer than their last filing update (the EXCEPTION
+    # lane's "correction + retry" recovery — it only resets attempts; the
+    # drain places through the normal fail-closed lane).
+    correction-re-drive-enabled: ${CAPTURE_CORRECTION_REDRIVE_ENABLED:true}
+    correction-re-drive-poll-millis: ${CAPTURE_CORRECTION_REDRIVE_POLL_MILLIS:60000}
+    correction-re-drive-batch-size: ${CAPTURE_CORRECTION_REDRIVE_BATCH_SIZE:20}
+    # V14 stranded-capture recovery: re-drive LIVE documents that entered the
+    # pipeline (a job reached PROCESSED with no OCR text, or terminal FAILED
+    # OCR) but never got a classification row — they would otherwise sit
+    # silently in the General Inbox. The drain runs a text-less classification
+    # pass + confidence evaluation + review-queue enqueue per document.
+    stranded-drain-enabled: ${CAPTURE_STRANDED_DRAIN_ENABLED:true}
+    stranded-drain-poll-millis: ${CAPTURE_STRANDED_DRAIN_POLL_MILLIS:30000}
+    stranded-drain-batch-size: ${CAPTURE_STRANDED_DRAIN_BATCH_SIZE:20}
+    # Metadata extraction (OcrMetadataExtractionService). Publish failure
+    # never fails the extraction; the DB row is the source of truth.
+    metadata-publish-enabled: ${CAPTURE_METADATA_PUBLISH_ENABLED:true}
+    # Hard cap on input text handed to the extractor (chars); above it the
+    # text is truncated and flagged TEXT_TRUNCATED (§10).
+    max-text-chars: ${CAPTURE_MAX_TEXT_CHARS:2000000}
+    # Document classification (DocumentTypeClassifier). The thresholds are
+    # documented, configurable defaults (§4 "do not invent a confidence
+    # threshold"): a type only CLASSIFIES when its matched-signal coverage
+    # reaches min-confidence and it leads the runner-up by more than tie-band.
+    classification:
+      min-confidence: ${CAPTURE_CLASSIFY_MIN_CONFIDENCE:0.5}
+      tie-band: ${CAPTURE_CLASSIFY_TIE_BAND:0.15}
+
+    # Client matching (ClientMatcher). The composite uses name, postcode,
+    # email and phone evidence; a single viable candidate ≥ threshold is
+    # MATCHED, ≥ review-threshold but under it is REVIEW_REQUIRED, and multiple
+    # viable candidates are AMBIGUOUS (never an arbitrary pick).
+    matching:
+      name-similarity-threshold: ${CAPTURE_MATCH_NAME_SIM:0.90}
+      composite-match-threshold: ${CAPTURE_MATCH_COMPOSITE:0.80}
+      review-threshold: ${CAPTURE_MATCH_REVIEW:0.50}
+      weight-name: ${CAPTURE_MATCH_W_NAME:0.5}
+      weight-postcode: ${CAPTURE_MATCH_W_POSTCODE:0.25}
+      weight-email: ${CAPTURE_MATCH_W_EMAIL:0.15}
+      weight-phone: ${CAPTURE_MATCH_W_PHONE:0.10}
+
+    # Confidence evaluation (ConfidenceEvaluator). The two confidences stay
+    # SEPARATE (no blended score): a document AUTO-PROCESSES only when it
+    # clears every gate below; any gate failing routes it to the Review Queue
+    # (a high classification confidence can NEVER compensate for an
+    # unreliable client match).
+    confidence:
+      auto-classify-floor: ${CAPTURE_CONF_CLASSIFY_FLOOR:0.50}
+      auto-match-floor: ${CAPTURE_CONF_MATCH_FLOOR:0.90}
+      ocr-quality-floor: ${CAPTURE_CONF_OCR_FLOOR:0.70}
+      metadata-completeness-floor: ${CAPTURE_CONF_META_FLOOR:0.50}
+
+    # Publish DOCUMENT_CLASSIFIED so confidence evaluation and staff review
+    # run automatically; stored rows remain the source of truth.
+    classified-publish-enabled: ${CAPTURE_CLASSIFIED_PUBLISH_ENABLED:true}
+
+    # An explicit review approval files the document into its matched
+    # client's dedicated file. The folder template is EXPLICIT (§"create missing
+    # folders only per the approved template"): <client-file root> →
+    # `financial-year-folder-format` (default `FY {0}` → e.g. `FY 2024/25`)
+    # → the PRD category subfolder (documented defaults in
+    # FilingProperties.DEFAULT_CATEGORY_FOLDERS; the map is not exposed here
+    # because Spring's relaxed-binding key rules break the UPPERCASE enum
+    # keys — override it programmatically if a deployment needs different
+    # subfolder names).
+    filing:
+      financial-year-folder-format: ${CAPTURE_FILING_FY_FOLDER_FORMAT:FY {0}}
+      # Auto-file only after every independent confidence/evidence gate passes.
+      # Set CAPTURE_FILING_AUTO_FILE_ENABLED=false to disable this lane.
+      auto-file-enabled: ${CAPTURE_FILING_AUTO_FILE_ENABLED:true}
+
+# Hybrid OCR (Sprint 4). OFF by default so the capture-service pipeline
+# (and its tests) run on the retrieval+verification contract; enable with
+# OCR_ENABLED=true in a deployment that has the Python toolchain + tesseract
+# available. The Kotlin side spawns the Python CLI per job (process-per-job
+# = clean per-document resource bounds, §4) and persists the structured
+# result to tenant_common.extraction_results (V2).
+    # Malformed-payload handling (MalformedPayloadService): undeliverable
+    # records (unparseable / missing required keys) are COUNTED
+    # (haawks.kafka.malformed.payload), LOGGED (topic/partition/offset +
+    # bounded excerpt) and FORWARDED to haawks.documents.dlq — they are
+    # never silently dropped. Off only in deployments without a usable
+    # broker topology; the counter + log still fire either way.
+    dlq-enabled: ${CAPTURE_DLQ_ENABLED:true}
+
+    # Publish the `OCR_COMPLETED` event to haawks.documents.ocr-completed once
+    # the structured result is PERSISTED (P0-2 producer, OcrCompletedPublisher).
+    # Publish OCR completion so the metadata → classification → confidence
+    # stages run automatically. The DB row remains the source of truth.
+    ocr-completed-publish-enabled: ${CAPTURE_OCR_COMPLETED_PUBLISH_ENABLED:true}
+
+  # OCR worker tunables (OcrProperties, prefix haawks.ocr).
+  ocr:
+    enabled: ${OCR_ENABLED:false}
+    # Path to the venv python (PyMuPDF/OpenCV/…). Empty → `python3` on PATH.
+    python: ${OCR_PYTHON:}
+    # Where the `ocr/` package lives on this host.
+    ocr-package-dir: ${OCR_PACKAGE_DIR:ocr}
+    # Tesseract binary (dev host ships a user-space build under .tools/;
+    # the Docker image ships /usr/bin/tesseract). Empty → PATH/TESSERACT_BIN.
+    tesseract-binary: ${OCR_TESSERACT:}
+    dpi: ${OCR_DPI:300}
+    workers: ${OCR_WORKERS:2}
+    page-timeout-seconds: ${OCR_PAGE_TIMEOUT_S:120}
+    document-timeout-seconds: ${OCR_DOCUMENT_TIMEOUT_S:1800}
+    # Second-engine fallback (MyOCR slot; local PaddleOCR default). OFF by
+    # default — a remote MyOCR deployment must pass the data-residency
+    # review (§6) before its adapter is registered.
+    fallback-enabled: ${OCR_FALLBACK:false}
+    preprocess: ${OCR_PREPROCESS:true}
+    langs: ${OCR_LANGS:eng}
+    # D-016: after a stored SUCCESS/PARTIAL extraction, publish
+    # haawks.documents.ocr-completed so the metadata → classification →
+    # confidence → review-queue chain runs off REAL extractions (previously
+    # only a simulated event could drive it). The publisher is a no-op for
+    # FAILED results and off with this gate; a publish failure NEVER fails
+    # the extraction — extraction_results stays the source of truth.
+    ocr-completed-publish-enabled: ${OCR_COMPLETED_PUBLISH_ENABLED:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

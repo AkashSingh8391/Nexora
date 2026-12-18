@@ -1,0 +1,36 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" font-family="Inter, ui-sans-serif, system-ui, sans-serif">
+  <rect width="1440" height="900" fill="#F8FAFC"/>
+  <!-- shell intact -->
+  <rect width="240" height="900" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#0C2D6B">◆ Haawks Decloud</text>
+  <text x="24" y="58" font-size="12" fill="#64748B">Smart Drive</text>
+  <line x1="0" y1="76" x2="240" y2="76" stroke="#E2E8F0"/>
+  <rect x="12" y="114" width="216" height="36" rx="6" fill="#EFF4FF"/>
+  <rect x="24" y="124" width="16" height="16" rx="3" fill="none" stroke="#1A56DB" stroke-width="1.5"/>
+  <text x="48" y="137" font-size="14" font-weight="500" fill="#0C2D6B">Files</text>
+  <circle cx="32" cy="212" r="8" fill="none" stroke="#64748B" stroke-width="1.5"/>
+  <text x="48" y="217" font-size="14" fill="#475569">Clients</text>
+  <line x1="0" y1="828" x2="240" y2="828" stroke="#E2E8F0"/>
+  <circle cx="32" cy="856" r="16" fill="#F1F5F9"/>
+  <text x="26" y="861" font-size="12" font-weight="600" fill="#475569">JD</text>
+
+  <!-- 500 content -->
+  <g>
+    <text x="720" y="300" font-size="64" font-weight="600" fill="#0C2D6B" text-anchor="middle" font-family="JetBrains Mono, monospace">500</text>
+    <text x="720" y="360" font-size="24" font-weight="600" fill="#0C2D6B" text-anchor="middle">Something went wrong</text>
+    <text x="720" y="388" font-size="14" fill="#64748B" text-anchor="middle">Our team has been notified. If this persists, share the reference below.</text>
+    <!-- correlation id (mono, Sentry-handoff ready) -->
+    <rect x="560" y="420" width="320" height="44" rx="8" fill="#F1F5F9" stroke="#E2E8F0"/>
+    <text x="720" y="442" font-size="11" fill="#94A3B8" text-anchor="middle">REFERENCE</text>
+    <text x="720" y="458" font-size="13" font-family="JetBrains Mono, monospace" fill="#334155" text-anchor="middle">corr_9f3ac1d0-8812</text>
+    <!-- copy button -->
+    <rect x="888" y="428" width="84" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="930" y="446" font-size="12" font-weight="500" fill="#475569" text-anchor="middle">Copy</text>
+    <!-- CTAs -->
+    <rect x="600" y="508" width="140" height="40" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="670" y="533" font-size="14" font-weight="500" fill="#475569" text-anchor="middle">Try again</text>
+    <text x="800" y="533" font-size="13" fill="#1A56DB">Contact support</text>
+  </g>
+  <!-- annotation -->
+  <text x="1280" y="600" font-size="11" fill="#0284C7" text-anchor="end" font-style="italic">500 shows a mono correlation ID for support handoff. Retry disabled for 10s after click (no retry storm).</text>
+</svg>

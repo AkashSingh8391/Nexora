@@ -1,0 +1,22 @@
+# Haawks capture-service (Sprint 4) — thin JRE image for ECS Fargate.
+# Same contract as Dockerfile.core-app: build the jar locally first
+# (./gradlew :services:capture-service:bootJar), then:
+#   docker build -f docker/Dockerfile.capture-service \
+#     --build-arg JAR=services/capture-service/build/libs/capture-service-0.1.0-SNAPSHOT.jar .
+# Config via environment on the ECS task (DB_URL, DB_USER, DB_PASS,
+# FLYWAY_USER/PASS, IDENTITY_JWT_SECRET, REDIS_*, WASABI_* → S3_* secret
+# mapping, KAFKA_BROKERS optional).
+# NOTE: this MUST be the Spring Boot fat jar (no "-plain" suffix); the
+# "-plain.jar" is the thin jar and `java -jar` on it does NOT start the app.
+# The app is built with a JDK 25 toolchain (class file version 69), so the
+# runtime must be a JRE >= 25 (JRE 21 dies at boot with
+# UnsupportedClassVersionError, class 69) — same as the other two.
+ARG JAR=services/capture-service/build/libs/capture-service-0.1.0-SNAPSHOT.jar
+FROM eclipse-temurin:25-jre-jammy
+# Re-declare: an ARG declared before FROM is not visible after it.
+ARG JAR
+WORKDIR /app
+COPY ${JAR} app.jar
+ENV CAPTURE_WEB_PORT=8085
+EXPOSE 8085
+ENTRYPOINT ["java","-XX:MaxRAMPercentage=75.0","-XX:+UseG1GC","-Djava.security.egd=file:/dev/./urandom","-jar","app.jar"]

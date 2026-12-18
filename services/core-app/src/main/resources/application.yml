@@ -1,0 +1,154 @@
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+spring:
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 250MB
+      max-request-size: 300MB
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: core-app
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/haawks}
+    username: ${DB_USER:haawks_app}
+    password: ${DB_PASS:haawks_app}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  kafka:
+    # P0-1 producer: core-app publishes `DOCUMENT_CAPTURED` (via the outbox
+    # dispatcher) to haawks.documents.captured; capture-service's consumer
+    # lives on the P1 broker. Default 9094 matches .env (KAFKA_BROKERS) +
+    # capture-service's default; KAFKA_BROKERS env still overrides.
+    bootstrap-servers: ${KAFKA_BROKERS:localhost:9094}
+    # String keys/values: the JSON event payload is (de)serialised in-app
+    # (ObjectMapper ↔ the shared DocumentCapturedEvent), so no JSON
+    # serializer beans are needed on the wire — same convention as
+    # capture-service.
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: core-app
+      auto-offset-reset: earliest
+  # Staff-invitation email (outbox pattern). The app boots with the provider
+  # DISABLED: no SMTP needed in local dev, and outbox events simply wait.
+  # Enable + point at a provider with env: HAAKWS_EMAIL_ENABLED=true
+  # SMTP_HOST=... SMTP_PORT=587 SMTP_USERNAME=... SMTP_PASSWORD=...
+  # No secret lives in source; SMTP_PASSWORD stays in the environment. An
+  # empty host auto-configures no usable JavaMailSender, so the dispatcher
+  # stays idle and local dev boots safely.
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    protocol: ${SMTP_PROTOCOL:smtp}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:true}
+      mail.smtp.connectiontimeout: ${SMTP_CONNECT_TIMEOUT_MS:5000}
+      mail.smtp.timeout: ${SMTP_TIMEOUT_MS:5000}
+      mail.smtp.writetimeout: ${SMTP_WRITE_TIMEOUT_MS:5000}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      # Empty default keeps unauthenticated local dev working; the shared
+      # team Redis (redis://default:...) requires REDIS_PASSWORD to be set.
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DB:0}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Own history table (mirror of identity-service's change): the two services
+    # share one Postgres DB but different migration sets, so a shared
+    # flyway_schema_history + repair() corrupts it. All DDL in V1–V5 is
+    # idempotent, so even a re-run against the live dev DB is a no-op.
+    table: flyway_core_history
+    baseline-on-migrate: true
+    # Shared-DB setup: both services (and teammates' uncommitted migrations)
+    # add versions to one database from separate history tables, so a version
+    # N+1 can legitimately exist while N is first applied by the OTHER
+    # service. Allow out-of-order applies; each migration stays idempotent.
+    out-of-order: true
+    # Failed-migration history (e.g. V28's "cannot change return type"
+    # failure) is auto-cleared at boot: DataSourcesConfig.flywayMigrationStrategy
+    # runs flyway.repair() before migrate(). All DDL is idempotent
+    # (IF NOT EXISTS / DROP IF EXISTS), so the re-apply is safe on the shared DB.
+    # Migration credential separation: when FLYWAY_USER/FLYWAY_PASS are set,
+    # Flyway connects as the dedicated migrator role (DDL + role/seed DML,
+    # BYPASSRLS) — NOT as the runtime haawks_app role (NOBYPASSRLS), which
+    # can't create the roles/policies V9 defines. When they are unset, Flyway
+    # inherits the datasource role (DB_USER/DB_PASS) so shared/dev DBs where
+    # the DBA role is the connection user (e.g. .env's postgres) keep
+    # working — V9 creates haawks_migrator + haawks_app on that first run.
+    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://localhost:5433/haawks}}
+    user: ${FLYWAY_USER:${DB_USER:haawks_migrator}}
+    password: ${FLYWAY_PASS:${DB_PASS:haawks_migrator}}
+
+# Outbox dispatch tuning + invitation sender (com.haawks.core.email).
+haawks:
+  email:
+    enabled: ${HAAKWS_EMAIL_ENABLED:false}
+    from: ${EMAIL_FROM:Haawks Decloud <haawksdecloud@ximanshu.me>}
+    app-base-url: ${HAAKWS_APP_BASE_URL:http://localhost:5173}
+    max-retries: ${HAAKWS_EMAIL_MAX_RETRIES:5}
+  outbox:
+    poll-millis: ${HAAKWS_OUTBOX_POLL_MILLIS:10000}
+    batch-size: ${HAAKWS_OUTBOX_BATCH_SIZE:10}
+    # P0-1: Kafka delivery for document.captured outbox events. OFF by
+    # default — capture events accumulate (deferred PENDING) until a
+    # broker is configured + enabled; email delivery is unaffected.
+    kafka-enabled: ${HAAKWS_OUTBOX_KAFKA_ENABLED:false}
+  dev:
+    # Dev-only temporary password onboarding.
+    # Defaults to false so production never sends temp passwords.
+    temp-password-enabled: ${HAAKWS_DEV_TEMP_PASSWORD_ENABLED:false}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  # Disable mail health indicator — it calls JavaMailSender.connect() which
+  # throws AuthenticationFailedException when SMTP is unconfigured, which
+  # makes ALB mark the target unhealthy and kills the task.
+  health:
+    mail:
+      enabled: false
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+
+wasabi:
+  # Empty defaults so a host without WASABI_* env still boots: the property
+  # binds to "" → WasabiProperties configures an unconfigured client (the
+  # S3Client bean is still built — endpointOverride needs a value, so the
+  # placeholder defaults to a dummy that is never contacted). The first real
+  # upload/download then fails with a clear "not configured" error, not a
+  # boot crash.
+  access-key: ${WASABI_ACCESS_KEY:}
+  secret-key: ${WASABI_SECRET_KEY:}
+  bucket: ${WASABI_BUCKET:haawks-decloud-documents}
+  region: ${WASABI_REGION:eu-west-1}
+  endpoint: ${WASABI_ENDPOINT:https://s3.eu-west-1.wasabisys.com}

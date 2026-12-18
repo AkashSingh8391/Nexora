@@ -1,0 +1,128 @@
+# ============================================================
+# Haawks Decloud — P1 data layer (HDC-ARCH-002 v2.3 §15)
+# ============================================================
+# Brings up the DOC-PINNED data/async platform on its OWN ports so it
+# coexists with the legacy dev stack (postgres:15 on 5433, redis:7 on
+# 6380 — docker/docker-compose.yml). Nothing in the legacy stack is
+# touched or removed.
+#
+#   docker compose -f docker/docker-compose.p1.yml up -d
+#
+# Port map (P1):  pg 5434 · redis 6381 · kafka 9094 · opensearch 9201 ·
+#                 temporal 7234 · s3(localstack) 4566 · clamav 3310
+#
+# NOTE: Temporal is pinned to :latest for now — the doc target
+# (1.32.2, 16-Nov-2026) was not on Docker Hub when this was authored;
+# re-pin to temporalio/auto-setup:1.32.2 once published (decision
+# register §17).
+
+name: haawks-p1
+
+services:
+  # PostgreSQL 18 (§15.3: P1 starts on the mature 18 line)
+  postgres:
+    image: postgres:18-alpine
+    container_name: haawks-p1-postgres
+    environment:
+      POSTGRES_DB: haawks
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "${COMPOSE_P1_POSTGRES_PORT:-5434}:5432"
+    # PG 18+ images use a pg_ctlcluster-style layout: single mount at
+    # /var/lib/postgresql with a major-version subdirectory inside.
+    volumes:
+      - p1-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d haawks"]
+      interval: 3s
+      retries: 15
+
+  # Redis 8.10 (§15.3: 8.10.x, security-patched minimum)
+  redis:
+    image: redis:8.10-alpine
+    container_name: haawks-p1-redis
+    ports:
+      - "${COMPOSE_P1_REDIS_PORT:-6381}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 10
+
+  # Apache Kafka 4.3.2 KRaft (§15.1: no ZooKeeper; 4.4 held back pending patches)
+  kafka:
+    image: apache/kafka:4.3.2
+    container_name: haawks-p1-kafka
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: controller,broker
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENERS: PLAINTEXT://:9094,CONTROLLER://:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9094
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_LOG_RETENTION_HOURS: "72"
+    ports:
+      - "${COMPOSE_P1_KAFKA_PORT:-9094}:9094"
+    volumes:
+      - p1-kafka:/var/lib/kafka/data
+    # No healthcheck: the apache/kafka image ships no CLI in PATH and no
+    # bash (/dev/tcp probe would fail). KRaft is up when the broker port
+    # answers; prod wires a real probe (§17 observability).
+
+  # OpenSearch 3.9.0 (§15.3: latest stable 3.x; single-node dev)
+  opensearch:
+    image: opensearchproject/opensearch:3.9.0
+    container_name: haawks-p1-opensearch
+    environment:
+      - discovery.type=single-node
+      - "OPENSEARCH_JAVA_OPTS=-Xmx512m -Xms512m"
+      - plugins.security.disabled=true
+    ports:
+      - "${COMPOSE_P1_OPENSEARCH_PORT:-9201}:9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      retries: 20
+
+  # Temporal (§15.1: server 1.32.2 self-hosted; :latest until the pin is on Hub)
+  temporal:
+    image: temporalio/auto-setup:latest
+    container_name: haawks-p1-temporal
+    environment:
+      TEMPORAL_DB: sqlite
+    ports:
+      - "${COMPOSE_P1_TEMPORAL_PORT:-7234}:7233"
+    healthcheck:
+      test: ["CMD", "temporal", "--env", "development", "cluster", "health"]
+      interval: 10s
+      retries: 20
+
+  # S3-compatible object storage (§15.3: any S3-compatible service)
+  localstack:
+    image: localstack/localstack:3
+    container_name: haawks-p1-localstack
+    environment:
+      - SERVICES=s3
+      - AWS_DEFAULT_REGION=eu-west-2
+    ports:
+      - "4566:4566"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      retries: 15
+
+  # Malware scan (§15.3: own container, signatures updated daily in prod)
+  clamav:
+    image: clamav/clamav:latest
+    container_name: haawks-p1-clamav
+    ports:
+      - "3310:3310"
+
+volumes:
+  p1-pgdata:
+  p1-kafka:

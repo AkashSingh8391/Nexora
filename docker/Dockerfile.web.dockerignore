@@ -1,0 +1,7 @@
+**
+!clients/web/**
+!docker/nginx/**
+**/node_modules
+**/dist
+**/.env*
+**/.git

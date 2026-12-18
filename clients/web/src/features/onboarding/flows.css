@@ -1,0 +1,1399 @@
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+.flow {
+  --purple: #6339f4;
+  --ink: #211d36;
+  --muted: #625e74;
+  --line: #e6e2ed;
+  --tint: #f0ebff;
+  font:
+    500 15px/1.5 'Plus Jakarta Sans',
+    'Inter Variable',
+    sans-serif;
+  color: var(--ink);
+}
+.flow h1,
+.flow h2,
+.flow h3,
+.flow b {
+  font-weight: 700;
+}
+.flow h1 {
+  font-size: clamp(25px, 2.25vw, 38px);
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+.flow h2 {
+  font-size: 1.27em;
+  letter-spacing: -0.025em;
+}
+.flow h3 {
+  font-size: 1.05em;
+}
+.flow p,
+.flow small {
+  color: var(--muted);
+}
+.flow p {
+  margin-block: 0.3em;
+}
+.flow .primary,
+.wizard footer button,
+.flow-row button,
+.invite-form footer button,
+.denied a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  padding: 0.68em 1.2em;
+  font-weight: 650;
+}
+.flow .primary {
+  background: var(--purple);
+  color: white;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.flow button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.flow input:not([type='checkbox']):not([type='file']),
+.flow select,
+.flow textarea {
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.7em 0.9em;
+  color: var(--ink);
+  min-width: 0;
+}
+.country-dropdown {
+  position: relative;
+  margin-top: 5px;
+}
+.country-dropdown-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: calc(0.88em + 2px);
+  padding: 0.45em 0.7em;
+  text-align: left;
+}
+.country-dropdown-arrow {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+.country-dropdown-menu {
+  position: fixed;
+  z-index: 10000;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 20px #0f172a24;
+  color: var(--ink);
+  list-style: none;
+}
+.country-dropdown-menu li {
+  box-sizing: border-box;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: #fff;
+  cursor: pointer;
+  font-size: inherit;
+  font-weight: 400;
+}
+.country-dropdown-menu li.is-active {
+  background: #f5f3ff;
+}
+.flow input:focus-visible,
+.flow select:focus-visible,
+.flow button:focus-visible,
+.flow a:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+.flow-brand {
+  width: clamp(132px, 10.2vw, 172px);
+  aspect-ratio: 445 / 160;
+  /* logo.png is the transparent-background export; brand-art.png has a
+     baked-in white box, so the logo must come from the RGBA asset. */
+  background: url('../../assets/figma/logo.png') center / 100% 100% no-repeat;
+  /* With the background removed, the absolute "← Back to home" pill
+     (.onb-back, z-index 1) shows through the top of the logo — clear it. */
+  margin-top: clamp(30px, 5.2vw, 34px);
+}
+.flow .notice {
+  padding: 1em 1.15em;
+  background: var(--tint);
+  border-radius: 10px;
+  margin: 1rem 0;
+}
+.flow .pill,
+.monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tint);
+  color: var(--purple);
+  font-weight: 650;
+  border-radius: 7px;
+}
+.flow .pill {
+  padding: 4px 13px;
+  font-size: 0.82em;
+  white-space: nowrap;
+}
+.flow .green {
+  color: #217153;
+  background: #e4f5eb;
+}
+.monogram {
+  min-width: 36px;
+  height: 36px;
+  padding: 4px;
+}
+/* Provider tiles (step 5): the official brand logo replaces the letter,
+   contained inside the rounded tile. */
+.provider-tile {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 3px;
+}
+.provider-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.onboarding {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3.2vh, 44px) 3vw;
+  background: #f6f3ff url('../../assets/figma/background.png') center / cover;
+}
+
+/* Top-left "← Back to home" pill (Figma 313:878: bg #f0ebf8, r7, text #604397). */
+.onb-back {
+  position: absolute;
+  top: clamp(12px, 2.1vh, 22px);
+  left: clamp(12px, 2.8vw, 41px);
+  z-index: 1;
+  padding: 8px 14px;
+  border-radius: 7px;
+  background: #f0ebf8;
+  color: #604397;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.onb-back:hover { background: #e6ddf5; }
+
+/* Tertiary "Skip for now" footer action (Figma 313:865): plain text, no pill. */
+.wizard-body footer .skip {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+.wizard-body footer .skip:hover { color: var(--ink); text-decoration: underline; }
+.wizard {
+  width: min(1200px, 100%, max(900px, 72vw));
+  min-height: min(834px, 90svh);
+  display: grid;
+  grid-template-columns: 23.5% 1fr;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px #50309b16;
+  font-size: clamp(13px, 0.94vw, 16px);
+}
+.wizard-sidebar {
+  display: flex;
+  flex-direction: column;
+  background: #fbfbfe;
+  border-right: 1px solid #e2e8f0;
+  padding: clamp(16px, 1.7vw, 29px);
+  position: relative;
+}
+.wizard-sidebar h3 {
+  margin: 1.8em 0 0.8em;
+}
+.wizard-sidebar ol {
+  position: relative;
+  display: grid;
+  gap: clamp(7px, 2.3vh, 22px);
+}
+.wizard-sidebar ol::before {
+  content: '';
+  position: absolute;
+  left: 23px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background: #e2e8f0;
+}
+.wizard-sidebar li {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.65em 0.45em;
+  border-radius: 10px;
+}
+.wizard-sidebar li.selected {
+  background: #ede9fe;
+  font-weight: 700;
+}
+.wizard-sidebar li span {
+  border: 1px solid #cbd5e1;
+  border-radius: 100%;
+  background: white;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+}
+.wizard-sidebar li.selected span,
+.step-badge {
+  background: var(--purple);
+  color: white;
+}
+.practice-art {
+  /* Sidebar art (Figma 313:880): transparent export of the modal's
+     laptop/documents illustration, contained at the sidebar's base. */
+  width: clamp(140px, 12vw, 200px);
+  max-width: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
+  margin: auto auto 0;
+}
+.wizard-body {
+  padding: clamp(22px, 2.3vw, 42px);
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  min-width: 0;
+}
+.wizard-body header,
+.ws-heading,
+.ws-bar,
+.wizard-body footer,
+.invite-form footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.wizard-body header {
+  align-items: flex-start;
+  margin-bottom: 1em;
+}
+.wizard-body h1 {
+  font-size: clamp(24px, 1.65vw, 30px);
+}
+.step-badge {
+  text-align: center;
+  white-space: nowrap;
+  font-size: 0.82em;
+  border-radius: 20px;
+  padding: 4px 12px;
+  position: relative;
+}
+.step-badge div {
+  position: absolute;
+  top: calc(100% + 6px);
+  display: flex;
+  gap: 5px;
+  right: 0;
+}
+.step-badge i {
+  width: 8px;
+  height: 8px;
+  background: #e1d8ff;
+  border-radius: 50%;
+}
+.step-badge i.on {
+  background: var(--purple);
+}
+.flow-card,
+.ws-panel,
+.flow-row,
+.metrics article,
+.folders button {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.flow-card {
+  padding: clamp(15px, 1.65vw, 28px);
+}
+.card-title,
+.with-icon,
+.folders button,
+.ws-user,
+.ws-sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+}
+.card-title {
+  margin-bottom: 1.4em;
+}
+.card-title img,
+.with-icon img,
+.folders img,
+.flow-row > img,
+.metrics img,
+.denied img {
+  box-sizing: content-box;
+  width: 19px;
+  height: 19px;
+  background: var(--tint);
+  padding: 0.65em;
+  border-radius: 9px;
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+}
+.field-grid label,
+.invite-form label,
+.ws-panel label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 0.92em;
+}
+.field-grid label {
+  display: block;
+}
+.field-grid label input:not([type='checkbox']),
+.field-grid select,
+.field-grid textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.field-grid .wide {
+  grid-column: 1/-1;
+}
+.field-grid textarea {
+  resize: vertical;
+  min-height: 4em;
+}
+.field-grid em {
+  color: #d22c50;
+}
+/* Inline helper under a field (Figma: "Can be checked automatically via Companies House.") */
+.field-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78em;
+  font-weight: 400;
+  color: var(--muted);
+}
+/* MFA notice box with the always-on switch (Figma 313:1166 / 313:1177). */
+.mfa-box {
+  background: #f7f5ff;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 1em;
+}
+.mfa-box b { display: block; }
+.mfa-box p { margin-top: 0.2em; font-size: 0.85em; color: var(--muted); }
+.mfa-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--purple);
+}
+.mfa-switch i {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+}
+/* Review-step Edit buttons: light-purple pills (Figma 313:1643+). */
+.wizard .flow-row button {
+  background: #ede9fe;
+  border: 0;
+  color: var(--purple);
+}
+.wizard .flow-row button:hover {
+  background: #ddd3fb;
+}
+.wizard fieldset {
+  margin-top: 1.2em;
+}
+.wizard legend {
+  margin-bottom: 0.65em;
+  font-weight: 650;
+}
+.flow .check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.65em;
+  border: 1px solid #d7dbea;
+  border-radius: 7px;
+}
+.flow input[type='checkbox'] {
+  accent-color: var(--purple);
+  width: 17px;
+  height: 17px;
+}
+.flow-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 0.85em 1em;
+  margin-top: 0.6em;
+}
+.flow-row button,
+.flow-row > a,
+.flow-row > .pill {
+  margin-left: auto;
+}
+.flow-row button,
+.wizard footer button:not(.primary):not(.skip),
+.invite-form footer button:not(.primary) {
+  border: 1px solid var(--line);
+  background: white;
+}
+.flow-row p,
+.card-title p {
+  font-size: 0.9em;
+}
+.wizard-body footer {
+  margin-top: auto;
+  padding-top: 1.5em;
+  flex-wrap: wrap;
+}
+.wizard-body footer div {
+  flex: 1;
+}
+.ws {
+  min-height: 100svh;
+  background: #f8f7fc;
+  display: grid;
+  /* Rail widened (Figma base 214px → up to 280px) so the +30% nav labels
+     ("Team & Work Groups" etc.) render in full without truncating; 19.5vw
+     reaches the cap from ~1435px viewports down. */
+  grid-template-columns: clamp(180px, 19.5vw, 280px) minmax(0, 1fr);
+  font-size: clamp(13px, 0.98vw, 16px);
+}
+.ws-sidebar {
+  background: white;
+  border-right: 1px solid var(--line);
+  /* Figma 237:3058: 214w rail, 190w nav rows @x12 → 12px horizontal inset,
+     bumped to 20px left / 12px right so the rail content (logo, rows,
+     footer) sits a touch off the left edge. */
+  padding: clamp(12px, 1.4vw, 24px) 12px 0 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* The shared .flow-brand carries the onboarding top gap (30–34px); inside
+   the workspace rail the logo must sit at the top edge (Figma y≈10), so
+   clear it there — onboarding keeps its margin. */
+.ws .flow-brand {
+  margin-top: 0;
+}
+.ws-sidebar nav {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
+  flex: 1;
+}
+.ws-sidebar nav small {
+  display: block;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+.ws-sidebar nav a,
+.ws-sidebar summary {
+  padding: 0.85em 0.7em;
+  border-radius: 9px;
+  margin-block: 4px;
+  cursor: pointer;
+}
+.ws-sidebar nav img {
+  width: 19px;
+  height: 19px;
+}
+.ws-sidebar nav a.active,
+.ws-sidebar nav a:hover {
+  background: var(--tint);
+  color: var(--purple);
+}
+/* ── Figma "Workspace · Empty Dashboard" sidebar (237:3058) ─────────────
+   214w white rail; 190x32 rows (r6): inactive 13 w400 #393745, active
+   #f0ebfc r6 + 13 w700 #6030c9; media trio indented; footer 33px round
+   #f0ebff avatar (#6339f4 initials), name 13 w700 #211d36, role 11 w500
+   #625e74. */
+.ws-sidebar nav small {
+  letter-spacing: 0.02em;
+}
+/* Row size: Figma's 32h / 13px scaled up ~30% (42h / 17px) per the
+   request — the whole button + its spacing grow together. */
+.ws-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 42px;
+  padding: 0 12px 0 10px;
+  margin-block: 3px;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: 400;
+  color: #393745;
+  text-decoration: none;
+  cursor: pointer;
+  flex: 1;
+}
+.ws-nav-item img {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  filter: grayscale(100%) opacity(0.45);
+}
+.ws-nav-item.active img {
+  filter: invert(48%) sepia(80%) saturate(1800%) hue-rotate(245deg) brightness(95%) contrast(95%);
+}
+/* Figma keeps row labels single-line ("Team & Work Groups" must not wrap). */
+.ws-nav-item span:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+/* The media trio (Videos / Photos / Images / Audio) is indented under
+   Smart Drive: icon + label both shift ~16px right. */
+.ws-nav-item.indented {
+  padding-left: 26px;
+}
+.ws-nav-item:hover:not(.inert) {
+  background: #f7f5fb;
+}
+.ws-nav-item.active {
+  background: #f0ebfc;
+  font-weight: 700;
+  color: #6030c9;
+}
+/* Inert rows render as the design but can't navigate yet. */
+.ws-nav-item.inert {
+  cursor: default;
+  opacity: 0.55;
+}
+/* Live-mode "More" dropdown (kept under the Figma rows; Figma frames have
+   no live-only entries). */
+.ws-more {
+  margin-top: 8px;
+}
+/* Figma footer: hairline + round avatar + two-line identity. */
+.ws-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: auto 0 0;
+  padding-top: 1em;
+  border-top: 1px solid var(--line);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.ws-avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #f0ebff;
+  color: #6339f4;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ws-user-text b {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #211d36;
+}
+.ws-user-text p {
+  margin: 1px 0 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #625e74;
+}
+.ws-user button,
+.ws-user a,
+.ws-content > a:not(.primary) {
+  color: var(--purple);
+}
+.ws-bar {
+  min-height: clamp(58px, 5vw, 82px);
+  padding: 0 2.6vw;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+/* Figma header right side (238:5202): Help & Support · bell · Free trial ·
+   round profile. All in one right-aligned cluster, vertically centred. */
+.ws-bar-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ws-bar-title b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Shared dashboard header and workspace search. */
+@media (min-width: 651px) {
+  .ws { --workspace-header: clamp(68px, 5vw, 82px); }
+  .ws-sidebar { padding-top: 0; }
+  .ws .ws-sidebar .flow-brand {
+    width: 100%;
+    height: var(--workspace-header);
+    flex: none;
+    aspect-ratio: auto;
+    background-size: auto 74%;
+    background-position: left center;
+    background-repeat: no-repeat;
+  }
+  .ws-sidebar nav { margin-top: 0; }
+  .ws .ws-bar { min-height: calc(var(--workspace-header) + 1px); }
+}
+.ws-bar-search {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  width: clamp(170px, 20vw, 360px);
+  min-width: 140px;
+  height: 38px;
+  background: #f6f4fc;
+  border: 1px solid #d9d4e5;
+  border-radius: 8px;
+}
+.ws-bar-search:focus-within { border-color: #6339f4; box-shadow: 0 0 0 2px #eee8ff; }
+.ws .ws-bar-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px 0 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  font: inherit;
+  font-size: 14px;
+  appearance: none;
+}
+.ws .ws-bar-search input[type='search'],
+.ws .ws-bar-search input[type='search']:focus,
+.ws .ws-bar-search input[type='search']:focus-visible {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  appearance: none !important;
+}
+.ws-bar-search button {
+  order: -1;
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #625e74;
+  background: transparent;
+  border: 0;
+  border-radius: 7px 0 0 7px;
+  box-shadow: none;
+  outline: 0;
+  cursor: pointer;
+}
+.ws .ws-bar-search button,
+.ws .ws-bar-search button:focus,
+.ws .ws-bar-search button:focus-visible {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.ws-bar-search button:focus-visible { color: #6339f4; }
+.ws-bar-search img { width: 16px; height: 16px; }
+@media (max-width: 1100px) {
+  .ws .ws-bar { flex-wrap: wrap; gap: 10px; padding-block: 10px; }
+}
+.ws-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-left: auto;
+}
+.ws-bar-help {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #423d51;
+  cursor: pointer;
+}
+.ws-bar-help img {
+  width: 20px;
+  height: 20px;
+}
+.ws-bar-bell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.ws-bar-bell:hover {
+  background: #f7f5fb;
+  border-radius: 8px;
+}
+.ws-bar-bell img {
+  width: 20px;
+  height: 20px;
+}
+/* "Free trial" 14 w700 #312d41 over "7 days remaining" 12 w400 #625d70. */
+.ws-bar-sub {
+  line-height: 1.25;
+}
+.ws-bar-sub b {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #312d41;
+}
+.ws-bar-sub span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #625d70;
+}
+/* 40x40 #f0edf6 r20 profile avatar with the user glyph. Now a dropdown
+   trigger: it opens the account menu (name + role + Log out) instead of
+   being a link. */
+.ws-bar-profile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f0edf6;
+  cursor: pointer;
+}
+.ws-bar-profile:hover,
+.ws-profile-menu.open .ws-bar-profile {
+  background: #e9e4f2;
+}
+.ws-bar-profile img {
+  width: 20px;
+  height: 20px;
+}
+/* Account dropdown (mirrors the System Admin console's user menu): white
+   card, 12px r, shadow; name 13 w700 #211d36, role 11 w500 #625e74,
+   220×38 #f2f1f6 "Log out" button. */
+.ws-profile-menu {
+  position: relative;
+}
+.ws-profile-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 6;
+  width: 220px;
+  padding: 14px;
+  background: white;
+  border: 1px solid #e4e1ea;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(32, 28, 52, 0.14);
+}
+.ws-profile-name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #211d36;
+  overflow-wrap: anywhere;
+}
+.ws-profile-role {
+  margin: 2px 0 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #625e74;
+}
+.ws-profile-pop button,
+.ws-profile-pop a {
+  display: block;
+  width: 100%;
+  height: 38px;
+  border-radius: 8px;
+  background: #f2f1f6;
+  border: none;
+  color: #423d51;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ws-profile-pop button:hover,
+.ws-profile-pop a:hover {
+  background: #e9e7ef;
+}
+/* Narrow screens: drop the help label, keep the icons. */
+@media (max-width: 900px) {
+  .ws-bar-actions {
+    gap: 14px;
+  }
+  .ws-bar-help span {
+    display: none;
+  }
+  .ws-bar-sub {
+    display: none;
+  }
+}
+.ws-content {
+  padding: clamp(18px, 2.4vw, 42px);
+  min-width: 0;
+}
+.ws-heading {
+  margin-bottom: 1.2em;
+}
+.ws-heading p {
+  margin-top: 0.5em;
+}
+.ws-panel {
+  padding: 1.2em;
+  margin-bottom: 1.4em;
+  min-width: 0;
+}
+.ws-panel > h2 {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75em;
+  margin-bottom: 0.5em;
+}
+.ws-panel > label,
+.ws-panel > .primary {
+  margin-top: 1em;
+}
+.table-wrap {
+  overflow: auto;
+}
+.flow table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+.flow td,
+.flow th {
+  border-bottom: 1px solid var(--line);
+  padding: 0.8em 0.5em;
+}
+.flow th {
+  font-size: 0.84em;
+  color: var(--muted);
+}
+.flow tr:last-child td {
+  border-bottom: 0;
+}
+.with-icon {
+  font-weight: 650;
+}
+.with-icon img {
+  width: 15px;
+  height: 15px;
+}
+.table-empty,
+.info-line {
+  padding: 0.85em 0.4em;
+}
+.info-line + .info-line {
+  border-top: 1px solid var(--line);
+}
+.metrics,
+.folders,
+.ws-columns {
+  display: grid;
+  gap: 1.25em;
+}
+.metrics {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 1.5em;
+}
+.metrics article {
+  padding: 1.2em;
+}
+.metrics img {
+  float: right;
+}
+.metrics strong {
+  font-size: 2.35em;
+  display: block;
+}
+.ws-columns {
+  grid-template-columns: minmax(0, 1.85fr) minmax(225px, 1fr);
+  align-items: start;
+}
+.filters {
+  display: flex;
+  gap: 1em;
+}
+.filters input,
+.ws .search {
+  width: min(100%, 620px);
+}
+.ws .search,
+.filters,
+.folders {
+  margin-bottom: 1.25em;
+}
+.folders {
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+}
+.folders button {
+  padding: 1em;
+}
+.folders button[aria-pressed='true'] {
+  border-color: var(--purple);
+}
+.file-upload {
+  position: relative;
+}
+.file-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.invite-form {
+  display: grid;
+  gap: 1em;
+}
+.invite-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+}
+.invite-fields > label {
+  min-width: 0;
+}
+.invite-fields input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.6em 0.8em;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.invite-fields input:focus-visible {
+  border-color: var(--purple);
+  outline: 2px solid var(--purple);
+  outline-offset: -2px;
+}
+.invite-form footer {
+  justify-content: flex-end;
+}
+@media (max-width: 520px) {
+  .invite-fields {
+    grid-template-columns: 1fr;
+  }
+}
+.ws .empty {
+  text-align: center;
+  padding: 3.5em 1em;
+}
+.empty img {
+  width: 155px;
+  margin: 0 auto 0.8em;
+}
+.denied {
+  padding: 2em;
+}
+.denied img,
+.denied h2 {
+  margin-bottom: 1em;
+}
+.denied a {
+  margin: 1em 0.6em 0 0;
+}
+.invitation {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background: #f8f7fc;
+  padding: 20px;
+}
+.invitation section {
+  width: min(1060px, 100%);
+  display: grid;
+  grid-template-columns: 44% 56%;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.invitation aside,
+.invitation article {
+  padding: clamp(24px, 3vw, 50px);
+}
+.invitation aside {
+  background: #f1ecff;
+  display: flex;
+  flex-direction: column;
+}
+.invitation aside > img {
+  width: 80%;
+  margin: auto;
+  padding-block: 3em;
+}
+.invitation article {
+  display: grid;
+  gap: 1em;
+}
+.invitation hr {
+  margin: 12px 0;
+}
+@media (max-width: 850px) {
+  .wizard {
+    width: 100%;
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+  .ws-columns {
+    grid-template-columns: 1fr;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  .onboarding {
+    display: block;
+    padding: 10px;
+  }
+  .wizard,
+  .ws,
+  .invitation section {
+    grid-template-columns: 1fr;
+  }
+  .wizard-sidebar {
+    padding: 15px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .wizard-sidebar h3,
+  .wizard-sidebar ol,
+  .practice-art {
+    display: none;
+  }
+  .wizard-body {
+    padding: 17px;
+  }
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+  .wizard-body header {
+    gap: 5px;
+  }
+  .ws-sidebar {
+    padding: 12px;
+    border-right: 0;
+  }
+  .ws-sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 10px;
+    padding: 4px 0;
+  }
+  .ws-sidebar nav small,
+  .ws-user {
+    display: none;
+  }
+  .ws-sidebar:has(.ws-user button),
+  .ws-sidebar:has(.ws-user a) .ws-user {
+    display: flex;
+    margin: 0;
+    padding: 0.35em;
+    border: none;
+  }
+  .ws-sidebar nav a {
+    padding: 0.45em;
+  }
+  .ws-bar {
+    min-height: 44px;
+  }
+  .filters,
+  .ws-heading,
+  .flow-row {
+    flex-wrap: wrap;
+  }
+  .invitation aside > img {
+    width: 110px;
+    padding: 0;
+    margin: 12px auto;
+  }
+  .flow .primary {
+    text-align: center;
+  }
+}
+
+.design-index {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 20px;
+}
+.design-index > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.design-index a {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  background: white;
+  color: var(--purple);
+}
+.ws-main {
+  min-width: 0;
+}
+/* Two-column range (>=651px): pin the shell to the viewport so the sidebar
+   stays put while only the content column scrolls. Same pattern as the
+   .wizard convention above. Mobile (<651px) keeps natural page scrolling. */
+@media (min-width: 651px) {
+  .ws {
+    height: 100svh;
+  }
+  .ws-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .ws-bar {
+    flex: none;
+  }
+  .ws-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .ws-sidebar {
+    overflow-y: auto;
+  }
+}
+@media (max-width: 650px) {
+  .ws,
+  .wizard,
+  .invitation section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ws-columns > * {
+  min-width: 0;
+}
+.field-control {
+  display: block;
+  position: relative;
+}
+.field-control img {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.flow .field-control img + input:not([type='checkbox']):not([type='file']) {
+  padding-left: 38px;
+}
+
+@media (min-width: 851px) {
+  .onboarding {
+    --page-inset: clamp(8px, 2svh, 26px);
+    padding-block: var(--page-inset);
+  }
+  .wizard {
+    height: min(834px, calc(100svh - 2 * var(--page-inset)));
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .wizard-sidebar {
+    padding-block: clamp(12px, 2svh, 24px);
+    overflow-y: auto;
+  }
+  .wizard-sidebar ol { gap: clamp(4px, 1.3svh, 14px); }
+  .wizard-sidebar li { padding-block: clamp(3px, .7svh, 8px); }
+  .practice-art {
+    flex: 0 1 auto;
+    min-height: 0;
+    object-fit: contain;
+    margin-bottom: 0;
+  }
+  .wizard-body {
+    min-height: 0;
+    padding-block: clamp(14px, 2.5svh, 32px);
+    gap: clamp(8px, 1.5svh, 16px);
+    overflow-y: auto;
+  }
+  .wizard-body header, .wizard-body footer { flex-shrink: 0; }
+  .wizard-body header { margin: 0; }
+  .wizard-body footer { padding-top: 0; }
+  .wizard-body .flow-card {
+    min-height: 0;
+    overflow-y: auto;
+    padding-block: clamp(12px, 2svh, 22px);
+  }
+  .wizard .card-title { margin-bottom: clamp(8px, 1.4svh, 18px); }
+  .wizard .field-grid { row-gap: clamp(6px, 1.2svh, 14px); }
+  .wizard .flow-row { padding-block: .5em; }
+  .wizard .notice { margin-block: .6em; }
+}
+@media (min-width: 851px) and (max-height: 760px) {
+  .wizard .flow-row { margin-top: .3em; padding-block: .25em; }
+  .wizard .flow-row p { margin-block: 0; }
+  .wizard .flow-row button { padding-block: .35em; }
+  .wizard .field-grid input:not([type='checkbox']),
+  .wizard .field-grid select,
+  .wizard .field-grid textarea { padding-block: .5em; }
+}
+.invite-form > img {
+  width: 28px;
+}
+.flow .file-upload {
+  gap: 8px;
+}
+.file-upload img {
+  width: 16px;
+}
+.flow .filters input,
+.flow input.search {
+  background: white url('../../assets/figma/search.svg') 14px center / 16px no-repeat;
+  padding-left: 40px;
+}
+
+/* ── Manage staff access (Firm Admin → Staff Management) ─────────────────────
+   .hint: muted helper lines; .toggles/.toggle: the independent Read / Write
+   checkboxes; .danger: the destructive revoke button. All inside .flow.ws. */
+.flow .hint {
+  color: #625d70;
+  font-size: 0.92em;
+  line-height: 1.45;
+  margin: 0.35em 0;
+}
+.flow .hint em,
+.toggle em {
+  display: block;
+  font-style: normal;
+  color: #8a8598;
+  font-weight: 400;
+  font-size: 0.85em;
+  margin-top: 2px;
+}
+.flow .toggles {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.flow .toggle {
+  flex: 1 1 240px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 10px;
+  background: #faf9fc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+.flow .toggle input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--purple);
+  cursor: pointer;
+}
+.flow .toggle input[type='checkbox']:disabled {
+  cursor: default;
+}
+.flow button.danger {
+  background: #fdecec;
+  color: var(--danger, #dc2626);
+  border: 1px solid #f5c6c6;
+  border-radius: 9px;
+  padding: 0.68em 1.2em;
+  font-weight: 650;
+  cursor: pointer;
+}
+.flow button.danger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

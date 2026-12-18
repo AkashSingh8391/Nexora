@@ -1,0 +1,393 @@
+
+--- Page 1 ---
+HAAWKS DECLOUD — DETAILED EDITION
+MVP Execution, Sprint and Delivery Plan
+A clear 55-working-day delivery roadmap from approved requirements to UAT-ready MVP, with the full
+functional breakdown behind every sprint.
+11 5 55
+AGILE SPRINTS WORKING DAYS / SPRINT TOTAL WORKING DAYS
+Prepared for Haawks Cloud
+Scope: MVP functionality, UX/Figma, frontend and backend development, database work, integrations, QA, staging, demos,
+client testing, approvals, and release readiness. Product analytics and instrumentation are excluded from this MVP plan.
+DETAILED EDITION
+--- Page 2 ---
+01 | Overview
+Purpose and Delivery Intent
+This plan translates the approved MVP scope into practical, demonstrable sprint outcomes so progress can be seen,
+tested, corrected, and approved as the product develops.
+The Haawks Decloud MVP will be delivered through eleven weekly Agile sprints. Each sprint is designed around a
+usable end-to-end flow rather than a collection of isolated screens. The working sequence begins with requirements and
+UX/Figma, continues through technical implementation and integration, and ends with internal QA, staging, client
+testing, feedback, fixes, and approval.
+The objective is to turn approved requirements and user journeys into real sprint deliverables. Frontend, backend,
+database, and integrations are treated as one connected experience. Internal QA happens before client testing, stable
+builds are demonstrated in staging, and blockers or dependency decisions are surfaced early rather than being carried
+silently.
+The 55-working-day timeline assumes timely access, decisions, credentials, testing, and approvals from the client.
+When an external dependency or approval is delayed, the affected task can move during sprint planning and will be
+documented through sprint reporting and the approval process.
+Source of Truth
+The MVP Product Requirements Document remains the authority for product requirements, user roles, and user
+journeys. This delivery plan organizes that approved scope into sprint-sized execution blocks; it does not replace the
+PRD.
+Analytics Are Outside This MVP
+Per current client direction, the plan does not include analytics foundations, event instrumentation, dashboards,
+analytics reporting, or analytics QA. The 55 working days are reserved for the MVP functionality and delivery
+activities described in this plan.
+--- Page 3 ---
+02 | Working Model
+How Every Feature Moves From Requirement to Approval
+The same delivery loop is repeated throughout the MVP so that design, engineering, QA, client validation, and
+approvals remain connected.
+01 Requirement
+02 User Flow
+03 UX / Figma
+04 Technical Planning
+05 Build
+06 Integration
+07 Internal QA
+08 Staging
+09 Demo
+10 Client Testing
+11 Fix / Re-test
+12 Approval
+This sequence is intentionally rigorous. A feature is not treated as complete merely because the code exists. It must be
+integrated, tested, demonstrated, validated by the client, corrected where necessary, re-tested, and then approved.
+--- Page 4 ---
+03 | 55-Day Roadmap
+Eleven Sprints, Five Working Days Each
+The schedule below shows the planned delivery sequence. Each sprint has a primary business flow, a defined
+UX/Figma focus, and a technical implementation focus. Rows marked UPDATED now carry additional confirmed
+PRD scope (Section 14).
+Sprint Days Primary Focus What Becomes Usable
+Project setup, app shell, navigation, environments
+1 Days 1–5 Foundation + Application Shell
+and technical foundation
+Account, Authentication, Roles & Secure sign-in, verification, role detection and
+2 Days 6–10
+Access authorized access
+Smart Drive + Client Files Client files, folders, documents, permissions, storage,
+3 Days 11–15
+(UPDATED) share links and version history / recycle bin
+Document Capture, Processing & Capture, processing, classification, review and final
+4 Days 16–20
+Classification filing
+Connectors + Backfill / Capture External connector authorization, discovery, sync,
+5 Days 21–25
+(UPDATED) backfill and bulk archive / NAS import
+Daily dashboard, client navigation, search, review
+6 Days 26–30 Staff Daily Work + Search / Review
+and document actions
+Request/checklist creation, client access, upload,
+Client Document Request + Client
+7 Days 31–35 completion tracking and native client mobile app /
+Upload (UPDATED)
+camera capture
+Email workspace, document association, chat and
+8 Days 36–40 Email Workspace + Communication
+notifications
+E-Signature + Payment-Locked Signature workflow, audit trail, payment-lock and
+9 Days 41–45
+Delivery controlled unlock
+Governance, evidence export, retention, teams and
+Audit + Evidence + Retention +
+10 Days 46–50 work groups, subscription & billing and the System
+Administration (UPDATED)
+Admin console
+MVP Integration + Regression QA + Cross-module testing, security/permission checks,
+11 Days 51–55
+Release Readiness critical fixes and UAT readiness
+--- Page 5 ---
+04 | Detailed Sprint Plan
+What We Will Deliver, Sprint by Sprint
+Each sprint below lists the full functionality checklist behind the sprint, the UX/Figma focus, and the expected usable
+outcome. Items marked NEW are capabilities confirmed against the PRD (Section 14) and added to this sprint.
+SPRINT 01 Foundation + Application Shell | Days 1-5
+Figma: Design system direction, application shell, navigation, common components and common states.
+Outcome: A stable project foundation is ready for feature development without repeatedly rebuilding core architecture.
+✓ Repository and branching strategy
+✓ Frontend / backend application foundation
+✓ Database foundation and migrations
+✓ Development, QA and staging environments
+✓ Initial CI/CD
+✓ API conventions
+✓ Logging and error tracking foundation
+✓ Core design system, application shell and navigation
+SPRINT 02 Account, Authentication, Roles & Access | Days 6-10
+Figma: Login, verification, account states, role navigation and access-denied states.
+Outcome: Users can authenticate and reach the correct experience based on their role and permissions.
+✓ Sign in / account access
+✓ Verification / session handling
+✓ User and firm relationship
+✓ Role identification
+✓ Server-side authorization / RBAC
+✓ Role-based navigation
+✓ Account / error states
+✓ Required security / audit events
+SPRINT 03 Smart Drive + Client Files | Days 11-15
+Figma: Dashboard, client list, client detail, client file, document list, upload, share-link and version/recycle-bin states,
+empty/error states.
+Outcome: Staff manage client documents through a structured Smart Drive experience, share files externally through
+controlled links, and recover prior versions or deleted items without risk to retained records.
+✓ Client structure
+✓ Client files
+✓ Folder structure
+✓ Document metadata
+✓ Upload / download
+✓ File permissions
+✓ File status
+--- Page 6 ---
+✓ Basic document actions
+✓ Storage integration
+✓ Share links: generation, permissions, expiry
+✓ Share links: password, revocation, access log
+✓ Per-viewer dynamic watermarking (policy-based)
+✓ Automatic version history on file change
+✓ Version view / restore
+✓ Recycle bin with recovery window
+✓ Retention-aware delete protection
+SPRINT 04 Document Capture, Processing & Classification | Days 16-20
+Figma: Processing, classification result, review queue, document review, correction, error/success states.
+Outcome: Documents can move from capture to reviewed and filed status through one connected workflow.
+✓ Capture / upload
+✓ Processing pipeline
+✓ Document status
+✓ Metadata
+✓ Classification
+✓ Confidence / review state
+✓ Review queue
+✓ Staff correction
+✓ Final placement
+✓ Error / retry handling
+SPRINT 05 Connectors + Backfill / Capture | Days 21-25
+Figma: Connector setup, authorization, status, backfill progress, "Import archive" flow and reconciliation report,
+reconnect/error states.
+Outcome: External documents enter the platform through supported connectors, and firms can additionally bring a
+server or NAS archive under management through bulk import — both flowing into the same processing pipeline.
+✓ Connector authentication / consent
+✓ Connection status
+✓ Document discovery
+✓ Backfill
+✓ Capture
+✓ Background processing
+✓ Retry / error handling
+✓ Connector status
+✓ Bulk archive import: folder tree / drag-drop
+✓ Bulk archive import: ZIP upload
+✓ Resumable, de-duplicated, checksum-verified
+✓ Reconciliation report per import
+SPRINT 06 Staff Daily Work + Search / Review | Days 26-30
+--- Page 7 ---
+Figma: Staff home, client navigation, search, filters, document detail, review and action states.
+Outcome: Staff complete a core daily document workflow end-to-end.
+✓ Home / dashboard
+✓ Client access
+✓ Search and filters
+✓ Document discovery
+✓ Document review
+✓ Review actions
+✓ File / update actions
+✓ Permissions
+SPRINT 07 Client Document Request + Client Upload | Days 31-35
+Figma: Firm request, checklist, client access/magic-link, native app capture and checklist screens, push notification
+states, upload status, error/success states.
+Outcome: The firm can request documents; the client can provide them by camera scan in the branded native app or by
+magic link in any browser; and the firm can review and complete the request.
+✓ Request creation
+✓ Checklist
+✓ Client access
+✓ Client upload
+✓ Request status
+✓ Notifications / reminders
+✓ Completion tracking
+✓ Native iOS/Android app build
+✓ Camera-first capture, edge detection, multi-page scan
+✓ Push notifications
+✓ Firm branding (name, logo)
+SPRINT 08 Email Workspace + Communication | Days 36-40
+Figma: Email list/detail, attachment/association flow, conversation list, chat and notifications.
+Outcome: Defined email and communication workflows operate end-to-end.
+✓ Email workspace
+✓ Email detail
+✓ Attachment handling
+✓ Client / document association
+✓ Search
+✓ Staff / client chat
+✓ Notifications
+✓ Permissions
+SPRINT 09 E-Signature + Payment-Locked Delivery | Days 41-45
+Figma: Signature request/signing/completion, locked document, payment/confirmation and unlock states.
+Outcome: The platform supports end-to-end signature handling and controlled delivery of payment-locked content.
+--- Page 8 ---
+✓ Signature request
+✓ Recipient handling
+✓ Client signing / approval
+✓ Status / reminders / completion
+✓ Required audit records
+✓ Payment-lock state
+✓ Client visibility
+✓ Payment/confirmation state & manual unlock
+SPRINT 10 Audit + Evidence + Retention + Administration | Days 46-50
+Figma: Audit, evidence, retention, team and work-group screens; trial/checkout/billing views; System Admin firm-
+management and feature-flag screens.
+Outcome: Governance and administrative workflows operate as an integrated part of the MVP, the firm's subscription
+and billing run end-to-end, and Haawks has a working platform-governance console.
+✓ Audit events and integrity requirements
+✓ Audit search / filter / export
+✓ Evidence pack generation / export
+✓ Retention review / disposal
+✓ Team management
+✓ User status / leavers
+✓ Work Groups
+✓ Task assignment
+✓ Stripe Checkout / Billing (monthly)
+✓ Trial state, VAT receipts, billing view
+✓ Failed-payment handling, read-only fallback
+✓ Per-firm price configuration
+✓ System Admin: firm search, suspend/reinstate
+✓ System Admin: legal hold placement/lift
+✓ Feature flags for staged rollout
+✓ Template & legal content versioning
+SPRINT 11 MVP Integration + Regression QA + Release Readiness | Days 51-55
+Figma: Final consistency pass, UAT/release states and unresolved-state review.
+Outcome: A release candidate — including the newly confirmed sharing, billing, mobile-capture, admin-console,
+versioning and bulk-import flows — is ready for client UAT and the next agreed release step.
+✓ Cross-module integration
+✓ Regression / end-to-end testing
+✓ Permission testing
+✓ Security checks
+✓ Critical bug fixing
+✓ Performance / reliability checks
+✓ Release preparation
+✓ UAT readiness
+--- Page 9 ---
+05 | Sprint Operating Rhythm
+The Standard Five-Day Sprint Procedure
+Every weekly sprint follows the same execution rhythm so the team and client know what should happen on each
+working day and what the sprint is expected to produce.
+Day What Happens
+Planning + UX/Figma + Technical Finalization. Confirm the user flow, acceptance criteria, Figma
+Day 1 direction, technical approach, stories/tasks, dependencies, and QA scenarios. The sprint objective and
+expected demo are confirmed, and any client inputs are identified.
+Development. Frontend, backend, database, and integration work progress in parallel where possible.
+Day 2 Any required client access, credential, or decision is raised immediately so it does not remain a hidden
+blocker.
+Development + Integration. The team connects components, tests the workflow as it forms, performs
+Day 3
+code review, tightens integration, and resolves clarifications that emerge during implementation.
+Internal QA + Staging. Functional, permission, validation, API, database, UI, error-handling, and
+Day 4
+integration checks are run. Critical issues are fixed and a stable build is deployed to staging for review.
+Demo + Client Testing + Reporting. The complete end-to-end sprint flow is demonstrated. Issues,
+Day 5 decisions, and carry-forward items are recorded. The client tests the build and either approves it or logs
+the required changes.
+--- Page 10 ---
+06 | UX, Validation & Approval
+UX/Figma Is Part of Every Sprint
+The design process is not a one-time activity at the beginning. Each sprint includes UX/Figma work for that sprint's
+user flow so engineering is built against a reviewed journey and complete interface states.
+Stage What It Confirms
+Confirm the actor, goal, trigger, permissions, rules, and expected result for the sprint
+Requirement review
+flow.
+User journey mapping Define the happy path together with alternate paths and likely error paths.
+Figma design Prepare the screens, navigation, and interactions required for the sprint flow.
+State design Cover loading, empty, validation, error, success, confirmation, and permission states.
+Technical review Check data/API needs, edge cases, and readiness before implementation handoff.
+Development handoff Provide a development-ready design reference for the implementation team.
+QA UX check Verify the delivered experience against the agreed user flow and interface states.
+UX acceptance principle: Each sprint should leave the flow understandable in normal, alternate, and error states. UX review
+is therefore connected to technical readiness and QA, not treated as a separate cosmetic step.
+07 | Reporting & Approval
+What Is Shown and When
+Progress is made visible through a predictable reporting and approval cycle. This keeps sprint acceptance, blockers,
+feedback, and carry-forward work explicit.
+✓ Sprint planning. Objective, end-to-end flow, Figma status, scope, dependencies, and acceptance criteria are
+aligned so the sprint scope is understood.
+✓ Daily internal stand-up. Completed work, next actions, blockers, and QA status are reviewed for internal
+visibility.
+✓ Sprint tracking. Task status, blockers, risks, and dependencies are tracked so issues are escalated early.
+✓ Sprint demo. The working end-to-end flow is shown alongside the UX reference and known limits for client
+review.
+✓ Client testing. Test outcomes, bugs, UX feedback, clarifications, and change requests are captured and
+categorized.
+✓ Re-test. Applied fixes are verified against the reported issue and acceptance requirements.
+✓ Sprint closure. Done work, pending items, open issues, carry-forward items, and approval status are documented.
+--- Page 11 ---
+08 | Status & Quality Gates
+A Shared Definition of Progress
+The following status language is used so the team and client have a common understanding of where work stands at
+any point in the sprint.
+Status Meaning
+Planned Agreed for the sprint but not started.
+In Progress Implementation is underway.
+Internal QA Development is complete and internal testing is running.
+Staging A stable build is ready for review.
+Client Testing Client validation is in progress.
+Feedback / Fix Issues or clarifications are being handled.
+Re-test Applied fixes are being verified.
+Approved Acceptance criteria are met and approved.
+Carry Forward Work is explicitly moved to a later sprint or backlog.
+Blocked Work is waiting on a dependency or decision.
+09 | Definition of Done
+Coding Is Not the Finish Line
+A feature or user flow is only complete after it has passed the full delivery and validation process.
+Built → code reviewed → integrated → internally QA tested → deployed to staging → demonstrated end to end
+→ client tested → fixes applied → retested → approved.
+Anything that has not completed this sequence remains unfinished work, even if implementation has started or the
+feature compiles successfully.
+--- Page 12 ---
+10 | Environments & Release Flow
+From Active Development to Production
+The MVP progresses through controlled environments so development, internal testing, client validation, and live
+release are clearly separated.
+✓ Development. Active implementation and developer verification.
+✓ QA. Internal functional and integration testing.
+✓ Staging. Stable build used for demos, client testing, and UAT.
+✓ Production. Approved live release.
+Release path: Development → QA → Staging → Client Approval / UAT → Production
+11 | Responsibilities
+What the Client and Development Team Must Provide
+The 55-day plan depends on both delivery execution and timely collaboration. The responsibilities below identify the
+inputs that keep each sprint moving.
+Client Responsibilities
+✓ Provide timely requirement clarifications and decisions.
+✓ Give UX/Figma feedback when approval is needed.
+✓ Provide credentials, API access, and third-party approvals.
+✓ Test each sprint on time and return feedback.
+✓ Approve promptly or document change requests clearly.
+✓ Flag early when testing or decisions are likely to take longer.
+Development Team Responsibilities
+✓ Technical planning and architecture.
+✓ UX implementation coordination and Figma handoff.
+✓ Frontend, backend, database, and integration delivery.
+✓ Robust error handling, internal QA, and bug fixing.
+✓ Staging deployments and sprint demos.
+✓ Sprint reporting, technical documentation, and release preparation.
+--- Page 13 ---
+12 | MVP Completion
+What Happens After Sprint 11
+The final sprint produces a release candidate that is prepared for client UAT and the agreed production release process.
+Final stabilization and UAT then lead into the approved release step.
+The MVP is intended to be a usable product that real users can try. Post-MVP evaluation, processing of user feedback
+for subsequent development, or planning for a later phase sits outside the 55-working-day sprint count unless separately
+agreed.
+Planning note: 11 sprints × 5 working days = 55 working days. Sprint sequencing is an execution plan based on the MVP
+functional scope. Task allocation can shift during sprint planning when dependencies or client decisions require a change,
+and those shifts are documented through sprint reporting and approval.
+13 | Scope Clarification
+Analytics / Instrumentation Are Excluded
+This point is repeated intentionally because it directly affects the 55-day delivery commitment and what the
+development team is expected to build during the MVP period.
+Per current client direction, the MVP plan does not include product analytics or instrumentation. There is no analytics
+foundation, no event wiring, no analytics dashboards, no analytics reporting, and no analytics QA within this delivery
+plan.
+The 55 working days are reserved for MVP functionality, UX/Figma, implementation, integrations, internal QA,
+staging, demos, client testing, fixes, approvals, and release readiness.
+14 | Final Working Model
+The Complete Loop
+PRD → User Flow → UX/Figma → Technical Planning → 5-Day Sprint → Development → Integration → Internal QA →
+Staging → End-to-End Demo → Client Testing → Feedback → Fix / Re-test → Approval → Sprint Report → Next Sprint
+→ MVP Complete → UAT / Production
+HAAWKS DECLOUD MVP
+Clear scope. Visible progress. Tested delivery. Documented approval.

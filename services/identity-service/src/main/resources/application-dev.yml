@@ -1,0 +1,20 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+# Dev-only: enable debug mode to echo OTP codes to the frontend for easy testing.
+identity:
+  debug: true
+
+logging:
+  level:
+    com.haawks: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.flywaydb.core: INFO

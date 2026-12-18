@@ -1,0 +1,21 @@
+# Haawks identity-service — thin JRE image for ECS Fargate.
+# Build the jar locally first (Gradle), then:
+#   docker build -f docker/Dockerfile.identity-service \
+#     --build-arg JAR=services/identity-service/build/libs/identity-service-0.1.0-SNAPSHOT.jar .
+# All config is injected via environment on the ECS task
+# (DB_URL, DB_USER, DB_PASS, FLYWAY_USER/PASS, JWT_SECRET,
+#  REDIS_HOST/PORT, IDENTITY_DEBUG, SERVER_PORT).
+# NOTE: this MUST be the Spring Boot fat jar (no "-plain" suffix); the
+# "-plain.jar" is the thin jar and `java -jar` on it does NOT start the app.
+# The app is built with a JDK 25 toolchain (class file version 69), so the
+# runtime must be a JRE >= 25 — JRE 21 only understands up to class 65 and
+# the task dies at boot with UnsupportedClassVersionError (class 69).
+ARG JAR=services/identity-service/build/libs/identity-service-0.1.0-SNAPSHOT.jar
+FROM eclipse-temurin:25-jre-jammy
+# Re-declare: an ARG declared before FROM is not visible after it.
+ARG JAR
+WORKDIR /app
+COPY ${JAR} app.jar
+ENV SERVER_PORT=8082
+EXPOSE 8082
+ENTRYPOINT ["java","-XX:MaxRAMPercentage=75.0","-XX:+UseG1GC","-Djava.security.egd=file:/dev/./urandom","-jar","app.jar"]

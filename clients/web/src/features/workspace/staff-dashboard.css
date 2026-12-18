@@ -1,0 +1,393 @@
+/**
+ * Sprint 2 — Staff Dashboard · Assigned Clients (Figma 71:13).
+ *
+ * This CSS styles the MAIN CONTENT ONLY. The sidebar and topbar come from
+ * Workspace.tsx / firm-dashboard.css / flows.css.
+ */
+
+/* ── Content wrapper ── */
+
+.sd-content {
+  padding: 30px 34px 40px;
+}
+
+.sd-main-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.sd-main-title {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 32px;
+  color: #211d36;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.sd-main-subtitle {
+  font-weight: 500;
+  font-size: 14px;
+  color: #625e74;
+  margin: 8px 0 0;
+}
+
+.sd-main-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.sd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.sd-btn-primary {
+  background: #6339f4;
+  color: #fff;
+}
+
+.sd-btn-primary:hover {
+  background: #552ed6;
+}
+
+.sd-btn-ghost {
+  background: #f0ebf8;
+  color: #604397;
+}
+
+.sd-btn-ghost:hover {
+  background: #e4ddf5;
+}
+
+.sd-btn-review {
+  margin-right: 12px;
+}
+
+/* ── Two-column grid ── */
+
+.sd-cols {
+  display: grid;
+  grid-template-columns: 1fr 402px;
+  gap: 20px;
+  align-items: start;
+}
+
+.sd-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sd-col-right {
+  position: sticky;
+  top: 91px;
+}
+
+/* ── Cards ── */
+
+.sd-card {
+  background: #fff;
+  border: 1px solid #e6e2ed;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sd-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 0;
+}
+
+.sd-card-head h2 {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 18px;
+  color: #211d36;
+  margin: 0;
+}
+
+.sd-card-breadcrumb {
+  font-weight: 500;
+  font-size: 12px;
+  color: #625e74;
+  margin: 4px 0 0;
+}
+
+.sd-card-divider {
+  height: 1px;
+  background: #e6e2ed;
+  margin: 14px 20px 0;
+}
+
+.sd-card-divider--inset {
+  margin: 14px 20px 0;
+}
+
+.sd-card-status {
+  padding: 24px 20px;
+  font-size: 13px;
+  color: #625e74;
+}
+
+.sd-card-error {
+  padding: 12px 20px;
+}
+
+/* ── Pills ── */
+
+.sd-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 23px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.sd-pill-lavender {
+  background: #f0ebff;
+  color: #6339f4;
+}
+
+.sd-pill-green {
+  background: #e7f3ef;
+  color: #23684f;
+}
+
+.sd-pill-sm {
+  height: 20px;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+/* ── Client row ── */
+
+.sd-client-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 20px;
+}
+
+.sd-client-row + .sd-client-row {
+  border-top: 1px solid #efedf5;
+}
+
+.sd-client-name:hover,
+.sd-client-name:focus-visible {
+  color: #6339f4;
+  text-decoration: underline;
+}
+
+.sd-client-avatar {
+  width: 41px;
+  height: 41px;
+  border-radius: 10px;
+  background: #f0ebff;
+  color: #6339f4;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sd-client-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+
+.sd-client-name {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 17px;
+  color: #211d36;
+}
+
+.sd-client-meta {
+  font-weight: 500;
+  font-size: 13px;
+  color: #625e74;
+  margin: 2px 0 0;
+}
+
+.sd-client-folder {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #211d36;
+}
+
+.sd-client-folder img {
+  width: 18px;
+  height: 18px;
+}
+
+.sd-client-access {
+  font-weight: 500;
+  font-size: 12px;
+  color: #625e74;
+  margin-left: 4px;
+}
+
+/* ── Document rows ── */
+
+.sd-doc-list {
+  padding: 0 20px 12px;
+}
+
+.sd-doc-row {
+  display: grid;
+  grid-template-columns: 32px 1fr 110px 70px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid #e6e2ed;
+}
+
+.sd-doc-row:last-child {
+  border-bottom: none;
+}
+
+.sd-doc-row:hover {
+  background: #faf9fd;
+  margin: 0 -20px;
+  padding: 10px 20px;
+  border-radius: 6px;
+}
+
+.sd-doc-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f0ebff;
+}
+
+.sd-doc-icon img {
+  width: 18px;
+  height: 18px;
+}
+
+.sd-doc-name {
+  font-weight: 700;
+  font-size: 13px;
+  color: #211d36;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sd-doc-type {
+  font-weight: 500;
+  font-size: 12px;
+  color: #625e74;
+}
+
+.sd-doc-date {
+  font-weight: 500;
+  font-size: 12px;
+  color: #625e74;
+  text-align: right;
+}
+
+/* ── Tasks ── */
+
+.sd-task-section {
+  padding: 0 20px;
+}
+
+.sd-task-section + .sd-task-section {
+  padding-top: 4px;
+}
+
+.sd-task-block {
+  padding: 14px 0;
+}
+
+.sd-task-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: #6036b1;
+  margin: 0;
+}
+
+.sd-task-meta {
+  font-weight: 500;
+  font-size: 12px;
+  color: #625e74;
+  margin: 4px 0 0;
+}
+
+.sd-task-due {
+  font-weight: 700;
+  font-size: 12px;
+  color: #211d36;
+  margin: 8px 0 0;
+}
+
+/* ── Upload button in topbar ── */
+
+.ws-bar-upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 20px;
+  background: #6339f4;
+  color: #fff;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.ws-bar-upload:hover {
+  background: #552ed6;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 1100px) {
+  .sd-cols {
+    grid-template-columns: 1fr;
+  }
+  .sd-col-right {
+    position: static;
+  }
+}
+
+@media (max-width: 800px) {
+  .sd-content {
+    padding: 20px 16px;
+  }
+}

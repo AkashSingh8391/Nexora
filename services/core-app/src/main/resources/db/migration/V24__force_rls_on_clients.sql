@@ -1,0 +1,14 @@
+-- V24: Security-audit ISSUE 2 — close the FORCE-RLS gap on `clients`.
+--
+-- V9 enabled + FORCED row-level security on every tenant_common table that
+-- existed at the time. V21 later created tenant_common.clients with
+-- `ENABLE ROW LEVEL SECURITY` only, so the table OWNER bypasses the tenant
+-- policy (every other tenant table has FORCE on). On the shared RDS the
+-- owner is the migrator/admin path; a superuser or owner connection
+-- reading `clients` would therefore see every firm's rows.
+--
+-- This migration converges `clients` onto the same posture as the rest of
+-- the schema: FORCE on, so even the owning role is filtered. Idempotent —
+-- re-running is a no-op. The runtime role (haawks_app, NOBYPASSRLS +
+-- non-owner) is unaffected: it was already policy-filtered.
+ALTER TABLE tenant_common.clients FORCE ROW LEVEL SECURITY;

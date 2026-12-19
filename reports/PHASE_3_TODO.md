@@ -55,18 +55,18 @@
 
 ## Config-hygiene findings (decide, not auto-fixed)
 
-- [ ] **Dead/unbound toggle `haawks.ocr.ocr-completed-publish-enabled`**
+- [ ] **Dead/unbound toggle `nexora.ocr.ocr-completed-publish-enabled`**
       (`application.yml` line ~182, `OCR_COMPLETED_PUBLISH_ENABLED`,
-      default `true`). `OcrProperties` (prefix `haawks.ocr`) has NO
+      default `true`). `OcrProperties` (prefix `nexora.ocr`) has NO
       `ocrCompletedPublishEnabled` field, so this key binds to nothing;
       the REAL `OCR_COMPLETED` publisher gate is
-      `haawks.capture.ocr-completed-publish-enabled`
+      `nexora.capture.ocr-completed-publish-enabled`
       (`CAPTURE_OCR_COMPLETED_PUBLISH_ENABLED`, default **false**).
       Decide: delete the dead key (recommended — it defaults to `true`,
       the opposite of the effective gate, and invites confusion) or bind
       it + document which is authoritative.
 - [ ] **`OcrProperties.enabled` vs pipeline enablement:** `OCR_ENABLED`
-      (`haawks.ocr.enabled`, default false) is the single master switch
+      (`nexora.ocr.enabled`, default false) is the single master switch
       for the OCR step (`OcrExtractionStep.Skipped` when off). Fine as
       documented; just confirm the runbook/CI matrix always sets it
       together with `OCR_PYTHON` / `OCR_TESSERACT` so the toolchain
@@ -107,7 +107,7 @@
       traineddata to the prefix when needed; the Dockerfile pins `eng`
       only today.
 - [ ] **Durable venv note:** `~/.tools/ocr-venv` is a copy of the working
-      `/tmp/haawks-ocr-venv`. The Docker image is the canonical runtime
+      `/tmp/nexora-ocr-venv`. The Docker image is the canonical runtime
       (pinned toolchain); on a fresh dev host, re-provision via
       `ocr/requirements.txt` + the Tesseract pin in `ocr/Dockerfile`
       (or the `.tools/` convention).

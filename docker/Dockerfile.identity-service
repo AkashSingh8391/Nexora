@@ -1,4 +1,4 @@
-# Haawks identity-service — thin JRE image for ECS Fargate.
+# Nexora identity-service — thin JRE image for ECS Fargate.
 # Build the jar locally first (Gradle), then:
 #   docker build -f docker/Dockerfile.identity-service \
 #     --build-arg JAR=services/identity-service/build/libs/identity-service-0.1.0-SNAPSHOT.jar .

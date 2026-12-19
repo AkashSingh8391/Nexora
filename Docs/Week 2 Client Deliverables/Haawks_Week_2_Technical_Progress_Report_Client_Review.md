@@ -27,7 +27,7 @@ Work Group. Removing the remaining grant ends that access.
 
 The last two pages show the current Figma designs for sign-in, administrator
 MFA and staff access. You can review the screens directly in the PDF (use the
-links in `Haawks_Week_2_Client_Deliverables.md` to open them in Figma). We
+links in `Nexora_Week_2_Client_Deliverables.md` to open them in Figma). We
 welcome feedback on the wording and access rules. The development team owns
 the remaining engineering checks.
 

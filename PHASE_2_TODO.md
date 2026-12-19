@@ -4,7 +4,7 @@ Carried from the audit, execution, and connectivity runs (2026-12-08, branch `sp
 
 ## Correctness / hardening
 
-- [ ] **F-1 — Identify & stop stray flag-OFF core-app dispatchers.** During the broker-down window a poller running with `HAAKWS_OUTBOX_KAFKA_ENABLED` unset/`false` deferred the live v2 outbox row (`PENDING`, `last_error="kafka outbox disabled; deferred"`), delaying its delivery until a flag-ON poller reclaimed it. No loss, but it shows a single outbox table shared by multiple dispatchers with *different flag states* is fragile. Actions: (a) confirm only one core-app instance polls the outbox in this env; (b) add a **log line on the PENDING-defer finish** in `OutboxDispatcher.dispatchDocumentCaptured` (today it's silent — that's how it hid); (c) consider a startup log of the resolved `haawks.outbox.kafka-enabled` value so flag state is auditable.
+- [ ] **F-1 — Identify & stop stray flag-OFF core-app dispatchers.** During the broker-down window a poller running with `HAAKWS_OUTBOX_KAFKA_ENABLED` unset/`false` deferred the live v2 outbox row (`PENDING`, `last_error="kafka outbox disabled; deferred"`), delaying its delivery until a flag-ON poller reclaimed it. No loss, but it shows a single outbox table shared by multiple dispatchers with *different flag states* is fragile. Actions: (a) confirm only one core-app instance polls the outbox in this env; (b) add a **log line on the PENDING-defer finish** in `OutboxDispatcher.dispatchDocumentCaptured` (today it's silent — that's how it hid); (c) consider a startup log of the resolved `nexora.outbox.kafka-enabled` value so flag state is auditable.
 - [ ] **F-3 — Harden async Kafka send.** `KafkaTemplate.send` returns a `CompletableFuture`; the outbox RETRY path (and the OCR publisher) catch only **synchronous** failures. Add `.whenComplete` → mark RETRY (outbox) so an already-accepted-but-failed delivery re-drives instead of staying SENT. Pre-existing nuance (documented in P0 report §8); out of Phase-2 scope.
 - [ ] **Consumer transient-storage retry (live).** The requeue + `CaptureJobDrainRunner` path is code-audited and unit/integration-covered, but a *live* Wasabi transient failure was not forced. Add a controlled test (e.g. an unreachable storage key) to drive `STORAGE_FETCH_FAILED` → `requeueForRetry` → drain re-drive to PROCESSED, closing the "Retries" requirement at full live coverage.
 
@@ -22,7 +22,7 @@ Carried from the audit, execution, and connectivity runs (2026-12-08, branch `sp
 ## Cleanup (shared-DB / shared-store rule — do only with approval)
 
 - [ ] **P2 test tenant data** (dev, disposable): tenant `1e95d2e7-5ac9-4c91-8e06-50a5d88f6c52` — firm, user, client, matter, 2 files, 2 capture rows, 6 processing-job rows, 2 outbox rows, + 2 Wasabi objects under storage-key prefix `1e95d2e7-…`. Leave in place unless cleanup is requested (mirrors the rule-15 approval pattern).
-- [ ] **Kafka test residue:** `haawks.documents.dlq` holds 3 intentional malformed payloads; `haawks.documents.captured` holds this run's records (default retention reaps them). Optionally reset the `capture-service` consumer group offset or consume-through so a fresh run starts clean.
+- [ ] **Kafka test residue:** `nexora.documents.dlq` holds 3 intentional malformed payloads; `nexora.documents.captured` holds this run's records (default retention reaps them). Optionally reset the `capture-service` consumer group offset or consume-through so a fresh run starts clean.
 
 ## Deferred / out-of-scope (explicitly NOT in Phase 2)
 

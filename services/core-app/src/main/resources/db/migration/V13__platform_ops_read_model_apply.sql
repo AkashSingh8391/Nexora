@@ -77,19 +77,19 @@ DO $$
 BEGIN
     BEGIN
         GRANT SELECT ON tenant_common.platform_ops_firms
-               TO haawks_app, haawks_migrator;
+               TO nexora_app, nexora_migrator;
     EXCEPTION WHEN others THEN
         NULL;
     END;
     BEGIN
         GRANT SELECT ON tenant_common.platform_ops_members
-               TO haawks_app, haawks_migrator;
+               TO nexora_app, nexora_migrator;
     EXCEPTION WHEN others THEN
         NULL;
     END;
     BEGIN
         GRANT SELECT ON tenant_common.platform_ops_audit
-               TO haawks_app, haawks_migrator;
+               TO nexora_app, nexora_migrator;
     EXCEPTION WHEN others THEN
         NULL;
     END;

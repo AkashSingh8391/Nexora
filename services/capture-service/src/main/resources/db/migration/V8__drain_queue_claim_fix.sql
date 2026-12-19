@@ -29,8 +29,8 @@
 -- V7 remains in history (its checksum is unchanged); this V8 DROPs and
 -- re-CREATEs the same function so the shared DB (already at V7) is repaired
 -- in place. Idempotent + guarded-ownership, mirroring V11's least-privilege
--- posture (SECURITY DEFINER, owned by haawks_migrator/BYPASSRLS, EXECUTE to
--- exactly haawks_app + haawks_migrator, never PUBLIC).
+-- posture (SECURITY DEFINER, owned by nexora_migrator/BYPASSRLS, EXECUTE to
+-- exactly nexora_app + nexora_migrator, never PUBLIC).
 -- =============================================================================
 
 DROP FUNCTION IF EXISTS tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER);
@@ -81,17 +81,17 @@ END;
 $$;
 
 -- Ownership: the function must run with BYPASSRLS, i.e. be owned by
--- haawks_migrator (V9). Guarded so a restricted DBA degrades to "owned by
+-- nexora_migrator (V9). Guarded so a restricted DBA degrades to "owned by
 -- the DBA role" (still BYPASSRLS / superuser in the local shared-DB setup) —
 -- identical posture to V11.
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
         BEGIN
             ALTER FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER)
-                OWNER TO haawks_migrator;
+                OWNER TO nexora_migrator;
         EXCEPTION WHEN insufficient_privilege THEN
-            RAISE NOTICE 'could not reassign drain claim function ownership to haawks_migrator';
+            RAISE NOTICE 'could not reassign drain claim function ownership to nexora_migrator';
         END;
     END IF;
 END
@@ -101,11 +101,11 @@ $$;
 REVOKE EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) FROM PUBLIC;
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) TO nexora_migrator;
     END IF;
 END
 $$;

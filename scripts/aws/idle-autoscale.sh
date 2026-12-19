@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Haawks decloud — idle auto-scaling for the three Fargate services ($0 new cost).
+# Nexora decloud — idle auto-scaling for the three Fargate services ($0 new cost).
 #
 # What it does:
 #   SLEEP : target-tracking on ALB "RequestCountPerTarget" — 5 min of idle
@@ -15,14 +15,14 @@
 set -uo pipefail
 AWS="${AWS:-aws}"
 REGION="${REGION:-ap-southeast-2}"
-CLUSTER="${CLUSTER:-haawks-dev}"
+CLUSTER="${CLUSTER:-nexora-dev}"
 ACCOUNT="${ACCOUNT:-501683249154}"
 
-LB="arn:aws:elasticloadbalancing:$REGION:$ACCOUNT:loadbalancer/app/haawks-web/f201b79ab0aea742"
+LB="arn:aws:elasticloadbalancing:$REGION:$ACCOUNT:loadbalancer/app/nexora-web/f201b79ab0aea742"
 declare -A TG=(
-  [haawks-core-app]="arn:aws:elasticloadbalancing:$REGION:$ACCOUNT:targetgroup/haawks-core-tg/b5e2c9f3d797e65e"
-  [haawks-identity-service]="arn:aws:elasticloadbalancing:$REGION:$ACCOUNT:targetgroup/haawks-identity-tg/6f1670e7f5beacec"
-  [haawks-web]="arn:aws:elasticloadbalancing:$REGION:$ACCOUNT:targetgroup/haawks-web-ip-tg/0ffcb45ab5041e9e"
+  [nexora-core-app]="arn:aws:elasticloadbalancing:$REGION:$ACCOUNT:targetgroup/nexora-core-tg/b5e2c9f3d797e65e"
+  [nexora-identity-service]="arn:aws:elasticloadbalancing:$REGION:$ACCOUNT:targetgroup/nexora-identity-tg/6f1670e7f5beacec"
+  [nexora-web]="arn:aws:elasticloadbalancing:$REGION:$ACCOUNT:targetgroup/nexora-web-ip-tg/0ffcb45ab5041e9e"
 )
 
 # This CLI build wants NESTED metric specs (CustomizedMetricSpecification
@@ -34,7 +34,7 @@ put_policy() { # svc tg
 
   # ── SLEEP: 5 min idle -> desired 0 ─────────────────────────────
   "$AWS" application-autoscaling put-scaling-policy --cli-input-json "{
-    \"PolicyName\": \"haawks-$svc-sleep\",
+    \"PolicyName\": \"nexora-$svc-sleep\",
     \"ServiceNamespace\": \"ecs\",
     \"ResourceId\": \"$rid\",
     \"ScalableDimension\": \"$dim\",
@@ -60,7 +60,7 @@ put_policy() { # svc tg
   # (target-tracking form: step-scaling can't carry a custom metric
   # in this API version; "503 sum >= 1 -> +1" via DisableScaleIn)
   "$AWS" application-autoscaling put-scaling-policy --cli-input-json "{
-    \"PolicyName\": \"haawks-$svc-wake\",
+    \"PolicyName\": \"nexora-$svc-wake\",
     \"ServiceNamespace\": \"ecs\",
     \"ResourceId\": \"$rid\",
     \"ScalableDimension\": \"$dim\",
@@ -83,7 +83,7 @@ put_policy() { # svc tg
 }
 
 echo "== idle auto-scaling: 0..1 + sleep/wake policies =="
-for svc in haawks-core-app haawks-identity-service haawks-web; do
+for svc in nexora-core-app nexora-identity-service nexora-web; do
   echo "$svc:"
   "$AWS" application-autoscaling register-scalable-target \
     --service-namespace ecs \

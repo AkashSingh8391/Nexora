@@ -2,7 +2,7 @@
 
 **Status: PROPOSED — no OCR provider exists in the repo yet.**
 
-The Haawks Decloud pipeline (Sprint 4) is:
+The Nexora pipeline (Sprint 4) is:
 
 ```
 upload (core-app) → capture registration (core-app, document_captures / V31)
@@ -17,7 +17,7 @@ engine, so the provider can be swapped without touching this module.
 
 ## 1. What this service expects to receive
 
-**Kafka topic:** `haawks.documents.ocr-completed` (string JSON payload,
+**Kafka topic:** `nexora.documents.ocr-completed` (string JSON payload,
 consumer group `capture-service`).
 
 An `OCR_COMPLETED` event carries the extracted text of one captured
@@ -72,7 +72,7 @@ duplicate the OCR module). Any other MIME type → no text → `PENDING`.
 
 ## 3. What this service publishes (next stages)
 
-**Kafka topic:** `haawks.documents.metadata-extracted` (string JSON):
+**Kafka topic:** `nexora.documents.metadata-extracted` (string JSON):
 
 ```json
 {
@@ -94,7 +94,7 @@ The event carries **pointers, not payloads** — classification / client
 matching / review queue read the full structured metadata from
 `tenant_common.document_metadata` (or via a later read API), which keeps
 the event small and the single source of truth in the DB. Publishing is
-toggleable (`haawks.capture.metadata-publish-enabled`) and a publish
+toggleable (`nexora.capture.metadata-publish-enabled`) and a publish
 failure never fails the extraction (it is logged; the row is already
 persisted).
 

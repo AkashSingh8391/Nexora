@@ -1,11 +1,11 @@
 
 --- Page 1 ---
-HAAWKS DECLOUD
+NEXORA DECLOUD
 Product Requirements Document - Full Project
 Global, encrypted, audit-ready cloud storage for regulated firms
 Engineering & Design Specification - prepared for the development team
 Document Product Requirements Document (PRD) - Full Project
-Product Haawks Decloud - Smart Drive & Private Vault
+Product Nexora - Smart Drive & Private Vault
 Version v7.0 - complete specification (supersedes v6; incorporates the
 MVP PRD v1.0 as Phase 1)
 Date July 2026
@@ -14,7 +14,7 @@ Status Confidential - for internal & developer use
 Convention Every requirement carries a phase: [P1] ships in the MVP release;
 [P2] second phase; [P3] third phase. Unmarked requirements
 within a [P1] section are [P1].
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 1 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 1 of 53
 --- Page 2 ---
 Contents
 1. Introduction, Purpose & Release Phasing
@@ -40,14 +40,14 @@ Contents
 21. Shared Platform vs Sector Layer
 22. Assumptions, Constraints & Out of Scope
 23. Glossary
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 2 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 2 of 53
 --- Page 3 ---
 1. Introduction, Purpose & Release Phasing
-This Product Requirements Document defines the complete Haawks Decloud product: what it must do,
+This Product Requirements Document defines the complete Nexora product: what it must do,
 how it must behave, and the standards it must meet, across all planned phases. It supersedes PRD v6
 and incorporates the MVP PRD v1.0 as Phase 1. It is the single source of truth for the engineering,
 design, security and QA teams.
-Haawks Decloud is a globally capable, encrypted, audit-ready cloud storage platform with configurable
+Nexora is a globally capable, encrypted, audit-ready cloud storage platform with configurable
 regional data residency (UK first, EU next), built for regulated professional services firms - accountants
 first, then solicitors and financial advisers. It is not a workflow tool or practice management platform.
 It is the controlled document layer that sits underneath the tools a firm already uses, replacing the
@@ -88,7 +88,7 @@ Intelligent Doc; compliance-gap detection & absence-based flagging. Ledger-
 sync auto-unlock; native client-to-firm payments (Stripe Connect / GoCardless);
 GoCardless mandate at engagement signature. Blockchain anchoring (Polygon)
 incl. retroactive anchoring of P1 roots. Private Vault. Full screen-capture
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 3 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 3 of 53
 --- Page 4 ---
 Phase Scope
 protection. Plan tiers; Bacs Direct Debit. WOPI in-browser Office editing. Client
@@ -101,10 +101,10 @@ Outbound practice-management integrations (TaxDome, Karbon,
 BrightManager). Public API & webhooks. Shared mailboxes; data escrow
 formalisation.
 Guiding principle
-Firms keep their existing tools. Haawks replaces the messy storage layer beneath them with one
+Firms keep their existing tools. Nexora replaces the messy storage layer beneath them with one
 system built for how regulated firms actually operate - read-only against every connected system,
 no rip-and-replace, no staff retraining, no client accounts.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 4 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 4 of 53
 --- Page 5 ---
 2. Product Overview
 2.1 Vision & mission
@@ -119,7 +119,7 @@ transit but indexed server-side so search, preview, AI auto-structuring, integra
 collaboration operate. This is where the bulk of day-to-day work happens, and the only
 environment in Phase 1.
 • Private Vault [P2] - a zero-knowledge environment for the most sensitive records. Files are
-encrypted client-side before they leave the device, so even Haawks cannot read them. AI
+encrypted client-side before they leave the device, so even Nexora cannot read them. AI
 indexing, server-side preview, Office editing and Intelligent Doc do not apply by design; the
 trade-off for maximum confidentiality is that intelligent features are limited. Auto-capture
 never routes into the Vault; movement in is always an explicit user action so client-side keys
@@ -138,17 +138,17 @@ practice manager or SMCR-named sharing policy, manage connectors
 manager who owns the firm account. and team, oversee storage, export
 audit evidence, manage plan and
 billing.
-Client (external) A client of a firm - not a Haawks Upload requested documents, view
+Client (external) A client of a firm - not a Nexora Upload requested documents, view
 account holder. Interacts through the shared files, sign and approve, pay for
 client app or magic links (11.6). completed work, message the firm -
 no account, dashboard or workflow of
 their own.
-System Admin Haawks internal operations & Verification workflows, platform
-(Haawks) compliance staff. configuration, governance,
+System Admin Nexora internal operations & Verification workflows, platform
+(Nexora) compliance staff. configuration, governance,
 moderation, analytics and platform-
 wide reporting - metadata and
 governance only.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 5 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 5 of 53
 --- Page 6 ---
 2.4 Platforms
 • Web application (responsive, desktop-first) [P1] - the firm’s primary working surface.
@@ -156,15 +156,15 @@ Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 5 of
 viewing, signing, locked deliverables, chat, push notifications; firm-branded.
 • Magic links (browser, no app) [P1] - every client flow fully completable from an emailed
 tokenised link; invitations always carry both paths.
-• Staff mobile apps (iOS / Android) [P2] - scan/share-to-Haawks capture, viewing, approvals
+• Staff mobile apps (iOS / Android) [P2] - scan/share-to-Nexora capture, viewing, approvals
 on the move.
 • Desktop sync agent / watcher (Windows and macOS) [P2] - watches configured local folders,
-auto-captures new and changed files, and mirrors selected Haawks folders locally with offline
+auto-captures new and changed files, and mirrors selected Nexora folders locally with offline
 mode and non-destructive conflict resolution.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 6 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 6 of 53
 --- Page 7 ---
 3. How the Product Works - Front Stage & Back Stage
-3.1 Front stage - how a firm actually uses Haawks (6 steps)
+3.1 Front stage - how a firm actually uses Nexora (6 steps)
 Step Stage What happens
 1 Connect Files flow in from Microsoft 365, Xero, Google Drive,
 Dropbox [P1]; QuickBooks, FreeAgent, Sage, TaxCalc,
@@ -177,7 +177,7 @@ a file lands - including the historical archive at first
 connection.
 3 Work Staff find, share, sign, deliver and email exactly as they
 always have - no new way of working to learn.
-4 Adopt naturally New files keep landing automatically. Haawks becomes the
+4 Adopt naturally New files keep landing automatically. Nexora becomes the
 firm’s default storage layer without a forced migration.
 5 Protect & get paid Sensitive files move into the Private Vault [P2]; engagement
 letters and approvals are e-signed; finished work is delivered
@@ -199,25 +199,25 @@ search, compliance-gap detection and absence-based
 risk flagging [P2] - surfacing issues before they
 become a breach.
 4 Tools stay captured, read-only Connected systems are captured in near real time.
-Haawks never writes to, edits or deletes anything in a
+Nexora never writes to, edits or deletes anything in a
 connected system (6.9); the named exceptions are
 mail draft/send [P1] and payment creation [P2].
 5 Every action gets logged and An append-only, hash-chained audit trail records
 sealed every event, batched under Merkle roots [P1] and
 anchored to a public blockchain [P2] - export-ready
 for any regulator.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 7 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 7 of 53
 --- Page 8 ---
 Design implication
 The user-facing experience must feel as simple as the 6-step front stage while the engineering
 team builds the full 5-process back stage underneath it. The product’s promise - compliance
 becomes part of how the system works, not a separate exercise - depends on the back stage
 running silently and reliably.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 8 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 8 of 53
 --- Page 9 ---
 4. User Roles & Permissions
-Haawks uses role-based access control (RBAC). Roles are assigned at the firm level by a Firm Admin;
-the System Admin role belongs to Haawks staff only. Permissions are enforced server-side on every
+Nexora uses role-based access control (RBAC). Roles are assigned at the firm level by a Firm Admin;
+the System Admin role belongs to Nexora staff only. Permissions are enforced server-side on every
 request, never trusted from the client.
 Role Scope Key capabilities Cannot do
 End User Their own files Upload, organise, preview, search, Change firm-wide
@@ -242,18 +242,18 @@ the Client shared or requested.
 Exchange
 (11.6)
 System Admin Platform-wide Verification workflows, Read file contents, email
-(Haawks) (metadata & profession/form configuration, content or E2EE chat
+(Nexora) (metadata & profession/form configuration, content or E2EE chat
 governance governance, moderation, platform content; impersonate
 only) analytics, link revocation, legal users; bypass zero-
 hold, feature flags, per-firm knowledge encryption
 pricing. [P2].
 Privacy boundary (must be enforced in architecture)
-No Haawks role - including System Admin - can read firms’ file contents, email content or end-to-
+No Nexora role - including System Admin - can read firms’ file contents, email content or end-to-
 end encrypted chat content. Admin oversight operates on metadata, audit events and governance
 actions only. In Phase 1 the boundary is enforced by architecture and access controls and fully
 audited; from the Vault’s launch [P2] it is additionally cryptographic for Vault contents. All copy
 must describe the boundary accurately per phase.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 9 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 9 of 53
 --- Page 10 ---
 5. End User - Registration, Login & Account
 5.1 Profession selection & registration
@@ -299,21 +299,21 @@ renewed licence).
 security- and billing-critical messages, which are always delivered.
 • The system shall provide a read-only personal activity view: logins, sessions, devices, own
 file actions, and access analytics for links the user created (10.6).
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 10 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 10 of 53
 --- Page 11 ---
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 11 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 11 of 53
 --- Page 12 ---
 6. Cross-Platform Connectors & Capture Engine
-Haawks must connect to the storage and workflow tools a firm already uses, let users view every file
-from those platforms inside Haawks, and - critically - automatically pull files into Haawks so it becomes
+Nexora must connect to the storage and workflow tools a firm already uses, let users view every file
+from those platforms inside Nexora, and - critically - automatically pull files into Nexora so it becomes
 the firm’s controlled storage layer without anyone having to migrate manually.
 The core behaviour, in one paragraph
-All files across a firm’s connected platforms can be viewed and opened inside Haawks. Whenever
+All files across a firm’s connected platforms can be viewed and opened inside Nexora. Whenever
 a new file appears on a connected source, or arrives via bulk import, manual upload or a client
-upload, it is automatically captured and stored in Haawks under the correct client, folder,
+upload, it is automatically captured and stored in Nexora under the correct client, folder,
 retention rule and audit log. Capture is strictly read-only against every source system (6.9).
 6.1 Supported capture channels (all phases)
-Channel Phase Capability in Haawks
+Channel Phase Capability in Nexora
 Microsoft OneDrive / [P1] Browse, view, read-only capture of
 SharePoint new/changed files in selected locations;
 historical backfill.
@@ -346,9 +346,9 @@ one integration.
 TaxCalc [P2] Filed returns (SA100/CT600), computations,
 statutory accounts, HMRC/Companies House
 submission receipts, filing events. No adequate
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 12 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 12 of 53
 --- Page 13 ---
-Channel Phase Capability in Haawks
+Channel Phase Capability in Nexora
 public API: capture via a file-watch/export
 agent; a feasibility spike precedes committed
 delivery.
@@ -359,7 +359,7 @@ AML/KYC provider) and AML check results into the client file.
 Desktop watcher (Windows [P2] Watches configured local folders; auto-captures
 / macOS) new and modified files; cross-device sync
 (6.10).
-Staff mobile capture (iOS / [P2] Camera/scan capture and “share to Haawks”
+Staff mobile capture (iOS / [P2] Camera/scan capture and “share to Nexora”
 Android) from any app; new downloads auto-routed by
 rule.
 Clio / LEAP / DPS [P3] Matter-linked document capture, read-only
@@ -374,16 +374,16 @@ classification and all business logic live downstream (Section 8), so adding a c
 the core.
 6.2 Connect & authorise (requirements) [P1]
 • The system shall let a user connect a third-party platform via secure OAuth/official API
-authorisation - the user authorises through the provider’s own login; Haawks never stores
+authorisation - the user authorises through the provider’s own login; Nexora never stores
 third-party passwords.
 • The system shall let a user select which folders/accounts/mailboxes to connect, and which to
 exclude, with sensible defaults.
-• The system shall present consent screens in plain language stating exactly what Haawks can
-and cannot do with each connection (for example: “Haawks can see and copy documents
+• The system shall present consent screens in plain language stating exactly what Nexora can
+and cannot do with each connection (for example: “Nexora can see and copy documents
 from your Xero; it can never edit or delete anything in your Xero”), consistent with the read-
 only boundary (6.9).
 • The system shall let the user disconnect any connector at any time, and shall clearly state
-what happens to already-captured files when they do (captured files remain in Haawks; live
+what happens to already-captured files when they do (captured files remain in Nexora; live
 sync stops).
 • The system shall record every connector authorisation, scope change and disconnection in the
 audit trail (Section 10).
@@ -394,36 +394,36 @@ the highest severity (consistent with 6.6).
 app verification for restricted Drive scopes, Dropbox production approval, Intuit [P2]) are
 external dependencies with multi-week lead times and shall be started ahead of the code that
 needs them.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 13 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 13 of 53
 --- Page 14 ---
 6.3 View & open files in place [P1]
-• The system shall present files from connected platforms inside the Haawks interface
-alongside native Haawks files, in a single unified view, clearly badged by source.
+• The system shall present files from connected platforms inside the Nexora interface
+alongside native Nexora files, in a single unified view, clearly badged by source.
 • The system shall let the user preview supported file types (PDF, Office documents, images,
-and others) without leaving Haawks and without downloading.
+and others) without leaving Nexora and without downloading.
 • The system shall open a connected file for viewing while keeping the original in place;
 capture is triggered by the events in 6.4-6.5, never by modifying the source.
 • Editing in [P1] is download-edit-reupload: re-upload creates a new version (9.3) linked to the
 original.
 • [P2] The system shall let the user edit Microsoft Office files (Word, Excel, PowerPoint)
-directly within Haawks using the Office Online (WOPI) editing experience, saving changes
-back into Haawks as the authoritative copy, creating a new version and logging the edit;
+directly within Nexora using the Office Online (WOPI) editing experience, saving changes
+back into Nexora as the authoritative copy, creating a new version and logging the edit;
 concurrent co-authoring shall be supported where the integration allows; WOPI editing never
 applies to Private Vault files and never modifies the original on the source platform.
 6.4 The capture model: catalogued vs captured [P1]
 Connection uses a metadata-first model: lightweight metadata is catalogued immediately so a firm gets
-one searchable view across every platform, and a file is captured into Haawks when it is new or changed
-after connection, included in a backfill, opened/downloaded/shared through Haawks, or uploaded. This
+one searchable view across every platform, and a file is captured into Nexora when it is new or changed
+after connection, included in a backfill, opened/downloaded/shared through Nexora, or uploaded. This
 makes first connection fast while backfill (6.7) brings the archive fully under management.
 • The system shall distinguish, clearly and in the audit trail, between a catalogued item
 (metadata indexed, file still resident on the source platform) and a captured item (held in
-Haawks and under its retention, audit and encryption controls), and shall show each item’s
+Nexora and under its retention, audit and encryption controls), and shall show each item’s
 state to the user.
 • The system shall make clear to the firm that retention rules, sealing and encryption apply to
 captured items, and that catalogued-only items remain subject to the source platform’s
 controls until they are captured.
 • The system shall capture on touch: opening, downloading or sharing a catalogued item
-through Haawks captures it through the standard pipeline.
+through Nexora captures it through the standard pipeline.
 6.5 Automatic capture of new files [P1]
 • The system shall, via connected cloud and mail sources, automatically ingest newly added or
 changed files and email attachments into the correct client file - using change notifications
@@ -437,11 +437,11 @@ one document with two provenance records, not stored twice.
 • The system shall give the user a clear, reviewable capture log and the ability to set rules per
 connector (file types, sources or folders to include/exclude, file-size limits).
 • [P2] The system shall, via the desktop watcher, detect new or modified files in configured
-local folders and automatically capture them into Haawks under the same rules.
+local folders and automatically capture them into Nexora under the same rules.
 • [P2] The system shall, on staff mobile, allow new downloads and scanned/captured
-documents to be automatically routed into Haawks, subject to user consent and OS
+documents to be automatically routed into Nexora, subject to user consent and OS
 permissions.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 14 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 14 of 53
 --- Page 15 ---
 • [P2] The system shall never auto-capture into the Private Vault; movement into the zero-
 knowledge Vault is always an explicit, user-initiated action so client-side encryption keys are
@@ -460,7 +460,7 @@ a large backfill never exhausts a firm’s API allowance.
 • The system shall record sync and capture outcomes in the audit trail.
 6.7 Historical backfill & the existing-client promise [P1]
 • The system shall provide an optional bulk-backfill mode that lets a Firm Admin pull a
-connected source’s existing files into Haawks in bulk - bringing the historical archive under
+connected source’s existing files into Nexora in bulk - bringing the historical archive under
 management - rather than waiting for each file to be touched.
 • The system shall let a Firm Admin scope a backfill (by folder, date range, file type or
 retention relevance) and shall run it in the background with throttling, a clear progress view,
@@ -481,14 +481,14 @@ migration is complete before relying on it, plus the completion summary screen (
 captured, clients created, sealed).
 • The system shall support a decommissioning path for a firm leaving a source platform: only
 after captured and reconciled items are confirmed complete shall the system advise that the
-originals may be safely removed; Haawks shall never delete files from a third-party source on
+originals may be safely removed; Nexora shall never delete files from a third-party source on
 the firm’s behalf.
 6.8 Bulk archive import [P1]
 • The system shall let a Firm Admin drag-and-drop entire folder trees, or upload ZIP archives,
 of historical documents that no connector reaches (the old server or NAS archive).
 • Imports shall run in the background with progress, be resumable, be de-duplicated by content
 hash against everything already captured, and be checksum-verified; nothing fails silently.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 15 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 15 of 53
 --- Page 16 ---
 • Every imported file shall flow through the identical pipeline (client matching, classification,
 folder templating, retention, sealing); the original folder path is preserved in the provenance
@@ -508,7 +508,7 @@ phases: (a) mail draft/send through the user’s own mailbox (12.6) [P1]; and (b
 creation through a payment provider (15.6) [P2]. Nothing else ever writes outward.
 • Documents and evidence only: the system shall capture documents, attachments, finalised
 reports, contact lists, invoice status and connector events - and shall not sync ledgers,
-individual transactions, bank feeds, trial balances or payroll data. Haawks is the storage and
+individual transactions, bank feeds, trial balances or payroll data. Nexora is the storage and
 evidence layer, not an accounting data platform.
 • Provenance envelope: the system shall wrap every captured item in a canonical envelope -
 source system, source record identifier, original path/location, associated client, capture
@@ -521,12 +521,12 @@ deadlines (TaxCalc, FreeAgent) in [P2]. Events feed payment-lock automation (11.
 and absence-based flagging (8.3). The schema ships in [P1] even where consuming features
 ship later.
 6.10 Cross-device sync (the user’s own devices) [P2]
-• The system shall keep a user’s Haawks files and folders synchronised in near real time across
+• The system shall keep a user’s Nexora files and folders synchronised in near real time across
 all of their signed-in devices, so a change made on one device is reflected on the others
 automatically.
 • The system shall provide a desktop sync client (Windows and macOS) that mirrors selected
-Haawks folders to the local file system, so files can be opened and edited in native desktop
-applications and saved changes sync back to Haawks as new versions (9.3).
+Nexora folders to the local file system, so files can be opened and edited in native desktop
+applications and saved changes sync back to Nexora as new versions (9.3).
 • The system shall support selective sync, letting the user choose which folders are kept on
 each device, to control local storage use.
 • The system shall support an available-offline mode that lets a user open and edit chosen files
@@ -538,13 +538,13 @@ version history (9.3), and shall never silently overwrite a user’s work.
 • The system shall let a user view and manage synced devices and remotely unlink any device,
 after which that device’s locally synced copies are revoked, consistent with session
 management (5.3).
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 16 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 16 of 53
 --- Page 17 ---
 • The system shall preserve the encryption boundary during sync: Smart Drive files sync as
 server-encrypted copies; Private Vault files remain client-side encrypted on every device and
-are never readable by Haawks at any point.
+are never readable by Nexora at any point.
 • The system shall record device link, device unlink and material sync events in the audit trail.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 17 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 17 of 53
 --- Page 18 ---
 7. Search - Content-Aware & Semantic
 This section adds the capability for searching the content inside files, and searching by meaning, so a
@@ -578,7 +578,7 @@ clear which environment a search covers.
 • The system shall let users save searches and pin them as reusable smart views (e.g. “all
 documents due for retention review this quarter”).
 • The system shall let users star/favourite results for quick access.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 18 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 18 of 53
 --- Page 19 ---
 8. AI Auto-Structuring, Compliance Flags & Intelligent Doc
 An intelligent engine that organises documents into the right client file and folder structure
@@ -622,7 +622,7 @@ corrections feed back to improve accuracy.
 • The system shall keep a record in the audit trail of how and why each file was classified and
 filed (including AI vs human decision, confidence and corrections).
 8.3 Compliance-gap detection & absence-based flagging [P2]
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 19 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 19 of 53
 --- Page 20 ---
 • The system shall scan stored documents and folder structures for compliance gaps relevant to
 the firm’s sector (e.g. missing AML/KYC for a client, missing engagement letter, suitability
@@ -666,12 +666,12 @@ Scope guardrail
 The AI organises, classifies, searches and flags. It does not give regulated professional advice,
 make filing decisions that cannot be reviewed, or act on flags automatically. A human remains in
 control of every consequential action.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 20 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 20 of 53
 --- Page 21 ---
 9. Retention Rules & Lifecycle Management
 Regulated firms must keep client documents for defined periods (commonly 5-15 years depending on
 sector and document type) and must be able to demonstrate that records were retained, protected and
-disposed of correctly. Retention is a first-class capability in Haawks.
+disposed of correctly. Retention is a first-class capability in Nexora.
 9.1 Retention schedules by sector
 Sector Driver Indicative retention
 All sectors UK GDPR / DPA / DUAA Retain only as long as necessary; documented
@@ -711,7 +711,7 @@ in the immutable audit trail (Section 10).
 of a replacement, on re-upload after editing (6.3), on capture of a changed source file, on
 WOPI edit [P2] or on sync from another device [P2] - without the user having to save
 versions manually.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 21 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 21 of 53
 --- Page 22 ---
 • The system shall retain a complete version history for each file, recording for every version
 the author, timestamp, originating source/device and a change note where available.
@@ -736,7 +736,7 @@ hold rules (9.2).
 contents and version history, to its original location or a chosen location.
 • The system shall record deletion, restoration and permanent-disposal events for files and
 folders in the audit trail (Section 10).
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 22 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 22 of 53
 --- Page 23 ---
 10. Audit Trails, Sealing, Blockchain Anchoring & Evidence
 Packs
@@ -785,7 +785,7 @@ metadata level only.
 • Firm & team management: firm created, onboarding milestones, Firm Admin assigned, Terms
 / DPA acceptance (with version), staff invited/accepted, role change, seat assigned/reassigned
 [P2], leaver deactivated, ownership transfer.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 23 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 23 of 53
 --- Page 24 ---
 • Work groups & tasks (13.8): group created/archived, members assigned/removed, task
 created, assigned, status changed, completed, due date changed - so responsibility and
@@ -835,7 +835,7 @@ historical windows can be anchored retroactively; no schema migration or event r
 shall be needed to switch anchoring on.
 • [P2] The system shall write each Merkle root to a public, Ethereum-compatible (EVM)
 blockchain - Polygon, chosen for low cost, speed and wide support, portable to other EVM
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 24 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 24 of 53
 --- Page 25 ---
 chains - via a small anchor-registry smart contract; one on-chain write covers the whole batch,
 so cost depends on anchoring frequency, not user or event volume.
@@ -853,17 +853,17 @@ the ledger is unavailable.
 • [P2] The system shall anchor historical [P1] windows retroactively at enablement, and shall
 provide an independent verification function letting a Firm Admin, regulator or external
 auditor confirm any event, document or evidence pack against its on-chain anchor - reading
-and verifying needs no wallet, so anyone can verify without trusting Haawks.
+and verifying needs no wallet, so anyone can verify without trusting Nexora.
 • Honest-claims rule: until [P2] anchoring ships, copy shall describe the trail as “append-only,
 hash-chained and tamper-evident” and shall NOT claim blockchain anchoring or
-independence from Haawks’s systems; from [P2], “tamper-evident and independently
+independence from Nexora’s systems; from [P2], “tamper-evident and independently
 verifiable” applies - never “tamper-proof”.
 Scope of the blockchain layer [P2]
 Blockchain is a tamper-evidence and independent-verification layer for the audit trail only. It does
 not store documents, personal data, Vault contents or chat messages, and it does not change
 where client data is held. Only non-reversible, salted fingerprints are written to the public chain.
 10.4 Regulator-ready evidence packs [P1]
-A regulator request is the firm’s moment of maximum stress. Haawks must turn hours of reconstruction
+A regulator request is the firm’s moment of maximum stress. Nexora must turn hours of reconstruction
 into a two-click export.
 • The system shall let a Firm Admin generate an evidence pack scoped by client/matter, date
 range, document type, user or event type.
@@ -880,10 +880,10 @@ verifiable integrity signature.
 • The system shall tailor pack contents to the firm’s sector so they map to what that regulator
 expects.
 • The system shall generate packs on demand as a Firm Admin self-service action; End User
-staff cannot generate them and Haawks staff cannot (Haawks cannot read file content).
+staff cannot generate them and Nexora staff cannot (Nexora cannot read file content).
 • The system shall generate large packs in the background with a clear progress indicator, never
 blocking or timing out the interface.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 25 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 25 of 53
 --- Page 26 ---
 • [P2] The system shall include Private Vault items and E2EE chat in a pack at the metadata
 level only, never their content.
@@ -891,7 +891,7 @@ level only, never their content.
 and-disposal discipline to exported copies.
 • The system shall log the generation and export of every evidence pack as an audit event itself.
 10.5 What each regulator typically needs
-Regulator / framework Typically asks to see Haawks evidence-pack content
+Regulator / framework Typically asks to see Nexora evidence-pack content
 HMRC (MTD ITSA, Digital records, who handled Per-client document set,
 AML) [P1] them, retention compliance, upload/edit/access history,
 complete file trail for a client retention status, AML/KYC
@@ -919,12 +919,12 @@ own file actions, and the access analytics for links they created - as a read-on
 activity view.
 • The system shall let a Firm Admin view and export the whole firm’s audit trail and generate
 evidence packs (10.4); End User staff cannot export the firm trail.
-• The system shall restrict the System Admin (Haawks) to governance and metadata only, with
+• The system shall restrict the System Admin (Nexora) to governance and metadata only, with
 no access to file content, email content or chat content.
 • The system shall provide an investigation view for legal-hold or misconduct cases that is
 available to authorised administrators only and must not reveal to the person under review
 that they are being reviewed.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 26 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 26 of 53
 --- Page 27 ---
 11. File Management, Sharing, Vault & Client Exchange
 11.1 File upload & storage [P1]
@@ -954,7 +954,7 @@ and retention rules.
 • The system shall support sort (name, date, type, client) and list/grid views.
 11.3 Smart Drive vs Private Vault [P2]
 • The system shall let the user move a file into the Private Vault as an explicit action,
-encrypting it client-side so Haawks cannot read it.
+encrypting it client-side so Nexora cannot read it.
 • The system shall clearly indicate which environment a file is in and the implications (Vault
 items are not server-indexed, previewed server-side, AI-classified, WOPI-edited or Intelligent
 Doc-eligible).
@@ -969,7 +969,7 @@ set maximums.
 • The system shall support password protection on links.
 • The system shall let users share links into chats with one tap, or copy to clipboard.
 • The system shall provide a Shared Links section to view, manage and revoke any active link.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 27 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 27 of 53
 --- Page 28 ---
 • The system shall provide link access analytics (who where known, when, how many times;
 anonymous-external labelled; preview-bot hits filtered) and log all of it in the audit trail.
@@ -978,8 +978,8 @@ account creation, while still logging access.
 • Share links shall respect payment-lock state (11.9) and are the default attachment mechanism
 in the email workspace (12.6).
 11.5 Screen-capture protection & watermarking
-Haawks reduces the risk of sensitive content being copied off the screen. Where the operating system
-cannot block capture - notably the web, and photographing a screen with a separate camera - Haawks
+Nexora reduces the risk of sensitive content being copied off the screen. Where the operating system
+cannot block capture - notably the web, and photographing a screen with a separate camera - Nexora
 detects, deters, watermarks and logs, so capture is discouraged and traceable rather than silently
 possible. Protection is applied by policy to sensitive content.
 • [P1] The system shall overlay a dynamic, per-viewer watermark on protected content -
@@ -998,10 +998,10 @@ previews, Intelligent Doc, shared-link viewing, the Client Exchange and, where e
 prevented on any platform, relying on watermarking and audit logging as the deterrent and
 forensic control; the product never claims capture is impossible.
 11.6 Client Exchange [P1]
-The Client Exchange is the deliberately limited client-facing side of Haawks: the branded client mobile
+The Client Exchange is the deliberately limited client-facing side of Nexora: the branded client mobile
 app plus magic links. It exists so a firm’s clients can hand documents in, receive work out, sign, approve,
-pay and message - without Haawks becoming a client portal. A client has no account in the firm sense,
-no dashboard, no folder browsing and no workflow. This boundary is what keeps Haawks a storage
+pay and message - without Nexora becoming a client portal. A client has no account in the firm sense,
+no dashboard, no folder browsing and no workflow. This boundary is what keeps Nexora a storage
 company on the client side (22.3).
 • The system shall give clients access exclusively through the branded client app (iOS/Android)
 and tokenised magic links, with optional email-OTP verification as a policy the firm sets per
@@ -1019,12 +1019,12 @@ them - never a browsable view of the firm’s storage.
 • The system shall log every client action on the exchange (invitation opened, identity verified,
 viewed, uploaded, signed, lock viewed, paid [P2]) in the audit trail (10.1), and shall seal client
 uploads through the same capture pipeline as any connector.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 28 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 28 of 53
 --- Page 29 ---
 • The system shall apply watermark policy (11.5), link expiry and revocation to the exchange;
 exchange endpoints are rate-limited, token-scoped, expiring and abuse-monitored (18).
 • The exchange shall be fast, mobile-first and branded with the firm’s name and logo - for the
-firm’s clients this surface is the firm, not Haawks; a client flow shall be completable by a
+firm’s clients this surface is the firm, not Nexora; a client flow shall be completable by a
 non-technical person on a phone in under two minutes.
 11.7 Client Onboarding & Document Requests [P1]
 Winning a new client is the moment a firm is most willing to adopt a new process, and the moment the
@@ -1061,7 +1061,7 @@ onboarding).
 • [P2] Completed checklists shall feed absence-based flagging (8.3): an active client whose
 onboarding checklist was never completed is a standing flag.
 11.8 Electronic Signature & Client Approvals [P1]
-Haawks provides its own built-in electronic signature capability - simple electronic signatures (SES)
+Nexora provides its own built-in electronic signature capability - simple electronic signatures (SES)
 with a sealed evidence package - rather than integrating a third-party signing service. Signatures are
 unmetered on every plan (14.2). The two headline uses are engagement letters (11.7) and client
 approvals of accounts and returns before filing - the most legally load-bearing documents a small firm
@@ -1069,7 +1069,7 @@ handles, and today the most informally handled.
 • The system shall let a permitted user send any Smart Drive document for signature to one or
 more signers (client or internal), with signing order where multiple signers are required, an
 optional message, and a request expiry.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 29 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 29 of 53
 --- Page 30 ---
 • The system shall deliver signature requests through the Client Exchange (11.6): the signer
 verifies their email (OTP where policy requires; optional SMS strengthening [P2]), views the
@@ -1118,7 +1118,7 @@ ledger-sync, native - so later providers slot in without rework.
 flips to paid in the firm’s connected accounting tool (6.9), with manual override for
 reconciliation lag.
 • [P2] Native: the system shall unlock instantly on confirmed in-exchange payment (15.6).
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 30 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 30 of 53
 --- Page 31 ---
 12. Communication - Chat, Email Workspace & Notifications
 12.1 Contacts & discovery [P3]
@@ -1132,8 +1132,8 @@ clients only.
 • The system shall support 1-to-1 firm-client chat, where the client side lives in the client app
 and threads are anchored to the client file - reachable from the client file, with the client
 identified consistently with 8.2 matching.
-• The system shall support sending images, PDFs, audio and documents, and sharing a Haawks
-link directly into chat; documents shared into any chat travel as Haawks share links - access-
+• The system shall support sending images, PDFs, audio and documents, and sharing a Nexora
+link directly into chat; documents shared into any chat travel as Nexora share links - access-
 logged and payment-lock-aware - never as unmanaged copies.
 • The system shall support quoted replies, forwarding within the firm, delete-for-me/delete-for-
 all (within a window), starring, in-conversation keyword search, mute, and disappearing-
@@ -1141,7 +1141,7 @@ message timers [P2].
 12.3 Group chat [P1 internal / P2 client groups]
 • The system shall support internal staff group creation with name, photo and description, and
 configurable size (default max 256).
-• The system shall support text, files, images and Haawks links in groups, plus @mentions.
+• The system shall support text, files, images and Nexora links in groups, plus @mentions.
 • The system shall show member list and roles, and support leave, mute, per-group notification
 preferences, and group keyword search.
 • The system shall support Group Admin controls: add/remove members, change name/photo,
@@ -1153,29 +1153,29 @@ code per conversation.
 • The system shall support locking the chat section with biometrics independently of the main
 app lock (client app).
 • The system shall log chat activity at the metadata level only (consistent with the privacy
-boundary); no Haawks role can read message content.
+boundary); no Nexora role can read message content.
 12.5 Notifications [P1]
 • The system shall send push notifications for new messages and for verification, sharing,
 signature, lock and compliance events, with configurable sound, vibration and preview
 (show/hide content), and a Do Not Disturb schedule.
 • The system shall send transactional notifications - signature requests, payment-lock notices,
 document-request invitations and reminders, upload confirmations, staff invitations,
-verification outcomes, security alerts and billing events - by email from Haawks’s sending
+verification outcomes, security alerts and billing events - by email from Nexora’s sending
 domain (firm-branded templates; dedicated transactional provider; SPF/DKIM configured
 properly) and by push in the client app.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 31 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 31 of 53
 --- Page 32 ---
 • The system shall record every material transactional communication - type, recipient,
 timestamp, delivery outcome - for audit and support (10.1).
 • Users shall manage notification preferences by channel and type; security- and billing-critical
 messages are always delivered.
-12.6 Email workspace (full inbox in Haawks) [P1]
-Staff read, draft, send and receive their email inside Haawks. Architecture rule, non-negotiable: Haawks
+12.6 Email workspace (full inbox in Nexora) [P1]
+Staff read, draft, send and receive their email inside Nexora. Architecture rule, non-negotiable: Nexora
 is an email client over the provider’s API, operating the user’s existing mailbox (Microsoft Graph [P1];
 Gmail [P2]) - it never hosts mail, never issues addresses, never becomes the mail server. Spam filtering,
 deliverability and mailbox storage remain the provider’s; the mailbox stays intact and authoritative, so
-a firm that stops using Haawks loses nothing.
-• The system shall render the user’s mailbox in Haawks: inbox and standard folders, unread
+a firm that stops using Nexora loses nothing.
+• The system shall render the user’s mailbox in Nexora: inbox and standard folders, unread
 states, conversation threading, and near-real-time updates via change notifications.
 • The system shall support read, reply, reply-all, forward and compose; drafts shall persist to
 the mailbox via the provider API (so they also appear in Outlook/Gmail); sending is always
@@ -1183,8 +1183,8 @@ send-as-self.
 • The system shall auto-link messages to client files: mail to/from a known client contact (8.2
 matching) appears in that client’s file as a thread.
 • Only client-linked messages and their attachments shall be captured, classified and sealed into
-Haawks storage (10.3); non-client mail renders live from the mailbox and is not permanently
-stored by Haawks - keeping the firm’s personal and irrelevant mail out of the evidence store
+Nexora storage (10.3); non-client mail renders live from the mailbox and is not permanently
+stored by Nexora - keeping the firm’s personal and irrelevant mail out of the evidence store
 by design.
 • The system shall let a user manually link or unlink a message/thread to a client where auto-
 matching is wrong or absent; link decisions are logged and feed matching accuracy.
@@ -1194,7 +1194,7 @@ attachment as a firm-allowed fallback.
 • The system shall provide a firm-editable template library, shipping with two sets: records
 requests and deadline reminders.
 • Each staff member shall connect only their own mailbox via delegated OAuth, with a consent
-screen stating plainly: “Haawks works with your mailbox on your behalf: it reads your mail to
+screen stating plainly: “Nexora works with your mailbox on your behalf: it reads your mail to
 show it to you and file client documents, and sends only when you press Send.”
 • Email content shall be processed within the firm’s regional data residency, never used to train
 external models, and covered by the same privacy boundary as documents (Section 4); send
@@ -1203,10 +1203,10 @@ and client-link events are audited (10.1), mailbox reading itself at metadata le
 of scope (22.3) - Outlook/Gmail remain the tools for those.
 • Performance: inbox load and message open shall match Outlook-on-the-web responsiveness
 (19), because staff will not tolerate a slower inbox.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 32 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 32 of 53
 --- Page 33 ---
 13. Firm Account, Onboarding & Team Management
-Haawks is bought and run by a firm, not by isolated individuals. This section specifies how a firm
+Nexora is bought and run by a firm, not by isolated individuals. This section specifies how a firm
 account is created, how its team is invited and provisioned, and how the firm administers its account
 day to day. Individual registration and verification (Section 5) still applies to every member of staff;
 this section sits above it.
@@ -1250,7 +1250,7 @@ onboard its whole team at once.
 verification pending / active) and re-send or revoke a pending invitation.
 • The system shall let a Firm Admin assign and change a member’s role and permissions at any
 time, enforced server-side.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 33 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 33 of 53
 --- Page 34 ---
 • The system shall record every invitation, acceptance, role change and provisioning action in
 the audit trail.
@@ -1296,12 +1296,12 @@ routing firm-level issues to the Firm Admin where appropriate.
 applicable level clear to the Firm Admin.
 • The system shall record support interactions at the metadata level in the audit trail, without
 exposing document or message content.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 34 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 34 of 53
 --- Page 35 ---
 13.8 Work Groups & Task Assignment [P1]
 Firms organise work by putting people, documents and communication around a client or a piece of
 work in one place. A Work Group is that place: a group with assigned members, its own chat, the
-relevant client file context, and tasks with owners, statuses and due dates. This makes Haawks the
+relevant client file context, and tasks with owners, statuses and due dates. This makes Nexora the
 surface where the work is coordinated as well as where its evidence lives.
 • The system shall let a permitted user create a Work Group linked to a client (or a specific
 engagement/work type for that client), with a name, description and assigned members.
@@ -1335,7 +1335,7 @@ invitations, verification outcomes, security alerts and billing events (15.5).
 ensuring security-critical and billing-critical messages are always delivered.
 • The system shall keep a record of material transactional communications sent - type,
 recipient, timestamp and delivery outcome - for audit and support purposes.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 35 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 35 of 53
 --- Page 36 ---
 14. Plans & Subscription Tiers
 [P1] ships one plan, priced per firm, unmetered on users and signatures, with a configurable free trial
@@ -1377,7 +1377,7 @@ competitor pricing.
 Client Exchange, document requests & payment locks Available from a defined tier upward;
 volumes not metered.
 Support level and onboarding Yes
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 36 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 36 of 53
 --- Page 37 ---
 Capability Varies by plan?
 Security & compliance core (encryption, RBAC, audit No - identical on every plan
@@ -1404,16 +1404,16 @@ without code deployment.
 included connectors and feature flags - without code deployment, run promotional pricing or
 sector bundles for defined periods, and map each plan’s entitlements to the limit-enforcement
 rules applied to firms.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 37 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 37 of 53
 --- Page 38 ---
 15. Payments & Billing (incl. Client-to-Firm Payments)
-This section covers two distinct money flows: the firm paying Haawks (15.1-15.5) and the firm’s clients
-paying the firm (15.6 [P2]). Payment-card data is never stored by Haawks; all card handling is
+This section covers two distinct money flows: the firm paying Nexora (15.1-15.5) and the firm’s clients
+paying the firm (15.6 [P2]). Payment-card data is never stored by Nexora; all card handling is
 performed by PCI-DSS-compliant providers, consistent with Section 18.
 15.1 Payment methods
 Method Phase Notes
 Card (Visa, Mastercard, [P1] Monthly subscription in GBP; processed and
-Apple Pay) via Stripe tokenised by Stripe; Haawks stores only a token and
+Apple Pay) via Stripe tokenised by Stripe; Nexora stores only a token and
 card metadata (type, last four digits, expiry), never
 the full number.
 Direct Debit - Bacs [P2] Mandate set up through the provider; suited to
@@ -1425,10 +1425,10 @@ Bank transfer / invoice [P3] Annual or firm-level plans; invoice issued; access
 provisioned on agreed terms.
 15.2 Payment processing & security [P1]
 • The system shall process all payments through a PCI-DSS-compliant third-party payment
-provider, and shall never store full card numbers, CVV or raw bank credentials on Haawks
+provider, and shall never store full card numbers, CVV or raw bank credentials on Nexora
 systems.
 • The system shall capture payment details only through the provider’s secure, tokenised flow
-(hosted fields or redirect), so sensitive data never passes through or rests in Haawks.
+(hosted fields or redirect), so sensitive data never passes through or rests in Nexora.
 • The system shall support strong customer authentication (3-D Secure) where required by
 regulation.
 • The system shall store only the minimum billing metadata needed to manage the subscription
@@ -1448,7 +1448,7 @@ to access.
 • The system shall never delete or make unrecoverable any data held under retention or legal
 hold as a result of non-payment; a lapsed account becomes read-only while compliant
 retention is preserved.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 38 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 38 of 53
 --- Page 39 ---
 • The system shall support cancellation and refunds in line with the firm’s terms, and shall let a
 Firm Admin export the firm’s data on cancellation.
@@ -1460,10 +1460,10 @@ payment-method update, per-firm price change) in the audit trail.
 • The system shall restrict billing and plan management to the Firm Admin role; End User staff
 cannot view or change billing.
 • The system shall require the firm to enter and authorise its own payment details through the
-secure provider flow; Haawks staff and the System Admin never enter or handle a firm’s
+secure provider flow; Nexora staff and the System Admin never enter or handle a firm’s
 payment details on their behalf.
 Payment-data boundary
-Payment-card data is handled exclusively by the PCI-DSS-compliant payment provider. Haawks
+Payment-card data is handled exclusively by the PCI-DSS-compliant payment provider. Nexora
 never stores card numbers or CVV, and never enters payment details on a firm’s behalf - the firm
 always authorises payment itself through the provider’s secure flow.
 15.5 Billing communications & invoice delivery [P1]
@@ -1481,29 +1481,29 @@ preferences.
 delivery outcome - in the audit trail.
 15.6 Client-to-Firm Payments [P2]
 This capability lets a firm’s client pay the firm’s invoice directly on the Client Exchange, instantly
-unlocking a payment-locked deliverable (11.9). The money flows to the firm, not to Haawks, which
-makes Haawks a payments platform (Stripe Connect or the GoCardless partner model) rather than
+unlocking a payment-locked deliverable (11.9). The money flows to the firm, not to Nexora, which
+makes Nexora a payments platform (Stripe Connect or the GoCardless partner model) rather than
 merely a merchant - a materially larger build and operational commitment than subscription billing.
 • The system shall let a client pay a locked deliverable’s linked invoice by card or Direct Debit
 on the Client Exchange (11.6), with funds settled to the firm’s own bank account via the
-payment platform; Haawks may take a platform fee per transaction.
+payment platform; Nexora may take a platform fee per transaction.
 • The system shall onboard each firm to the payment platform under the provider’s own
-KYC/verification flow; Haawks never holds client funds and never handles card data (the
+KYC/verification flow; Nexora never holds client funds and never handles card data (the
 15.2/15.4 boundary applies identically).
 • The system shall unlock the deliverable immediately on confirmed payment, record the
 payment event in the audit trail (10.1), and hand refunds and disputes to flows operated with
 the payment provider.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 39 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 39 of 53
 --- Page 40 ---
 • The system shall support a GoCardless Direct Debit mandate set up at engagement-letter
 signature (11.8), so signing the engagement letter and establishing the payment mandate are
 one client flow.
 • Financial-services regulatory scoping (payment institution / agent status per jurisdiction) shall
 be completed before this capability is committed to a release.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 40 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 40 of 53
 --- Page 41 ---
 16. System Admin - Functional Requirements
-The System Admin panel is operated by Haawks staff - always within the privacy boundary (no access
+The System Admin panel is operated by Nexora staff - always within the privacy boundary (no access
 to file contents, email content or chat content).
 16.1 Registration review & verification [P1]
 • The system shall provide a queue of pending verification requests, filterable by profession,
@@ -1542,7 +1542,7 @@ wide storage utilisation report by profession and tier.
 • [P2] The system shall let admins audit and revoke any publicly active shareable link, and
 configure the maximum permissible link expiry.
 16.5 Legal hold & governance [P1]
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 41 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 41 of 53
 --- Page 42 ---
 • The system shall let admins place a legal hold on a firm’s or client’s records, preventing
 deletion during an investigation (overriding retention/disposal per Section 9), and lift it - both
@@ -1566,7 +1566,7 @@ and maintain the registry of professions, regulatory bodies and integration endp
 capture volumes and feature usage - per firm and aggregate.
 • [P2] The system shall support scheduled automated report delivery and export in PDF and
 CSV.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 42 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 42 of 53
 --- Page 43 ---
 17. Analytics & Instrumentation [P1]
 Product analytics are wired from first release. The system shall emit events for at least the following,
@@ -1586,7 +1586,7 @@ initiated/completed.
 • Commercial: trial started/converted; payment failed; cancelled; [P2] plan changes.
 • Events carry firm id, actor role and surface (web/app/link) and contain no document, email or
 chat content.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 43 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 43 of 53
 --- Page 44 ---
 18. Security & Compliance Architecture
 Security is the product. These requirements are non-negotiable and must close before any regulated
@@ -1618,7 +1618,7 @@ RPO/RTO with tested restores; documented business-continuity and disaster-recove
 guaranteed firm data export on demand and on exit; [P3] formalised continuity/escrow
 arrangement so records are recoverable even if the service is discontinued.
 18.1 Compliance mapping
-Framework Applies to Where Haawks addresses it
+Framework Applies to Where Nexora addresses it
 UK GDPR / DPA / All firms Encryption, RBAC, audit trail, retention
 DUAA 2025 (EU GDPR with evidenced disposal, breach detection,
 [P3]) Article 28 DPA, regional residency.
@@ -1631,7 +1631,7 @@ LOCS:23-aligned audit.
 FCA SYSC 9.1 / Financial advisory Evidence chain, vulnerable-customer flags,
 Consumer Duty / SMCR SMCR evidence pack.
 [P3]
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 44 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 44 of 53
 --- Page 45 ---
 19. Non-Functional Requirements
 Category Requirement
@@ -1663,7 +1663,7 @@ Maintainability Sector layer (the 20%) cleanly separated from the shared platfor
 Service status & incident Public service-status page; proactive incident and maintenance
 communication notifications to Firm Admins; planned maintenance announced in
 advance.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 45 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 45 of 53
 --- Page 46 ---
 20. Conceptual Data Model
 A conceptual model to guide design - not a final schema. Phase tags mark entities that first appear after
@@ -1710,7 +1710,7 @@ certificates.
 DeletionCertificate id, file identity, deleted_at, policy_ref, Produced on confirmed
 authoriser, digest, anchor_ref (null until disposal; sealed; pack-
 [P2]) exportable.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 46 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 46 of 53
 --- Page 47 ---
 Entity Key attributes Relationships
 Connector id, firm_id (or user_id for mailboxes), type, Feeds the capture pipeline;
@@ -1759,7 +1759,7 @@ rules.
 ExchangeToken id, client_id, scope Grants client access via app
 (checklist/share/signature/lock/chat/payment or magic link; every use
 [P2]), expiry, otp_policy, usage log logged; rate-limited.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 47 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 47 of 53
 --- Page 48 ---
 Entity Key attributes Relationships
 Subscription / Invoice id, firm_id, plan/tier, billing_cycle, seats Belongs to Firm; generates
@@ -1774,7 +1774,7 @@ merkle_root_ref, ledger_anchor (null until [P2]; references any entity.
 MerkleRootRecord id, window, root digest, event count, proof One per time window;
 data, ledger_anchor (null until [P2]) retained for retroactive
 anchoring.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 48 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 48 of 53
 --- Page 49 ---
 21. Shared Platform vs Sector Layer
 80% of the platform is shared across all three sectors. The 20% that changes per sector is what makes
@@ -1797,13 +1797,13 @@ granular RBAC, connectors & capture, content/semantic search, AI auto-structurin
 sealed audit & evidence packs, Article 28 DPA, breach detection, Client Exchange, onboarding &
 document requests, electronic signature, payment-locked deliverables, chat, the email workspace and
 client payments [P2].
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 49 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 49 of 53
 --- Page 50 ---
 22. Assumptions, Constraints & Out of Scope
 22.1 Assumptions
-• Firms keep their existing workflow tools; Haawks sits underneath as the storage and evidence
+• Firms keep their existing workflow tools; Nexora sits underneath as the storage and evidence
 layer.
-• Connectors use official provider APIs and OAuth; Haawks never stores third-party
+• Connectors use official provider APIs and OAuth; Nexora never stores third-party
 passwords.
 • Clients of firms will not reliably adopt a new app; every client flow is equally completable
 from a magic link.
@@ -1823,7 +1823,7 @@ content.
 blockchain/independent-verification claims before anchoring ships; always “tamper-evident”,
 never “tamper-proof”.
 22.3 Out of scope (permanently, all phases)
-• Haawks is not a clinical records system, practice management platform or workflow tool, and
+• Nexora is not a clinical records system, practice management platform or workflow tool, and
 does not replace the firm’s accounting, tax or legal software.
 • A full client portal: no client accounts, dashboards, folder browsing or client-side workflow.
 The Client Exchange (11.6) is deliberately the ceiling of client-facing functionality.
@@ -1841,20 +1841,20 @@ remain the tools for those.
 • Customers outside the target regions and enterprise firms (50+ staff) for the plan horizon.
 • Account creation or password entry on a user’s behalf, and automated regulated professional
 advice.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 50 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 50 of 53
 --- Page 51 ---
 23. Glossary
 Term Meaning
 Smart Drive Everyday encrypted environment, server-indexed so search, preview,
 AI and integrations work.
 Private Vault [P2] Zero-knowledge environment; files encrypted client-side so even
-Haawks cannot read them.
+Nexora cannot read them.
 Capture Automatic ingestion of a document from any channel into the pipeline.
 Catalogued vs captured Catalogued: metadata indexed, file resident on the source. Captured:
-held in Haawks under retention, audit and encryption controls.
+held in Nexora under retention, audit and encryption controls.
 Provenance envelope Sealed record of a captured document’s origin: source system, record
 id, original path, client, capture time, connector version.
-Read-only boundary Haawks never creates, modifies or deletes anything in a connected
+Read-only boundary Nexora never creates, modifies or deletes anything in a connected
 source system; two named exceptions: send-mail-as-user; payment
 creation [P2].
 Taxonomy Fixed classification set: identity/AML; engagement letters; source
@@ -1877,7 +1877,7 @@ Sealing [P1] Recording a record’s salted digest inside the append-only, hash-c
 audit trail, covered by a Merkle root per time window.
 Blockchain anchoring Writing each Merkle root to a public EVM chain (Polygon) via an
 [P2] anchor-registry contract so integrity is verifiable independently of
-Haawks; only salted, non-reversible fingerprints on-chain; verification
+Nexora; only salted, non-reversible fingerprints on-chain; verification
 needs no wallet.
 Merkle root One fingerprint standing for a whole batch of events while still letting
 any single event be proven.
@@ -1885,7 +1885,7 @@ Salting Adding a value before hashing so the fingerprint cannot be guessed
 back to the original - keeping it non-identifying.
 Evidence pack Exportable, integrity-verified bundle of documents and history for a
 regulator.
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 51 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 51 of 53
 --- Page 52 ---
 Term Meaning
 Client Exchange The limited client-facing surface: client app + magic links for uploads,
@@ -1903,8 +1903,8 @@ package agent, intent statement and full event chain for a completed signature.
 Payment lock Lock on a firm-created deliverable tying client access to an invoice;
 manual [P1], ledger-sync and native unlock [P2]; never applicable to
 client uploads.
-Email workspace Full mail client inside Haawks operating the user’s existing mailbox via
-the provider API; Haawks never hosts mail.
+Email workspace Full mail client inside Nexora operating the user’s existing mailbox via
+the provider API; Nexora never hosts mail.
 Client-linked message An email matched to a client; only these are captured and sealed into
 storage.
 Connector event Metadata event from a source system (invoice status, filing, deadline) in
@@ -1915,22 +1915,22 @@ judges professional work.
 Intelligent Doc [P2] AI question-answering over a Smart Drive document with citations; no
 professional advice; never on Vault files.
 WOPI [P2] The protocol enabling in-browser Office editing of files stored in
-Haawks.
+Nexora.
 E2EE End-to-end encryption - only conversation participants can read chat
 content.
 DUAA 2025 Data (Use and Access) Act 2025 - UK data legislation in force from
 February 2026.
 MTD ITSA Making Tax Digital for Income Tax Self Assessment - phased UK
 mandate from April 2026.
-Cross-device sync [P2] Keeping a user’s Haawks files consistent across signed-in devices in
+Cross-device sync [P2] Keeping a user’s Nexora files consistent across signed-in devices in
 near real time, with offline mode.
 Version history Retained record of every prior version - author, time, source - viewable
 and restorable.
 PCI-DSS Card-data security standard; card handling by compliant providers,
-never Haawks.
+never Nexora.
 Work Group A group created around a client or piece of work: assigned members,
 group chat, linked client-file context and a task list (13.8).
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 52 of 53
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 52 of 53
 --- Page 53 ---
 Term Meaning
 Task A unit of work within a Work Group: assignee, due date, status (to do /
@@ -1942,6 +1942,6 @@ the client relationship (11.7).
 RBAC Role-based access control, enforced server-side on every request.
 Data escrow / exit [P3] Arrangement guaranteeing a firm can export and recover its records,
 including if the service is discontinued.
-End of Product Requirements Document - Haawks Decloud v7.0 (Full Project)
-Confidential. Prepared for the Haawks Decloud development team · July 2026
-Haawks Decloud PRD v7.0 - Full Project · Confidential · July 2026 · Page 53 of 53
+End of Product Requirements Document - Nexora v7.0 (Full Project)
+Confidential. Prepared for the Nexora development team · July 2026
+Nexora PRD v7.0 - Full Project · Confidential · July 2026 · Page 53 of 53

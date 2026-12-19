@@ -1,6 +1,6 @@
 # Open issues and closure criteria
 
-Haawks Decloud · Technical audit · 19 November 2026 · [Audit index](README.md)
+Nexora · Technical audit · 19 November 2026 · [Audit index](README.md)
 
 The roles below are suggested owners. Each item has a specific closure check so a subsequent audit can record what changed.
 

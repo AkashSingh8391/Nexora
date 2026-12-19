@@ -12,7 +12,7 @@ enforced (verified live, §9.6–9.7).
 ## 1. Existing database structure (as found — actual live PostgreSQL)
 
 The client domain lives in the shared remote database
-(`201.18.201.83:5432/haawks`), schema `tenant_common`. Client CRUD is JDBC-based
+(`201.18.201.83:5432/nexora`), schema `tenant_common`. Client CRUD is JDBC-based
 (`NamedParameterJdbcTemplate`); `domain/Client.kt` is only a Hibernate
 schema-validation mirror.
 

@@ -123,6 +123,6 @@ WITH CHECK (tenant_id::text = current_setting('app.current_tenant', true));
 
 -- Grants: DML for the runtime role, full for the migrator (V1–V3 floor).
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.document_confidence
-    TO haawks_app, haawks_migrator;
+    TO nexora_app, nexora_migrator;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.document_review_queue
-    TO haawks_app, haawks_migrator;
+    TO nexora_app, nexora_migrator;

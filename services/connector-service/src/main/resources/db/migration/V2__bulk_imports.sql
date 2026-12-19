@@ -72,11 +72,11 @@ CREATE POLICY bulk_imports_tenant_policy ON tenant_common.bulk_imports AS PERMIS
 
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.bulk_imports TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.bulk_imports TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.bulk_imports TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.bulk_imports TO nexora_migrator;
     END IF;
 END
 $$;
@@ -132,11 +132,11 @@ CREATE POLICY bulk_import_items_tenant_policy ON tenant_common.bulk_import_items
 
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.bulk_import_items TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.bulk_import_items TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.bulk_import_items TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.bulk_import_items TO nexora_migrator;
     END IF;
 END
 $$;
@@ -147,11 +147,11 @@ $$;
 -- re-assertion documents that connector-service depends on these writes.
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT SELECT, INSERT, UPDATE ON TABLE tenant_common.outbox_events TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT SELECT, INSERT, UPDATE ON TABLE tenant_common.outbox_events TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT SELECT, INSERT, UPDATE ON TABLE tenant_common.outbox_events TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT SELECT, INSERT, UPDATE ON TABLE tenant_common.outbox_events TO nexora_migrator;
     END IF;
 END
 $$;

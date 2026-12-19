@@ -43,7 +43,7 @@ dependencies {
     implementation("org.postgresql:postgresql")
 
     // (Credential-envelope encryption is JCE AES-GCM — no extra dependency;
-    // see [com.haawks.connector.cred.CredentialEnvelope].)
+    // see [com.nexora.connector.cred.CredentialEnvelope].)
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("io.mockk:mockk:1.14.12")

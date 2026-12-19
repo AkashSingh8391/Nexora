@@ -1,6 +1,6 @@
 # Web application
 
-Haawks Decloud · Technical audit · 19 November 2026 · [Audit index](README.md)
+Nexora · Technical audit · 19 November 2026 · [Audit index](README.md)
 
 **Build status.** All five auth store tests passed. The production bundle failed at `clients/web/src/features/auth/LoginPage.tsx:9` because Vite could not resolve `./LoginPage.css`. An interactive browser journey was not verified.
 

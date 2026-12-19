@@ -10,7 +10,7 @@ bootstrap: ## First-time local setup (infra + migrations + deps)
 	@echo "=== Starting infrastructure ==="
 	docker compose -f docker/docker-compose.yml up -d postgres redis kafka opensearch minio temporal
 	@echo "=== Waiting for Postgres ==="
-	@docker exec haawks-postgres pg_isready -U haawks || (sleep 5 && docker exec haawks-postgres pg_isready -U haawks)
+	@docker exec nexora-postgres pg_isready -U nexora || (sleep 5 && docker exec nexora-postgres pg_isready -U nexora)
 	@echo "=== Installing web client deps ==="
 	cd clients/web && npm install
 	@echo "=== Done. Run 'make up' to start a service ==="
@@ -70,7 +70,7 @@ test: ## Run all tests
 	cd clients/web && npm run test
 
 test-integration: ## Run integration tests (requires infra running)
-	docker compose -f docker/docker-compose.yml exec -T postgres psql -U haawks -d haawks -c "SELECT 1"
+	docker compose -f docker/docker-compose.yml exec -T postgres psql -U nexora -d nexora -c "SELECT 1"
 	cd services/core-app && ./gradlew integrationTest
 
 # ============================================================
@@ -92,9 +92,9 @@ lint: ## Lint all code
 # ============================================================
 migrate: ## Run Flyway migrations on local Postgres
 	@cd services/core-app && ./gradlew flywayMigrate \
-		-Dflyway.url=jdbc:postgresql://localhost:5432/haawks \
-		-Dflyway.user=haawks \
-		-Dflyway.password=haawks_dev
+		-Dflyway.url=jdbc:postgresql://localhost:5432/nexora \
+		-Dflyway.user=nexora \
+		-Dflyway.password=nexora_dev
 
 migrate-clean: ## Reset database (destructive)
 	@cd services/core-app && ./gradlew flywayClean
@@ -131,12 +131,12 @@ tf-apply-prod: ## Terraform apply for production (prompts)
 # Kubernetes
 # ============================================================
 k8s-deploy-staging: ## Deploy to staging cluster
-	kubectl apply -f infra/k8s/base/ --context haawks-staging
-	kubectl apply -f infra/k8s/services/ --context haawks-staging
+	kubectl apply -f infra/k8s/base/ --context nexora-staging
+	kubectl apply -f infra/k8s/services/ --context nexora-staging
 
 k8s-deploy-prod: ## Deploy to production cluster
-	kubectl apply -f infra/k8s/base/ --context haawks-production
-	kubectl apply -f infra/k8s/services/ --context haawks-production
+	kubectl apply -f infra/k8s/base/ --context nexora-production
+	kubectl apply -f infra/k8s/services/ --context nexora-production
 
 k8s-logs: ## Tail logs from all pods
-	kubectl logs -l app.kubernetes.io/part-of=haawks-decloud --all-containers=true -f
+	kubectl logs -l app.kubernetes.io/part-of=nexora --all-containers=true -f

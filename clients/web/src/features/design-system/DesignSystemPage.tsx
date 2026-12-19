@@ -216,7 +216,7 @@ export default function DesignSystemPage() {
           emptyState={
             <EmptyState
               title="No audit events yet"
-              description="Events appear here as your firm uses Haawks. Click a row to inspect the full JSON details."
+              description="Events appear here as your firm uses Nexora. Click a row to inspect the full JSON details."
             />
           }
         />

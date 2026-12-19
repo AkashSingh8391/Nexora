@@ -35,7 +35,7 @@ was updated for the new String-binding contract:
 
 ## C. Live integration (public API, real shared DB + Wasabi)
 
-Run against the seeded E2E fixture firm `owner@haawks.test`
+Run against the seeded E2E fixture firm `owner@nexora.test`
 (tenant `b8daa2b1-…`, firm `511d555c-…`, ACTIVE FIRM_ADMIN).
 
 | # | Case | Expected | Observed |

@@ -1,6 +1,6 @@
 # Security and data boundaries
 
-Haawks Decloud · Technical audit · 19 November 2026 · [Audit index](README.md)
+Nexora · Technical audit · 19 November 2026 · [Audit index](README.md)
 
 This is a defensive source review. The findings below identify controls whose implementation or assurance is incomplete. External reachability was not tested.
 

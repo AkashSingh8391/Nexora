@@ -48,7 +48,7 @@ policy (max expiry, watermark on/off, recycle-bin recovery window). Nothing else
 Until MinIO (or LocalStack) is up, upload/download/share-link cannot be proven live.
 
 - Option A: `docker compose up` the P1 `localstack`/`minio` service and bucket
-  `haawks-smart-drive`.
+  `nexora-smart-drive`.
 - Option B: point `S3_*` at a dev S3 endpoint the team already has.
 - Fallback for Day 2–3: build against an `ObjectStorageService` interface + a local
   filesystem adapter so the service layer + API + tests proceed without MinIO, then swap the

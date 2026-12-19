@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — CLIENT DATABASE AUDIT & FIX · live verification
+# Nexora — CLIENT DATABASE AUDIT & FIX · live verification
 #
 # Covers the task's 10 test areas, scoped to a FRESH ISOLATED tenant
 # (user rule: "use an isolated test tenant; preserve existing client
@@ -39,7 +39,7 @@ CURL() { curl -s -m 30 "$@"; }
 # genuine null/undefined/parse-error yields "" (so a real 0 prints "0", while
 # a `find(... ? 1 : null)` that misses prints "").
 J() { node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const v=JSON.parse(s)$1;if(v!==undefined&&v!==null)process.stdout.write(''+v)}catch(e){}})"; }
-psqlq() { PGPASSWORD="${DB_PASS:-$DB_PASSWORD}" psql -h "${DB_HOST:-201.18.201.83}" -p "${DB_PORT:-5432}" -U "${DB_USER:-postgres}" -d "${DB_NAME:-haawks}" -At -c "$1"; }
+psqlq() { PGPASSWORD="${DB_PASS:-$DB_PASSWORD}" psql -h "${DB_HOST:-201.18.201.83}" -p "${DB_PORT:-5432}" -U "${DB_USER:-postgres}" -d "${DB_NAME:-nexora}" -At -c "$1"; }
 
 # Dev activation: /auth/email-code delivers by SMTP and returns NO code;
 # OtpService stores the plaintext 6-digit code in shared Redis at
@@ -199,7 +199,7 @@ say "9 · RBAC"
 ANON=$(CURL -o /dev/null -w '%{http_code}' "$CORE/clients")
 [ "$ANON" = "401" ] && ok "no token → 401" || bad "anonymous → $ANON (want 401)"
 # Provision a STAFF member in firm A and mint a real STAFF token.
-# With HAAKWS_DEV_TEMP_PASSWORD_ENABLED=true, addMember→approve leaves the row
+# With NEXORA_DEV_TEMP_PASSWORD_ENABLED=true, addMember→approve leaves the row
 # ACTIVE with must_change_password=TRUE, so the FIRST /login returns a 600s
 # challenge JWT (purpose=temp_password_challenge), NOT a usable token. Bridge
 # with /auth/force-password-change (needs the challenge Bearer), then log in

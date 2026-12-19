@@ -11,11 +11,11 @@
 -- The claim primitive is therefore a SECURITY DEFINER function, following
 -- core-app's V11 outbox-dispatch idiom VERBATIM:
 --   - SECURITY DEFINER functions execute with their OWNER's RLS posture.
---     Owned by haawks_migrator (BYPASSRLS, per V9's credential separation;
+--     Owned by nexora_migrator (BYPASSRLS, per V9's credential separation;
 --     the superuser in the local dev shared-DB setup), the bypass is scoped
 --     to this one function: it can ONLY claim rows of
 --     tenant_common.document_processing_jobs and nothing else. No other
---     table's policy is weakened; the runtime role (haawks_app) keeps its
+--     table's policy is weakened; the runtime role (nexora_app) keeps its
 --     ordinary DML, still RLS-gated to its own tenant everywhere else.
 --   - The function flips QUEUED → PROCESSING with the SAME status guard the
 --     per-tenant [ProcessingJobStore.claimJob] uses (single UPDATE, the
@@ -79,19 +79,19 @@ END;
 $$;
 
 -- Ownership: the function must run with BYPASSRLS, i.e. be owned by
--- haawks_migrator (V9). When Flyway runs as a DBA role (shared/dev DBs
+-- nexora_migrator (V9). When Flyway runs as a DBA role (shared/dev DBs
 -- where the DBA user is the connection role) the function lands owned by
 -- that role; hand ownership to the migrator when it exists and the creator
 -- can. Guarded, so a restricted DBA degrades to "owned by the DBA role"
 -- (still BYPASSRLS / superuser in that setup) — identical to V11's posture.
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
         BEGIN
             ALTER FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER)
-                OWNER TO haawks_migrator;
+                OWNER TO nexora_migrator;
         EXCEPTION WHEN insufficient_privilege THEN
-            RAISE NOTICE 'could not reassign drain claim function ownership to haawks_migrator';
+            RAISE NOTICE 'could not reassign drain claim function ownership to nexora_migrator';
         END;
     END IF;
 END
@@ -101,11 +101,11 @@ $$;
 REVOKE EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) FROM PUBLIC;
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) TO nexora_migrator;
     END IF;
 END
 $$;

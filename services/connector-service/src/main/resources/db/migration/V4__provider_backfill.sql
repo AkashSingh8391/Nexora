@@ -73,13 +73,13 @@ CREATE POLICY client_files_tenant_policy ON tenant_common.client_files AS PERMIS
 
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT SELECT, INSERT, UPDATE ON TABLE tenant_common.client_parties TO haawks_app;
-        GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.client_files TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT SELECT, INSERT, UPDATE ON TABLE tenant_common.client_parties TO nexora_app;
+        GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.client_files TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.client_parties TO haawks_migrator;
-        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.client_files TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.client_parties TO nexora_migrator;
+        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.client_files TO nexora_migrator;
     END IF;
 END
 $$;
@@ -146,11 +146,11 @@ CREATE POLICY connector_client_file_links_tenant_policy ON tenant_common.connect
 
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT SELECT, INSERT, UPDATE ON TABLE tenant_common.connector_client_file_links TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT SELECT, INSERT, UPDATE ON TABLE tenant_common.connector_client_file_links TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.connector_client_file_links TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.connector_client_file_links TO nexora_migrator;
     END IF;
 END
 $$;
@@ -164,11 +164,11 @@ CREATE POLICY connector_provider_events_tenant_policy ON tenant_common.connector
 
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT SELECT, INSERT, UPDATE ON TABLE tenant_common.connector_provider_events TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT SELECT, INSERT, UPDATE ON TABLE tenant_common.connector_provider_events TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.connector_provider_events TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.connector_provider_events TO nexora_migrator;
     END IF;
 END
 $$;

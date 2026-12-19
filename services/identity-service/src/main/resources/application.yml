@@ -10,9 +10,9 @@ spring:
   application:
     name: identity-service
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5433/haawks}
-    username: ${DB_USER:haawks_app}
-    password: ${DB_PASS:haawks_app}
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/nexora}
+    username: ${DB_USER:nexora_app}
+    password: ${DB_PASS:nexora_app}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -46,14 +46,14 @@ spring:
     out-of-order: true
     # Migration credential separation: when FLYWAY_USER/FLYWAY_PASS are set,
     # Flyway connects as the dedicated migrator role (DDL + role/seed DML,
-    # BYPASSRLS) — NOT as the runtime haawks_app role (NOBYPASSRLS), which
+    # BYPASSRLS) — NOT as the runtime nexora_app role (NOBYPASSRLS), which
     # can't create the roles/policies V9 defines. When they are unset, Flyway
     # inherits the datasource role (DB_USER/DB_PASS) so shared/dev DBs where
     # the DBA role is the connection user (e.g. .env's postgres) keep
-    # working — V9 creates haawks_migrator + haawks_app on that first run.
-    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://localhost:5433/haawks}}
-    user: ${FLYWAY_USER:${DB_USER:haawks_migrator}}
-    password: ${FLYWAY_PASS:${DB_PASS:haawks_migrator}}
+    # working — V9 creates nexora_migrator + nexora_app on that first run.
+    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://localhost:5433/nexora}}
+    user: ${FLYWAY_USER:${DB_USER:nexora_migrator}}
+    password: ${FLYWAY_PASS:${DB_PASS:nexora_migrator}}
 
   # SMTP transport for the email-OTP verification module (identity.otp.*).
   # Accepts the provider's EMAIL_* credential block (EMAIL_HOST / EMAIL_PORT /
@@ -93,9 +93,9 @@ identity:
     enabled: ${IDENTITY_OTP_ENABLED:false}
     # Sender: EMAIL_FROM_NAME + EMAIL_FROM (the provider block) win when
     # EMAIL_FROM is set; otherwise the legacy combined IDENTITY_OTP_FROM.
-    from-name: ${EMAIL_FROM_NAME:Haawks Decloud}
+    from-name: ${EMAIL_FROM_NAME:Nexora}
     from-address: ${EMAIL_FROM:}
-    from: ${IDENTITY_OTP_FROM:Haawks Decloud <no-reply@haawks.local>}
+    from: ${IDENTITY_OTP_FROM:Nexora <no-reply@nexora.local>}
     ttl-sec: ${IDENTITY_OTP_TTL_SEC:300}
     max-attempts: ${IDENTITY_OTP_MAX_ATTEMPTS:5}
     resend-cooldown-sec: ${IDENTITY_OTP_RESEND_COOLDOWN_SEC:60}

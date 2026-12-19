@@ -39,7 +39,7 @@ screen uses. Design or review any screen in one hop.
 
 ## Token binding rules (why screens stay consistent)
 
-- **Every fill on every screen binds to a `haawks` variable** — never a raw hex.
+- **Every fill on every screen binds to a `nexora` variable** — never a raw hex.
   (If your build lacked the plugin variable API, use Tokens Studio on `01-DESIGN-SYSTEM/tokens.json`,
   then re-bind: select a fill → Variables tab → pick the matching variable.)
 - **Semantic over brand**: status colours (`success/warning/danger/info`) never change per
@@ -53,7 +53,7 @@ screen uses. Design or review any screen in one hop.
 
 | Page | Contents |
 |---|---|
-| **Haawks Tokens & Components** (plugin output) | token reference card, Button/Badge sets, Inputs, Audit Table, Modal, Toasts, Banners, Empty/Loading/Progress/Tabs |
+| **Nexora Tokens & Components** (plugin output) | token reference card, Button/Badge sets, Inputs, Audit Table, Modal, Toasts, Banners, Empty/Loading/Progress/Tabs |
 | **Design** | build the remaining components here (bind to variables) per `03-COMPONENT-LIBRARY.md` |
 | **Shell** | `mockups/shell-*.svg` placed + final polished shell frames |
 | **States** | `mockups/login-states.svg`, `verification-pending.svg`, `error-*.svg` |

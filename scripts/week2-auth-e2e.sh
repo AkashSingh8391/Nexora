@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — WEEK 2 verification: sign-in & authentication
-# Baseline: Docs/Haawks_Solution_Architecture_v2_5_1_Client_Review.pdf
+# Nexora — WEEK 2 verification: sign-in & authentication
+# Baseline: Docs/Nexora_Solution_Architecture_v2_5_1_Client_Review.pdf
 #   §18 Sprint 2 "Account, authentication, roles: Identity,
 #   trusted principal, RBAC, cross-tenant negative tests"
 #   §7  Security architecture (JWT validation, no client-trusted
@@ -21,9 +21,9 @@ CORE=http://localhost:8080/api/v1
 
 # psql against the shared remote via the P1 container (creds from .env.remote)
 if [ -f .env.remote ]; then set -a; . ./.env.remote; set +a; fi
-PSQL() { docker exec -e PGPASSWORD="${REMOTE_PG_PASS:-postgres}" haawks-p1-postgres \
+PSQL() { docker exec -e PGPASSWORD="${REMOTE_PG_PASS:-postgres}" nexora-p1-postgres \
   psql -h "${REMOTE_PG_HOST:-localhost}" -U "${REMOTE_PG_USER:-postgres}" \
-  -d "${REMOTE_PG_DB:-haawks}" -t -A -c "$1" 2>/dev/null; }
+  -d "${REMOTE_PG_DB:-nexora}" -t -A -c "$1" 2>/dev/null; }
 
 PASS=0; FAIL=0; GAP=0
 ok()   { PASS=$((PASS+1)); echo "  ✅ PASS  $1"; }
@@ -51,7 +51,7 @@ RUN=$(node -e "console.log(require('crypto').randomUUID().slice(0,8))")
 TIDB=$(node -e "console.log(require('crypto').randomUUID())")
 VADMIN="vadmin-$RUN@verify-b.test"; VADMIN_PW="VBAdmin#2026"
 VMEMBER="vb-$RUN@verify-b.test"; VMEMBER_PW="VBMember#2026"
-AA="admin@haawks.test"; APW="Admin#2026"
+AA="admin@nexora.test"; APW="Admin#2026"
 
 echo
 echo "══ T1 · ONBOARDING — register firm (doc §12: one step creates tenant+firm+admin, PENDING) ══"
@@ -115,7 +115,7 @@ R=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$ID/auth/revoke-sessions" -H
 
 echo
 echo "══ T7 · RBAC MATRIX (doc §18: five roles, server-enforced, wildcard admin) ══"
-for pair in "PARTNER|priya@haawks.test|Partner#2026" "ACCOUNTANT|jane@haawks.test|Account#2026" "CLIENT|client@acme.test|Client#2026" "READ_ONLY|viewer@acme.test|Reader#2026"; do
+for pair in "PARTNER|priya@nexora.test|Partner#2026" "ACCOUNTANT|jane@nexora.test|Account#2026" "CLIENT|client@acme.test|Client#2026" "READ_ONLY|viewer@acme.test|Reader#2026"; do
   IFS='|' read -r label em pw <<< "$pair"
   T=$(curl -s -X POST "$ID/auth/login" -H 'Content-Type: application/json' -d "{\"email\":\"$em\",\"password\":\"$pw\"}" | J '.accessToken')
   CL=$(JWTCLAIMS "$T" "role_name" | sed 's/role_name=//' | tr -d ' ')

@@ -28,9 +28,9 @@ Phase-5-relevant suites:
 
 | Suite | Tests | F/E/S |
 |---|---|---|
-| `com.haawks.capture.web.ReviewStaffApiExtendedTest` (the new read surface) | 17 | 0/0/0 |
-| `com.haawks.capture.web.ReviewStaffApiTest` (Week-4 decision lifecycle) | — | 0/0/0 |
-| `com.haawks.capture.store.DrainClaimFunctionSmokeTest` | 1 | 0/0/**1** |
+| `com.nexora.capture.web.ReviewStaffApiExtendedTest` (the new read surface) | 17 | 0/0/0 |
+| `com.nexora.capture.web.ReviewStaffApiTest` (Week-4 decision lifecycle) | — | 0/0/0 |
+| `com.nexora.capture.store.DrainClaimFunctionSmokeTest` | 1 | 0/0/**1** |
 
 ### The 3 skips are environmental self-skips, not failures
 

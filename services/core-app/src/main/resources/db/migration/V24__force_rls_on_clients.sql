@@ -9,6 +9,6 @@
 --
 -- This migration converges `clients` onto the same posture as the rest of
 -- the schema: FORCE on, so even the owning role is filtered. Idempotent —
--- re-running is a no-op. The runtime role (haawks_app, NOBYPASSRLS +
+-- re-running is a no-op. The runtime role (nexora_app, NOBYPASSRLS +
 -- non-owner) is unaffected: it was already policy-filtered.
 ALTER TABLE tenant_common.clients FORCE ROW LEVEL SECURITY;

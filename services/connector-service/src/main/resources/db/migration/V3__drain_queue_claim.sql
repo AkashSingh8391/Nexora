@@ -10,11 +10,11 @@
 -- The claim primitive is a SECURITY DEFINER function, following
 -- capture-service V7 / core-app V11 outbox-dispatch idiom VERBATIM:
 --   - SECURITY DEFINER functions execute with their OWNER's RLS posture.
---     Owned by haawks_migrator (BYPASSRLS, per V9's credential separation;
+--     Owned by nexora_migrator (BYPASSRLS, per V9's credential separation;
 --     the superuser in the local dev shared-DB setup), the bypass is scoped
 --     to this one function: it can ONLY claim rows of
 --     tenant_common.bulk_import_items and nothing else. No other table's
---     policy is weakened; the runtime role (haawks_app) keeps its ordinary
+--     policy is weakened; the runtime role (nexora_app) keeps its ordinary
 --     DML, still RLS-gated to its own tenant everywhere else.
 --   - The function flips a stale-claimable item (QUEUED + stale claim, or
 --     RETRYABLE FAILED under the attempt cap) by stamping a fresh
@@ -71,16 +71,16 @@ END;
 $$;
 
 -- Ownership: the function must run with BYPASSRLS, i.e. be owned by
--- haawks_migrator (V9). Guarded, so a restricted DBA degrades to "owned by
+-- nexora_migrator (V9). Guarded, so a restricted DBA degrades to "owned by
 -- the DBA role" (still BYPASSRLS / superuser in that setup) — V11's posture.
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
         BEGIN
             ALTER FUNCTION tenant_common.claim_stale_bulk_items(INTEGER, INTEGER, INTEGER)
-                OWNER TO haawks_migrator;
+                OWNER TO nexora_migrator;
         EXCEPTION WHEN insufficient_privilege THEN
-            RAISE NOTICE 'could not reassign bulk drain claim function ownership to haawks_migrator';
+            RAISE NOTICE 'could not reassign bulk drain claim function ownership to nexora_migrator';
         END;
     END IF;
 END
@@ -90,11 +90,11 @@ $$;
 REVOKE EXECUTE ON FUNCTION tenant_common.claim_stale_bulk_items(INTEGER, INTEGER, INTEGER) FROM PUBLIC;
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_bulk_items(INTEGER, INTEGER, INTEGER) TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_bulk_items(INTEGER, INTEGER, INTEGER) TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_bulk_items(INTEGER, INTEGER, INTEGER) TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_bulk_items(INTEGER, INTEGER, INTEGER) TO nexora_migrator;
     END IF;
 END
 $$;

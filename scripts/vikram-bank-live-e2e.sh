@@ -16,7 +16,7 @@ ID=http://localhost:8082/api/v1
 CORE=http://localhost:8080/api/v1
 PDF=/home/akash/Downloads/Vikram_Bank_Statement_VK00045_OCR_Sample.pdf
 
-DB_HOST=201.18.201.83; DB_USER=postgres; DB_NAME=haawks
+DB_HOST=201.18.201.83; DB_USER=postgres; DB_NAME=nexora
 export PGPASSWORD='p7ptybFHiaW9nzOlytRGHWAMFRaoFFUg2d6wlLJYqQEbPyvkFVbk4wfmEbxGUJ5J'
 REDIS_PASSWORD='2W8uJgVBuPI3vs8sI2AKHaZePy6PSzJWq27kF07jj4in15776Ecpwqdvs1qF9fay'
 

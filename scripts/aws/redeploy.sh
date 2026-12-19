@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks decloud — REDEPLOY: build current git HEAD -> ECR ->
+# Nexora decloud — REDEPLOY: build current git HEAD -> ECR ->
 # rolling restart of the Fargate services.
 #
 #   bash scripts/aws/redeploy.sh            # all five (default)
@@ -16,7 +16,7 @@
 set -euo pipefail
 AWS="${AWS:-aws}"
 REG="${REG:-501683249154.dkr.ecr.ap-southeast-2.amazonaws.com}"
-CLUSTER="${CLUSTER:-haawks-dev}"
+CLUSTER="${CLUSTER:-nexora-dev}"
 cd "$(dirname "$0")/../.."
 WHAT="${1:-all}"
 
@@ -59,9 +59,9 @@ deploy_one(){ # svc  (name = core-app|identity-service|capture-service|connector
   docker push "$REG/$svc:$TAG"
   local revision
   revision=$(CLUSTER="$CLUSTER" AWS="$AWS" node scripts/aws/rollout-image.cjs "$svc" "$REG/$svc:$TAG")
-  $AWS ecs wait services-stable --cluster "$CLUSTER" --services "haawks-$svc"
+  $AWS ecs wait services-stable --cluster "$CLUSTER" --services "nexora-$svc"
   local active
-  active=$($AWS ecs describe-services --cluster "$CLUSTER" --services "haawks-$svc" --query "services[0].deployments[?status=='PRIMARY'].taskDefinition | [0]" --output text)
+  active=$($AWS ecs describe-services --cluster "$CLUSTER" --services "nexora-$svc" --query "services[0].deployments[?status=='PRIMARY'].taskDefinition | [0]" --output text)
   [[ "$active" == "$revision" ]] || { echo "Rollout did not retain $revision" >&2; return 1; }
 }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — QA LIVE PROBE: SHA-256 content-hash dedup
+# Nexora — QA LIVE PROBE: SHA-256 content-hash dedup
 # on interactive upload (QA: "different filename, identical
 # content → no new document or version, clear duplicate message").
 #
@@ -21,7 +21,7 @@ set -a; source .env 2>/dev/null; set +a
 ID=http://localhost:8082/api/v1
 CORE=http://localhost:8080/api/v1
 
-DB_HOST=201.18.201.83; DB_PORT=5432; DB_NAME=haawks; DB_USER=postgres
+DB_HOST=201.18.201.83; DB_PORT=5432; DB_NAME=nexora; DB_USER=postgres
 export PGPASSWORD='p7ptybFHiaW9nzOlytRGHWAMFRaoFFUg2d6wlLJYqQEbPyvkFVbk4wfmEbxGUJ5J'
 psql_db() { psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -tAq -c "$1" 2>/dev/null; }
 psql_retry() { local out i; for i in 1 2 3 4 5 6 7 8; do out=$(psql_db "$1"); [ -n "$out" ] && break; sleep 3; done; echo "$out"; }

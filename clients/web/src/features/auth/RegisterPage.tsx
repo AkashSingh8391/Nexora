@@ -91,7 +91,7 @@ export default function RegisterPage() {
           </h1>
 
           <p className="mt-1 text-sm text-slate-500">
-            Create a new Haawks firm and your admin account.
+            Create a new Nexora firm and your admin account.
           </p>
 
           {error ? (

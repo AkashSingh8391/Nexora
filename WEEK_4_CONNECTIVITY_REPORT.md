@@ -6,7 +6,7 @@
 
 | Component | Config source | Actual address | Status at audit start |
 |---|---|---|---|
-| Postgres (shared) | `.env` `DB_URL` | `201.18.201.83:5432/haawks` (remote) | **Live** |
+| Postgres (shared) | `.env` `DB_URL` | `201.18.201.83:5432/nexora` (remote) | **Live** |
 | Redis (local p1) | docker | `127.0.0.1:6381` → 6379 | **Up (healthy)** |
 | Redis (remote) | `.env` `REDIS_HOST` | `201.18.201.83:6379` | **Up (auth required)** |
 | Kafka (local p1) | `.env` `KAFKA_BROKERS` | `localhost:9094` | **Up** |
@@ -47,26 +47,26 @@ Frontend: `clients/web` (Vite :5173, React 19). API client `src/lib/api/http.ts`
 
 | Source | Destination | Mechanism | Resource | Test performed | Actual response | Status |
 |---|---|---|---|---|---|---|
-| core-app / identity-service | Postgres | JDBC (HikariCP) | `haawks` @ 201.18.201.83:5432 | live boot + JDBC connect + CRUD/rollback/commit in a throwaway table | connected; `PostgreSQL 18.7`; CRUD OK; rollback OK; commit OK | **PASS** |
+| core-app / identity-service | Postgres | JDBC (HikariCP) | `nexora` @ 201.18.201.83:5432 | live boot + JDBC connect + CRUD/rollback/commit in a throwaway table | connected; `PostgreSQL 18.7`; CRUD OK; rollback OK; commit OK | **PASS** |
 | capture-service | Postgres | JDBC | same shared DB | live boot + full pipeline writes (after D-002 + D-011/D-012/D-013 fixes) | `PostgreSQL 18.7`; job/metadata/classification/confidence/review-queue rows written; **zero PSQLException** in boot log | **PASS (live-verified)** |
 | identity-service | Redis | Spring Data Redis | `:6379` (remote) / `:6381` (local p1) | RESP PING | local `+PONG`; remote `-NOAUTH` (auth enforced, correct) | **PASS** |
 | core-app | Redis | (caching) | local p1 | RESP PING | `+PONG` | **PASS** |
-| (Smart Drive / connector) → capture-service | Kafka | producer→consumer | `haawks.documents.captured` | live produce→consume round-trip via in-container CLI; **then end-to-end via core-app's D-001 producer** (real upload → event → job row) | topic auto-created (RF=1); produced 1 msg, offset 0→1; exact payload consumed back by probe group; D-001 producer live → `document_processing_jobs` `PROCESSED` | **PASS (producer + consumer live)** |
+| (Smart Drive / connector) → capture-service | Kafka | producer→consumer | `nexora.documents.captured` | live produce→consume round-trip via in-container CLI; **then end-to-end via core-app's D-001 producer** (real upload → event → job row) | topic auto-created (RF=1); produced 1 msg, offset 0→1; exact payload consumed back by probe group; D-001 producer live → `document_processing_jobs` `PROCESSED` | **PASS (producer + consumer live)** |
 | capture-service → Kafka | Kafka consumer groups `capture-service`, `capture-classification`, `capture-confidence` | `@KafkaListener` | `…captured` / `…ocr-completed` / `…classified` | live: service running (PID 41348); all 3 groups assigned partitions; a simulated `ocr-completed` event walked the full downstream chain | `EXTRACTED` → `UNCLASSIFIED/MATCHED` → `REVIEW_REQUIRED` → queue `PENDING` + audit seal, all on shared DB; **zero PSQLException** | **PASS (live-verified, §11)** |
-| core-app / capture-service | Wasabi S3 | AWS S3 SDK | bucket `haawks-decloud-documents` | **authenticated** `s3api list-objects-v2` | returned real tenant-scoped objects (e.g. `…/…-real.pdf`, CRC32, size 56) | **PASS (real, not mocked)** |
+| core-app / capture-service | Wasabi S3 | AWS S3 SDK | bucket `nexora-documents` | **authenticated** `s3api list-objects-v2` | returned real tenant-scoped objects (e.g. `…/…-real.pdf`, CRC32, size 56) | **PASS (real, not mocked)** |
 | capture-service | Wasabi S3 (fetch document bytes) | S3 SDK | same | unit-tested (H2/mocked); no runtime | — | **BLOCKED** |
 | core-app | ClamAV | HTTP `:3310` | health | `curl /health` | container healthy; `/health` returned empty body | **PARTIAL** (D-006) |
 
 ## 3. Kafka connectivity (detailed)
 
 - **Broker:** up (apache/kafka:4.3.2), bootstrap `localhost:9094`.
-- **Topic existence:** `haawks.documents.captured` did NOT pre-exist; **auto-created on first publish** (PartitionCount=1, ReplicationFactor=1, min.insync=1).
+- **Topic existence:** `nexora.documents.captured` did NOT pre-exist; **auto-created on first publish** (PartitionCount=1, ReplicationFactor=1, min.insync=1).
 - **Producer:** live console-produce of a clean JSON → OK; end-offset advanced 0→1.
 - **Consumer:** fresh group `w4-probe-group` consumed the exact produced payload from-beginning → OK.
 - **App consumer groups `capture-service` / `capture-classification` / `capture-confidence`:** present and partition-assigned once the service was booted (was absent only because the service was not yet running — see §11).
-- **Event payload contract:** `haawks.documents.captured` (capture in), `haawks.documents.ocr-completed`, `haawks.documents.metadata-extracted`, `haawks.documents.classified` (pointer out; publish disabled by default `CAPTURE_CLASSIFIED_PUBLISH_ENABLED=false` — **enabled for the §11 live run** to reach the confidence stage).
+- **Event payload contract:** `nexora.documents.captured` (capture in), `nexora.documents.ocr-completed`, `nexora.documents.metadata-extracted`, `nexora.documents.classified` (pointer out; publish disabled by default `CAPTURE_CLASSIFIED_PUBLISH_ENABLED=false` — **enabled for the §11 live run** to reach the confidence stage).
 - **Duplicate / retry handling:** covered by unit tests (idempotency on `idx_dpj_tenant_event`, `upsertIfOpen`); the §11 re-drive re-consumed a re-published event on the same doc+version and refreshed the single metadata row in place (latest-wins) — **exercised live**.
-- **App producer of the capture event:** **present after D-001 fix** — core-app's `DocumentCapturedPublisher` publishes `haawks.documents.captured` on CAPTURED. The §11 run confirmed the full captured→job→(simulated) ocr-completed→metadata→classification→classified→confidence→review-queue→audit chain end-to-end on the shared DB.
+- **App producer of the capture event:** **present after D-001 fix** — core-app's `DocumentCapturedPublisher` publishes `nexora.documents.captured` on CAPTURED. The §11 run confirmed the full captured→job→(simulated) ocr-completed→metadata→classification→classified→confidence→review-queue→audit chain end-to-end on the shared DB.
 
 ## 4. Database connectivity & isolation
 
@@ -79,7 +79,7 @@ Frontend: `clients/web` (Vite :5173, React 19). API client `src/lib/api/http.ts`
 
 ## 5. Wasabi storage connectivity
 
-- **Real, authenticated** list-objects against `haawks-decloud-documents` returned genuine objects with ETag + CRC32 → storage integration is **real, not mocked** (rule E satisfied).
+- **Real, authenticated** list-objects against `nexora-documents` returned genuine objects with ETag + CRC32 → storage integration is **real, not mocked** (rule E satisfied).
 - Object keys are tenant/firm/document scoped (`<tenant>/<firm>/<doc>-…pdf`), matching the pipeline's storage-key convention.
 - LocalStack `:4566` round-trip (bucket create + PUT + GET + HEAD + list) all 200.
 - Checksums present (CRC32). Missing-object / access-denied handling: unit-tested (fail-clean "storage not configured" when creds empty).
@@ -133,7 +133,7 @@ Frontend: `clients/web` (Vite :5173, React 19). API client `src/lib/api/http.ts`
 
 **Purpose:** prove the capture pipeline runs on the **shared Postgres** (not just H2), across every stage, with JSONB columns writing and reading back clean.
 
-**Setup:** capture-service booted against `201.18.201.83:5432/haawks` (PID 41348), `KAFKA_BROKERS=localhost:9094`, `CAPTURE_CLASSIFIED_PUBLISH_ENABLED=true` (so the classification stage publishes the `classified` pointer that drives confidence). Isolated test firm `W4 E2E & Co` (tenant `7497c2e5…`, firm `1ad0b1e4…`, doc `2596821f…`, client file `ca08de9f…`). OCR engine is absent on this host (no Tesseract/OpenCV/docx toolchain; see §10 of the test execution report), so the `ocr-completed` event was **simulated** with the doc's real `sha256` (`2f58bd5f…`) — the pipeline consumes OCR *output*, and this exercises every downstream stage + every JSONB bind for real.
+**Setup:** capture-service booted against `201.18.201.83:5432/nexora` (PID 41348), `KAFKA_BROKERS=localhost:9094`, `CAPTURE_CLASSIFIED_PUBLISH_ENABLED=true` (so the classification stage publishes the `classified` pointer that drives confidence). Isolated test firm `W4 E2E & Co` (tenant `7497c2e5…`, firm `1ad0b1e4…`, doc `2596821f…`, client file `ca08de9f…`). OCR engine is absent on this host (no Tesseract/OpenCV/docx toolchain; see §10 of the test execution report), so the `ocr-completed` event was **simulated** with the doc's real `sha256` (`2f58bd5f…`) — the pipeline consumes OCR *output*, and this exercises every downstream stage + every JSONB bind for real.
 
 **Positive case** (simulated `ocr-completed`, event `e2e3-ocr-d013-1`):
 

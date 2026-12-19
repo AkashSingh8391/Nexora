@@ -434,7 +434,7 @@ export default function LoginPage({ preview }: { preview?: 'login' | 'password' 
       )}
       <div className="login-layout">
         <section className="login-brand">
-          <div className="login-logo" role="img" aria-label="Haawks Decloud" />
+          <div className="login-logo" role="img" aria-label="Nexora" />
           <div className="login-intro">
             <h1>UK-domiciled, encrypted,<br />audit-ready cloud storage</h1>
             <p>A client-focused, compliance-driven alternative to generic cloud storage for accountancy firms.</p>
@@ -478,7 +478,7 @@ export default function LoginPage({ preview }: { preview?: 'login' | 'password' 
           )}
           {step === 1 ? (
             <>
-              <h2>Sign in to Haawks Decloud</h2>
+              <h2>Sign in to Nexora</h2>
               <p className="login-description">Enter your work email to continue.</p>
               {sendMapped ? (
                 <div className="mt-4">
@@ -754,7 +754,7 @@ export default function LoginPage({ preview }: { preview?: 'login' | 'password' 
         </section>
       </div>
       {/* Figma 313:1980: centered white pill — resumes the saved registration
-          draft (Onboarding auto-loads haawks.registration.draft.v1). */}
+          draft (Onboarding auto-loads nexora.registration.draft.v1). */}
       <footer className="login-registration">
         <a
           className="login-resume-pill"

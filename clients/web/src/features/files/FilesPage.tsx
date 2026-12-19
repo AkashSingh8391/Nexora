@@ -441,7 +441,7 @@ export default function FilesPage() {
     setDropActive(false);
     // A dragged DOCUMENT row (bulk reorder between views) or a FOLDER row
     // (folder drag-and-drop move) is not an upload.
-    if (e.dataTransfer.types.includes('text/haawks-doc') || e.dataTransfer.types.includes('text/haawks-folder')) return;
+    if (e.dataTransfer.types.includes('text/nexora-doc') || e.dataTransfer.types.includes('text/nexora-folder')) return;
     if (!canWrite) return;
     const files = Array.from(e.dataTransfer.files);
     if (files.length === 0) return;
@@ -459,7 +459,7 @@ export default function FilesPage() {
   function handleDragOver(e: ReactDragEvent) {
     if (!canWrite) return;
     e.preventDefault(); // required to allow the drop
-    if (e.dataTransfer.types.includes('text/haawks-doc') || e.dataTransfer.types.includes('text/haawks-folder')) return;
+    if (e.dataTransfer.types.includes('text/nexora-doc') || e.dataTransfer.types.includes('text/nexora-folder')) return;
     dropDepth.current += 1;
     setDropActive(true);
   }
@@ -1049,7 +1049,7 @@ export default function FilesPage() {
                         <div
                           className={`fd-sd-rootdrop ${folderDropTarget === 'root' ? 'is-active' : ''}`}
                           onDragOver={(e) => {
-                            if (e.dataTransfer.types.includes('text/haawks-folder')) {
+                            if (e.dataTransfer.types.includes('text/nexora-folder')) {
                               e.preventDefault();
                               e.dataTransfer.dropEffect = 'move';
                               setFolderDropTarget('root');
@@ -1303,7 +1303,7 @@ export default function FilesPage() {
                       key={row.doc.id}
                       className={`fd-sd-tile ${selectedIds.has(row.doc.id) ? 'is-selected' : ''}`}
                       draggable={canWrite}
-                      onDragStart={(e) => e.dataTransfer.setData('text/haawks-doc', row.doc.id)}
+                      onDragStart={(e) => e.dataTransfer.setData('text/nexora-doc', row.doc.id)}
                     >
                       <div className="fd-sd-tile-top">
                         {canWrite && (

@@ -76,7 +76,7 @@ cannot access 404s (no cross-client existence leak).
 
 ## SQL verification
 
-Run as `haawks_app` (RLS-filtered) or `haawks_migrator` (unfiltered):
+Run as `nexora_app` (RLS-filtered) or `nexora_migrator` (unfiltered):
 
 ```sql
 SELECT set_config('app.current_tenant', '<tenant-id>', false);

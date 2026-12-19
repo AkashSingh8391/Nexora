@@ -1,11 +1,11 @@
 # Week 2 Client Deliverables — Optional Figma Companion
 
-**Week of 18 – 24 November 2026 · Haawks Decloud MVP**
+**Week of 18 – 24 November 2026 · Nexora MVP**
 
 ## Week 2 Client Review Links
 
 The **Week 2 Technical Progress Report** (see
-`Haawks_Week_2_Technical_Progress_Report_Client_Review.pdf` in this folder)
+`Nexora_Week_2_Technical_Progress_Report_Client_Review.pdf` in this folder)
 includes screenshots for offline review. Use these links if you would also
 like to explore the design in Figma.
 
@@ -32,5 +32,5 @@ https://www.figma.com/proto/JqFtlgaOeXBPLVBxvkbGke/Untitled?page-id=0%3A1&scalin
 
 **Folder contents**
 
-- `Haawks_Week_2_Client_Deliverables.pdf` / `.docx` / `.md` — this client review-links sheet
-- `Haawks_Week_2_Technical_Progress_Report_Client_Review.pdf` / `.docx` — the full Week 2 technical progress report (screenshots included for offline review)
+- `Nexora_Week_2_Client_Deliverables.pdf` / `.docx` / `.md` — this client review-links sheet
+- `Nexora_Week_2_Technical_Progress_Report_Client_Review.pdf` / `.docx` — the full Week 2 technical progress report (screenshots included for offline review)

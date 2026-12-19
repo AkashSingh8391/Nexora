@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — Automatic ZIP Extraction & Per-Document OCR
+# Nexora — Automatic ZIP Extraction & Per-Document OCR
 # LIVE E2E: the bulk channel's format gate (2026-12-15 capability)
 #
 # Proves the NEW per-item format behavior end-to-end on real
@@ -45,7 +45,7 @@ CORE=http://localhost:8080/api/v1
 CAP=http://localhost:8085/api/v1
 CONN=http://localhost:8086/api/v1
 
-DB_HOST=201.18.201.83; DB_PORT=5432; DB_NAME=haawks; DB_USER=postgres
+DB_HOST=201.18.201.83; DB_PORT=5432; DB_NAME=nexora; DB_USER=postgres
 # credential already committed in the other live-e2e scripts (dev)
 export PGPASSWORD='p7ptybFHiaW9nzOlytRGHWAMFRaoFFUg2d6wlLJYqQEbPyvkFVbk4wfmEbxGUJ5J'
 psql_db() { psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -tAq -c "$1" 2>/dev/null; }

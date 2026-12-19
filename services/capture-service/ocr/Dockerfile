@@ -1,14 +1,14 @@
 # syntax=docker/dockerfile:1
 # =============================================================================
-# Haawks Decloud — hybrid OCR sidecar (Sprint 4).
+# Nexora — hybrid OCR sidecar (Sprint 4).
 #
 # A lean image that runs the Python OCR CLI against locally-provided document
 # files. The capture-service (Kotlin) fetches the document from Wasabi, then
 # invokes this per job:
 #
-#   docker build -t haawks-ocr services/capture-service/ocr
+#   docker build -t nexora-ocr services/capture-service/ocr
 #   docker run --rm --network none -v "$doc:/in/doc.pdf" -v ocrout:/out \
-#       haawks-ocr /in/doc.pdf /out/result.json --dpi 300
+#       nexora-ocr /in/doc.pdf /out/result.json --dpi 300
 #
 # Build context = the `ocr/` directory, so the Python PACKAGE layout
 # (ocr/__init__.py, hybrid.py, engine.py, ocr_service.py) is preserved and

@@ -2,9 +2,9 @@
 set -euo pipefail
 
 CONTAINER=${RLS_PG_CONTAINER:-rls-verify-pg}
-DATABASE=${RLS_DATABASE:-haawks}
-APP_ROLE=${RLS_APP_ROLE:-haawks_app}
-APP_PASSWORD=${RLS_APP_PASSWORD:-haawks_app}
+DATABASE=${RLS_DATABASE:-nexora}
+APP_ROLE=${RLS_APP_ROLE:-nexora_app}
+APP_PASSWORD=${RLS_APP_PASSWORD:-nexora_app}
 
 sql_runtime() {
   docker exec "$CONTAINER" bash -lc "PGPASSWORD='$APP_PASSWORD' psql -h 127.0.0.1 -U '$APP_ROLE' -d '$DATABASE' -v ON_ERROR_STOP=1 -Atc \"$1\""

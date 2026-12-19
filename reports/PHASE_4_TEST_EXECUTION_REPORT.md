@@ -1,6 +1,6 @@
 # PHASE 4 — Test Execution Report
 
-**Run:** 2026-12-08 (IST), branch `Sprint_4`. Environment: local Kafka broker (`haawks-p1-kafka`, :9094), shared PostgreSQL `haawks` DB (read-only probes via `phase4-psql.sh`; writes only pipeline-owned rows for this tenant's own documents), Wasabi storage, core-app :8080.
+**Run:** 2026-12-08 (IST), branch `Sprint_4`. Environment: local Kafka broker (`nexora-p1-kafka`, :9094), shared PostgreSQL `nexora` DB (read-only probes via `phase4-psql.sh`; writes only pipeline-owned rows for this tenant's own documents), Wasabi storage, core-app :8080.
 
 ## 1. Unit / integration (Gradle)
 
@@ -62,7 +62,7 @@ Uploads: 15 via `POST /api/v1/inbox/upload`, 1 (`match14_ambiguous`) via `POST /
 - **Mandatory review not bypassed:** every decision below the 0.90/0.95 floors or with terminal matching status produced a review-queue row; none of the 5 was auto-resolved.
 - **Audit:** `tenant_common.audit_events` contains `document_review.enqueued` ×5 for exactly those five documents, hash-chained (`event_hash`/`previous_hash`/`chain_seq`), plus `document.uploaded` and `document.captured` entries.
 - **Persistence:** confidence decisions persisted in `document_confidence` with separate `classification_confidence` and `matching_confidence` columns (e.g. match13: 1.00 / 0.70 — the two scales are stored independently, as required).
-- **Kafka contract reuse:** the run observed no new topics; the existing `haawks.documents.captured`, `haawks.documents.ocr-completed`, `haawks.documents.classified` chain (consumer groups `capture-service`, `capture-classification`, `capture-confidence`) carried all 16 documents. Outbox carried `document.captured` events with `tenantId`/`firmId`/`sha256`/`eventId` payload (verified for cat1 & cat16 — the sha256s differ per nonce, confirming dedupe-by-content works as documented).
+- **Kafka contract reuse:** the run observed no new topics; the existing `nexora.documents.captured`, `nexora.documents.ocr-completed`, `nexora.documents.classified` chain (consumer groups `capture-service`, `capture-classification`, `capture-confidence`) carried all 16 documents. Outbox carried `document.captured` events with `tenantId`/`firmId`/`sha256`/`eventId` payload (verified for cat1 & cat16 — the sha256s differ per nonce, confirming dedupe-by-content works as documented).
 
 ## 4. Incidents during execution (both root-caused, both resolved; see Implementation Report §4)
 

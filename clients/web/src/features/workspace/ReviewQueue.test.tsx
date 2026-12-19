@@ -290,7 +290,7 @@ function filingLocationResp(): import('../../lib/api/review').FilingLocation {
     finalFolderPath: 'Rivermill Trading / FY 2026/27 / Working Papers',
     financialYear: '2026/27',
     method: 'STAFF_ASSISTED',
-    originalStorageKey: 'wasabi://haawks/tenants/t-1/firms/f-1/inbox/doc-1.xlsx',
+    originalStorageKey: 'wasabi://nexora/tenants/t-1/firms/f-1/inbox/doc-1.xlsx',
     filedAt: '2026-12-03T12:00:00Z',
     lastError: null,
   };

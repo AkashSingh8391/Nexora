@@ -9,7 +9,7 @@ system instead of two drifting copies. Three sources of truth, one direction.
 |---|---|---|
 | **Tokens (Figma)** | `01-DESIGN-SYSTEM/tokens.json` | W3C design tokens — the *design* source of truth |
 | **Tokens (code)** | `clients/web/src/styles/tokens.css` | CSS custom properties — the *code* source of truth, bound into Tailwind via `tailwind.config.js` |
-| **Components** | Figma: `Haawks Tokens & Components` page (plugin output) · Code: `clients/web/src/components/ui/` | The two halves of the same component library |
+| **Components** | Figma: `Nexora Tokens & Components` page (plugin output) · Code: `clients/web/src/components/ui/` | The two halves of the same component library |
 
 **Direction:** tokens change in `tokens.json` → mirrored to `tokens.css` → both Figma
 (variables) and code pick it up. Components change in Figma (the design) → implemented in

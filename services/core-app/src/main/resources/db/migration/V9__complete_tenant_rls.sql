@@ -32,8 +32,8 @@
 --     tenant-bound session can never forge a "system" audit row.
 --
 -- Role boundary: migrations run as the migration role (superuser/owner in
--- dev; DBA-managed `haawks_migrator` in production — both created/hardened
--- here). The RUNTIME role `haawks_app` is NOSUPERUSER + NOBYPASSRLS, so it
+-- dev; DBA-managed `nexora_migrator` in production — both created/hardened
+-- here). The RUNTIME role `nexora_app` is NOSUPERUSER + NOBYPASSRLS, so it
 -- can never disable RLS; it gets DML on tenant_common and SELECT + INSERT
 -- on the public tenant registry only (registration provisions a registry
 -- row; it can never update or delete one).
@@ -41,11 +41,11 @@
 
 -- ── Database roles ───────────────────────────────────────────────────────────
 -- Two least-privilege roles:
---   haawks_app        — what the services connect with: DML only, RLS-
+--   nexora_app        — what the services connect with: DML only, RLS-
 --                       filtered on every row (NOBYPASSRLS, NOSUPERUSER).
 --                       This is the role every security test must verify:
 --                       it can NEVER bypass RLS.
---   haawks_migrator   — what Flyway connects with: DDL + seed/reseal DML
+--   nexora_migrator   — what Flyway connects with: DDL + seed/reseal DML
 --                       that by design runs OUTSIDE any tenant context
 --                       (audit re-sealing, registry bootstrap). It therefore
 --                       carries BYPASSRLS — the isolation boundary is
@@ -63,37 +63,37 @@ BEGIN
     -- fresh bootstrap, where a DBA/superuser creates the roles out-of-band)
     -- simply skips the statements it cannot execute. Every statement is
     -- idempotent, so convergence is preserved on any execution order.
-    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
         BEGIN
-            CREATE ROLE haawks_app
+            CREATE ROLE nexora_app
                 LOGIN
                 NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS
-                PASSWORD 'haawks_app';
+                PASSWORD 'nexora_app';
         EXCEPTION WHEN insufficient_privilege THEN
             NULL;
         END;
     ELSE
         BEGIN
-            ALTER ROLE haawks_app
+            ALTER ROLE nexora_app
                 LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;
         EXCEPTION WHEN insufficient_privilege THEN
             NULL;
         END;
     END IF;
 
-    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
         BEGIN
-            CREATE ROLE haawks_migrator
+            CREATE ROLE nexora_migrator
                 LOGIN
                 NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION
                 BYPASSRLS
-                PASSWORD 'haawks_migrator';
+                PASSWORD 'nexora_migrator';
         EXCEPTION WHEN insufficient_privilege THEN
             NULL;
         END;
     ELSE
         BEGIN
-            ALTER ROLE haawks_migrator
+            ALTER ROLE nexora_migrator
                 LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION
                 BYPASSRLS;
         EXCEPTION WHEN insufficient_privilege THEN
@@ -104,25 +104,25 @@ END $$;
 
 DO $$
 BEGIN
-    EXECUTE format('GRANT CONNECT ON DATABASE %I TO haawks_app', current_database());
-    EXECUTE format('GRANT CONNECT ON DATABASE %I TO haawks_migrator', current_database());
+    EXECUTE format('GRANT CONNECT ON DATABASE %I TO nexora_app', current_database());
+    EXECUTE format('GRANT CONNECT ON DATABASE %I TO nexora_migrator', current_database());
 END $$;
 
-GRANT USAGE ON SCHEMA tenant_common TO haawks_app, haawks_migrator;
-GRANT USAGE ON SCHEMA public TO haawks_app, haawks_migrator;
+GRANT USAGE ON SCHEMA tenant_common TO nexora_app, nexora_migrator;
+GRANT USAGE ON SCHEMA public TO nexora_app, nexora_migrator;
 -- Registry: read + first-time provisioning only (registration).
-GRANT SELECT, INSERT ON TABLE public.tenants TO haawks_app, haawks_migrator;
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA tenant_common TO haawks_app;
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA tenant_common TO haawks_app;
+GRANT SELECT, INSERT ON TABLE public.tenants TO nexora_app, nexora_migrator;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA tenant_common TO nexora_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA tenant_common TO nexora_app;
 ALTER DEFAULT PRIVILEGES IN SCHEMA tenant_common
-    GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO haawks_app;
+    GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO nexora_app;
 ALTER DEFAULT PRIVILEGES IN SCHEMA tenant_common
-    GRANT USAGE, SELECT ON SEQUENCES TO haawks_app;
+    GRANT USAGE, SELECT ON SEQUENCES TO nexora_app;
 -- Migrator: full DDL + data control for Flyway (seed INSERTs, re-seal UPDATEs).
-GRANT CREATE ON SCHEMA tenant_common TO haawks_migrator;
-GRANT CREATE ON SCHEMA public TO haawks_migrator;
-GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON ALL TABLES IN SCHEMA tenant_common TO haawks_migrator;
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA tenant_common TO haawks_migrator;
+GRANT CREATE ON SCHEMA tenant_common TO nexora_migrator;
+GRANT CREATE ON SCHEMA public TO nexora_migrator;
+GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON ALL TABLES IN SCHEMA tenant_common TO nexora_migrator;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA tenant_common TO nexora_migrator;
 
 -- ── Policy rewrite ──────────────────────────────────────────────────────────
 -- Drop every pre-existing policy in tenant_common and on public.tenants so
@@ -369,7 +369,7 @@ WITH CHECK (EXISTS (
 CREATE OR REPLACE VIEW tenant_common.folders_tenant_v AS
     SELECT * FROM tenant_common.folders
     WHERE tenant_id::text = current_setting('app.current_tenant', true);
-GRANT SELECT ON tenant_common.folders_tenant_v TO haawks_app;
+GRANT SELECT ON tenant_common.folders_tenant_v TO nexora_app;
 
 -- client_files must point at a visible (same-tenant, same-firm) party.
 CREATE POLICY client_files_tenant_policy ON tenant_common.client_files AS PERMISSIVE FOR ALL

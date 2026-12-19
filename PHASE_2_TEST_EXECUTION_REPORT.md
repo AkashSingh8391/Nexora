@@ -6,8 +6,8 @@
 
 | Component | Instance | Notes |
 |---|---|---|
-| Kafka broker | P1 container `haawks-p1-kafka` @ `localhost:9094` (apache/kafka:4.3.2 KRaft) | started for this run; restarted in T7 |
-| PG | team shared `…:5432/haawks` (PostgreSQL 18.7) | read-only evidence queries via JDBC helper (values never printed) |
+| Kafka broker | P1 container `nexora-p1-kafka` @ `localhost:9094` (apache/kafka:4.3.2 KRaft) | started for this run; restarted in T7 |
+| PG | team shared `…:5432/nexora` (PostgreSQL 18.7) | read-only evidence queries via JDBC helper (values never printed) |
 | Redis / Wasabi | team endpoints from `.env` | no secrets in this report |
 | identity-service | `:8082` (PID 23980), profile dev | health 200 |
 | core-app | `:8080` (PID 27756), `HAAKWS_OUTBOX_KAFKA_ENABLED=true`, `KAFKA_BROKERS=localhost:9094` | health 200 |
@@ -36,12 +36,12 @@
 ## T1 — Broker connection (real)
 
 - core-app producer init: `core.log` 15:31:28 — `[Producer clientId=core-app-producer-1] Instantiated an idempotent producer` + `Cluster ID: 5L6g3nShT-eMCtK--X86sw` (Kafka 4.2.2 client, broker KRaft).
-- capture-service consumers: `capture.log` 15:17:31–32 — three `ClassicKafkaConsumer`s (groups `capture-service`, `capture-classification`, `capture-confidence`) subscribed; "partitions assigned" for `haawks.documents.captured-0`, `…ocr-completed-0`, `…classified-0`.
+- capture-service consumers: `capture.log` 15:17:31–32 — three `ClassicKafkaConsumer`s (groups `capture-service`, `capture-classification`, `capture-confidence`) subscribed; "partitions assigned" for `nexora.documents.captured-0`, `…ocr-completed-0`, `…classified-0`.
 - `kafka-broker-api-versions.sh --bootstrap-server localhost:9094` answered after each broker start (used as T7's readiness gate).
 
 ## T2 — Topic availability (real)
 
-`kafka-topics.sh --list` on P1 → `haawks.documents.captured` present, **1 partition, RF=1**. (`…ocr-completed`, `…classified` also present; `…dlq` absent until first DLQ publish — created lazily, observed.)
+`kafka-topics.sh --list` on P1 → `nexora.documents.captured` present, **1 partition, RF=1**. (`…ocr-completed`, `…classified` also present; `…dlq` absent until first DLQ publish — created lazily, observed.)
 
 ## T3 — Producer connectivity: upload → outbox → Kafka → delivery (real)
 
@@ -61,7 +61,7 @@ HTTP 201
 
 Chain evidence:
 - `outbox_events` row: `id 4e812f3e-…`, `event_type=document.captured`, `aggregate_id=b5c3ddc8-…`, **status=SENT, published=t, published_at 15:31:29**, retry_count 0.
-- `core.log` 15:31:28 `OutboxDispatcher`: "outbox: document capture event 4e812f3e-… published to haawks.documents.captured (document b5c3ddc8-…)".
+- `core.log` 15:31:28 `OutboxDispatcher`: "outbox: document capture event 4e812f3e-… published to nexora.documents.captured (document b5c3ddc8-…)".
 - **Independent wire read** (`KafkaRead`, raw kafka-clients against the broker): partition 0, **offset 6, key `f88d1560-…`** (= stable event id) with full payload:
 
 ```json
@@ -97,13 +97,13 @@ Produced three bad records (offsets 16–18):
 | 17 | `{"eventType":"DOCUMENT_CAPTURED"}` | WARN `offset=17 reason=parse_failed` (F-4: missing non-nullable keys throw in Jackson) | row 1 |
 | 18 | blank `eventId/tenantId/firmId/documentId` | WARN `offset=18 reason=missing_required_keys` | row 2 |
 
-- `haawks.documents.dlq` auto-created (1 partition, RF=1); **end offset = 3**; DLQ contents (keyed by source topic `haawks.documents.captured`): `this is not json at all` / `{"eventType":"DOCUMENT_CAPTURED"}` / blank-keys payload — the original values preserved for re-drive.
+- `nexora.documents.dlq` auto-created (1 partition, RF=1); **end offset = 3**; DLQ contents (keyed by source topic `nexora.documents.captured`): `this is not json at all` / `{"eventType":"DOCUMENT_CAPTURED"}` / blank-keys payload — the original values preserved for re-drive.
 - Main group committed **18/18**, Lag 0 — malformed records dead-lettered, not looped.
 - Broker-log note: first DLQ publish logged `UNKNOWN_TOPIC_OR_PARTITION` recoverable metadata refresh (topic just created) — self-healed; all 3 records present.
 
 ## T7 — Broker restart (real)
 
-- `docker stop haawks-p1-kafka` → publish attempt: `TimeoutException: Topic haawks.documents.captured not present in metadata after 60000 ms` (**loud failure, no silent loss**).
+- `docker stop nexora-p1-kafka` → publish attempt: `TimeoutException: Topic nexora.documents.captured not present in metadata after 60000 ms` (**loud failure, no silent loss**).
 - `docker start` + readiness gate (`kafka-broker-api-versions` OK) → produced `p2-t7-afterrestart` (offset 22) → consumer (still running, auto-reconnected) log 15:42:03: `capture: p2-t7-afterrestart PROCESSED (118 bytes, sha256=a989d557…)` → job row PROCESSED.
 
 ## T8 — Consumer restart (real)
@@ -113,7 +113,7 @@ Produced three bad records (offsets 16–18):
 
 ## T9 — Tenant/firm context: forged ownership (real)
 
-- Event `p2-t9-forged-firm`: tenant P2, **`firmId` = a different firm's id** (`511d555c-…`, Haawks Test Firm's), document = P2's `b5c3ddc8`.
+- Event `p2-t9-forged-firm`: tenant P2, **`firmId` = a different firm's id** (`511d555c-…`, Nexora Test Firm's), document = P2's `b5c3ddc8`.
 - Consumer 15:39:18: `WARN capture: p2-t9-forged-firm terminal — document b5c3ddc8-… not found / not owned by firm 511d555c-…` → job row **FAILED**, `last_error=DOCUMENT_NOT_FOUND_OR_NOT_OWNED_BY_FIRM`, retries 0. Ownership gate holds (scoped lookup + RLS); event ownership was **not** trusted.
 
 ## T10 — Failed message: integrity (real)
@@ -131,7 +131,7 @@ Produced three bad records (offsets 16–18):
 
 ## Final state (post-run)
 
-- Consumer group `capture-service` on `haawks.documents.captured`: **24/24, lag 0** (includes all T3/T5–T11 events).
+- Consumer group `capture-service` on `nexora.documents.captured`: **24/24, lag 0** (includes all T3/T5–T11 events).
 - P2 tenant `document_processing_jobs` (6 rows): `f88d1560` PROCESSED · `p2-t9-forged-firm` FAILED (ownership) · `p2-t10-sha-mismatch` FAILED (integrity) · `p2-t8-restart` PROCESSED · `p2-t7-afterrestart` PROCESSED · `34af91fd` (v2) PROCESSED.
-- P2 tenant `outbox_events`: both rows **SENT**. `haawks.documents.dlq`: 3 records (intentional test payloads).
+- P2 tenant `outbox_events`: both rows **SENT**. `nexora.documents.dlq`: 3 records (intentional test payloads).
 - Test artifacts left: P2 tenant + matter + 2 Wasabi objects (P2 storage-key prefix `1e95d2e7-…`), DLQ test records, and stray records in the captured topic. All disposable dev data in the shared dev stack — cleanup is a PHASE_2_TODO item, deliberately not auto-executed (shared-DB rule).

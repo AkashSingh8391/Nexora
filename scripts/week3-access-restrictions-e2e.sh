@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — WEEK 3 verification: access restrictions,
+# Nexora — WEEK 3 verification: access restrictions,
 # permission removal, and staff deactivation
-# Baseline: Docs/Haawks_Solution_Architecture_v2_5_1_Client_Review.pdf
+# Baseline: Docs/Nexora_Solution_Architecture_v2_5_1_Client_Review.pdf
 #   §405  "Staff start with no client-file grant"
 #   §407  "A deactivated account cannot access archived history"
 #   §7    Leaver deactivation
@@ -40,7 +40,7 @@ PSQL() {
   if [ -n "$PSQL_BIN" ]; then
     PGPASSWORD="${REMOTE_PG_PASS:-postgres}" "$PSQL_BIN" -h "${REMOTE_PG_HOST:-localhost}" \
       "${REMOTE_PG_PORT:+-p $REMOTE_PG_PORT}" -U "${REMOTE_PG_USER:-postgres}" \
-      -d "${REMOTE_PG_DB:-haawks}" -t -A -c "$1" 2>/dev/null
+      -d "${REMOTE_PG_DB:-nexora}" -t -A -c "$1" 2>/dev/null
   elif [ -n "$PGCLI" ] && [ -n "$PGJAR" ]; then
     # Java classpaths need Windows-form paths, not Git-Bash /c/... form.
     local cp_cli cp_jar
@@ -48,12 +48,12 @@ PSQL() {
     cp_jar=$(cygpath -w "$PGJAR" 2>/dev/null || echo "$PGJAR")
     PG_HOST="${REMOTE_PG_HOST:-localhost}" PG_PORT="${REMOTE_PG_PORT:-5432}" \
     PG_USER="${REMOTE_PG_USER:-postgres}" PG_PASS="${REMOTE_PG_PASS:-postgres}" \
-    PG_DB="${REMOTE_PG_DB:-haawks}" \
+    PG_DB="${REMOTE_PG_DB:-nexora}" \
     java -cp "$cp_cli;$cp_jar" PgCli "$1" 2>/dev/null
   else
-    docker exec -e PGPASSWORD="${REMOTE_PG_PASS:-postgres}" haawks-p1-postgres \
+    docker exec -e PGPASSWORD="${REMOTE_PG_PASS:-postgres}" nexora-p1-postgres \
       psql -h "${REMOTE_PG_HOST:-localhost}" -U "${REMOTE_PG_USER:-postgres}" \
-      -d "${REMOTE_PG_DB:-haawks}" -t -A -c "$1" 2>/dev/null
+      -d "${REMOTE_PG_DB:-nexora}" -t -A -c "$1" 2>/dev/null
   fi
 }
 

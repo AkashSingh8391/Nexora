@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — WEEK 4 live E2E (Sprint 4, §8's 23 scenarios)
+# Nexora — WEEK 4 live E2E (Sprint 4, §8's 23 scenarios)
 #
 # Runs the FULL document workflow live, scoped to a FRESH ISOLATED
 # tenant + firm (user-approved 2026-12-10): register → activate →
@@ -13,7 +13,7 @@
 #   - Kafka on localhost:9094 (P1 container OR host KRaft broker)
 #   - Wasabi reachable (S3 credentials in .env)
 #   - OCR toolchain under ~/.tools/ (OCR_PYTHON / OCR_TESSERACT)
-#   - .env: HAAKWS_OUTBOX_KAFKA_ENABLED=true (core-app)
+#   - .env: NEXORA_OUTBOX_KAFKA_ENABLED=true (core-app)
 #   - services/capture-service/.env: CAPTURE_CLASSIFIED_PUBLISH_ENABLED=true
 #
 # Usage:
@@ -140,7 +140,7 @@ import fitz
 src, dst, label = sys.argv[1], sys.argv[2], sys.argv[3]
 doc = fitz.open(src)
 p = doc.new_page()
-p.insert_text((56, 64), f"Haawks W4 E2E nonce {label} {time.time_ns()}",
+p.insert_text((56, 64), f"Nexora W4 E2E nonce {label} {time.time_ns()}",
               fontsize=8, fontname="helv")
 doc.save(dst, garbage=4, deflate=True)
 print(dst)

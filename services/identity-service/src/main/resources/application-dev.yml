@@ -15,6 +15,6 @@ identity:
 
 logging:
   level:
-    com.haawks: DEBUG
+    com.nexora: DEBUG
     org.hibernate.SQL: DEBUG
     org.flywaydb.core: INFO

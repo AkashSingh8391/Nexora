@@ -1,4 +1,4 @@
-# Technical audit | Haawks Decloud
+# Technical audit | Nexora
 
 **19 November 2026 · Engineering review · Sprint 2 acceptance open**
 

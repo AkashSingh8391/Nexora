@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — Week 5 ZIP Bulk Archive Import LIVE E2E
+# Nexora — Week 5 ZIP Bulk Archive Import LIVE E2E
 # (matching-driven ZIP lane + safety rejections + §8 report)
 #
 # Proves the NEW ZIP capability end-to-end, live, on real infra
@@ -43,7 +43,7 @@ CORE=http://localhost:8080/api/v1
 CAP=http://localhost:8085/api/v1
 CONN=http://localhost:8086/api/v1
 
-DB_HOST=201.18.201.83; DB_PORT=5432; DB_NAME=haawks; DB_USER=postgres
+DB_HOST=201.18.201.83; DB_PORT=5432; DB_NAME=nexora; DB_USER=postgres
 # postgres credential already committed in scripts/ram-bill-live-e2e.sh
 export PGPASSWORD='p7ptybFHiaW9nzOlytRGHWAMFRaoFFUg2d6wlLJYqQEbPyvkFVbk4wfmEbxGUJ5J'
 psql_db() { psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -tAq -c "$1" 2>/dev/null; }

@@ -41,7 +41,7 @@
 --   - `idx_files_client_file` (V1) stays a plain non-unique index on the
 --     now-nullable column — NULLs simply don't match it.
 --   - The app migrator runs as superuser (BYPASSRLS), so the policy text
---     only gates the runtime `haawks_app` role; both roles keep working.
+--     only gates the runtime `nexora_app` role; both roles keep working.
 --   - capture-service reads `files` through the same GUC-scoped policy;
 --     inbox rows (client_file_id NULL, tenant-scoped) remain visible to
 --     their own tenant's pipeline and invisible to others — the

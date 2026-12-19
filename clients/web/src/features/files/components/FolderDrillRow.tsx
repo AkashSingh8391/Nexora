@@ -61,13 +61,13 @@ export function FolderDrillRow({
       onDragStart={(e) => {
         if (!draggable) return;
         e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/haawks-folder', folder.id);
+        e.dataTransfer.setData('text/nexora-folder', folder.id);
         onDragStart();
       }}
       onDragEnd={onDragEnd}
       onDragOver={(e) => {
         // Only accept a folder drag over this destination.
-        if (e.dataTransfer.types.includes('text/haawks-folder')) {
+        if (e.dataTransfer.types.includes('text/nexora-folder')) {
           e.preventDefault(); // required to allow the drop
           e.dataTransfer.dropEffect = dropValid ? 'move' : 'none';
           onDragOverFolder();
@@ -75,7 +75,7 @@ export function FolderDrillRow({
       }}
       onDrop={(e) => {
         e.preventDefault();
-        if (e.dataTransfer.types.includes('text/haawks-folder')) onDropFolder();
+        if (e.dataTransfer.types.includes('text/nexora-folder')) onDropFolder();
       }}
     >
       <span

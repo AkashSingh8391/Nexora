@@ -1,13 +1,13 @@
 
 --- Page 1 ---
-HAAWKS DECLOUD
+NEXORA DECLOUD
 MVP Project Execution, Sprint & Delivery Plan
-Prepared for: Haawks Cloud
+Prepared for: Nexora Cloud
 Delivery Model: Weekly Agile Sprints
 11 Sprints × 5 Working Days = 55 Working Days
 Scope: MVP Product Functionality, UX/Figma, Development, QA, Staging, Demo, Client Testing & Approval
 1. Purpose
-This document defines how the Haawks Decloud MVP will be planned, designed, developed, tested, demonstrated, approved
+This document defines how the Nexora MVP will be planned, designed, developed, tested, demonstrated, approved
 and delivered. It is intended to give the client and technical stakeholders a clear view of the working process from
 requirement through production readiness.
 • Convert approved product requirements and end-to-end user flows into sprint deliverables.

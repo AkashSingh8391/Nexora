@@ -238,10 +238,10 @@ describe('FilesPage client-file / folder pages', () => {
 
   // ── Folder drag-and-drop move ────────────────────────────────────────────
   // jsdom has no native DataTransfer, so a minimal fake carries the
-  // 'text/haawks-folder' marker the handlers check on each event.
+  // 'text/nexora-folder' marker the handlers check on each event.
   function fakeFolderDataTransfer() {
     return {
-      types: ['text/haawks-folder'],
+      types: ['text/nexora-folder'],
       files: [] as unknown as FileList,
       items: [] as unknown as DataTransferItemList,
       setData: () => {},

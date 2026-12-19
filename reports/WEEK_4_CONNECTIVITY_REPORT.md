@@ -11,7 +11,7 @@ production data is deleted and no secrets are printed.
 
 | Target | Where wired | Verified by |
 |---|---|---|
-| Shared PostgreSQL (`haawks` DB) | capture-service / core-app / identity-service JDBC + RLS (`tenant_common`) | every `@SpringBootTest` H2/PG-backed suite (274 + 327 + 20 tests green) |
+| Shared PostgreSQL (`nexora` DB) | capture-service / core-app / identity-service JDBC + RLS (`tenant_common`) | every `@SpringBootTest` H2/PG-backed suite (274 + 327 + 20 tests green) |
 | Wasabi object storage | `WasabiStorageIntegrationTest` (capture-service) | **self-skips** without live creds (counted, not faked) |
 | Kafka (capture + outbox topics) | producer/consumer suites | consumer tests (in-memory/broker); live broker leg = [LIVE] |
 | OCR toolchain (Tesseract + Python) | `RealOcrPipelineTest` (`OCR_PYTHON`/`OCR_TESSERACT`) | **self-skips** without the toolchain envs |

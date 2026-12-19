@@ -12,7 +12,7 @@
 - [ ] **Real-OCR run**: `RealOcrPipelineTest` self-skipped (no `OCR_PYTHON`/`OCR_TESSERACT`
       in this run). To actually exercise it: `OCR_PYTHON=~/.tools/ocr-venv/bin/python
       OCR_TESSERACT=$HOME/.tools/tesseract/run-tesseract ./gradlew
-      :services:capture-service:test --tests "com.haawks.capture.RealOcrPipelineTest"`.
+      :services:capture-service:test --tests "com.nexora.capture.RealOcrPipelineTest"`.
 - [ ] **Wasabi live**: `WasabiStorageIntegrationTest` self-skipped (no creds). Needs the
       live bucket creds to run.
 

@@ -21,7 +21,7 @@
 -- The claim runs on a scheduler thread with NO [TenantContext] bound (the
 -- D-017 drain posture, V10/V12): a plain tenant-scoped scan fails closed to
 -- zero rows under RLS-FORCE, so the primitive is a SECURITY DEFINER
--- function, owned by haawks_migrator (BYPASSRLS) — the bypass is scoped to
+-- function, owned by nexora_migrator (BYPASSRLS) — the bypass is scoped to
 -- exactly this claim and nothing else. It is READ-ONLY on
 -- `document_processing_jobs` / `document_classification` / `files` (their
 -- owning stages remain the sole writers; the re-drive's upserts are
@@ -81,18 +81,18 @@ END;
 $$;
 
 -- Ownership: the claim reads across every tenant's pipeline rows, so it
--- must run with BYPASSRLS, i.e. be owned by haawks_migrator. When Flyway
+-- must run with BYPASSRLS, i.e. be owned by nexora_migrator. When Flyway
 -- runs as a DBA role the function lands owned by that role; hand ownership
 -- to the migrator when it exists and the creator can (guarded, mirroring
 -- the V10/V12 claim-function posture).
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
         BEGIN
             ALTER FUNCTION tenant_common.claim_unclassified_captured_docs(INTEGER)
-                OWNER TO haawks_migrator;
+                OWNER TO nexora_migrator;
         EXCEPTION WHEN insufficient_privilege THEN
-            RAISE NOTICE 'could not reassign unclassified-capture claim function ownership to haawks_migrator';
+            RAISE NOTICE 'could not reassign unclassified-capture claim function ownership to nexora_migrator';
         END;
     END IF;
 END
@@ -102,11 +102,11 @@ $$;
 REVOKE EXECUTE ON FUNCTION tenant_common.claim_unclassified_captured_docs(INTEGER) FROM PUBLIC;
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_unclassified_captured_docs(INTEGER) TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_unclassified_captured_docs(INTEGER) TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_unclassified_captured_docs(INTEGER) TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_unclassified_captured_docs(INTEGER) TO nexora_migrator;
     END IF;
 END
 $$;

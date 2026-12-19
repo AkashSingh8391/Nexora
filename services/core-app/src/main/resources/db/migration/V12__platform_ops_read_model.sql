@@ -14,12 +14,12 @@
 --     views — and no `SECURITY DEFINER` clause; that syntax is Oracle's).
 --     The views are created by the migration role, which is the RLS-exempt
 --     role V9 documents ("BYPASSRLS in production; superuser in local
---     dev") and is "never handed to application traffic". haawks_app
+--     dev") and is "never handed to application traffic". nexora_app
 --     (NOBYPASSRLS, the runtime role) only ever touches these views, never
 --     the cross-tenant rows directly.
 --     NOTE: the migration role therefore must be RLS-exempt for the views
 --     to return cross-tenant rows — on the shared team DB that is the
---     `postgres` superuser (DB_USER), in prod the V9 `haawks_migrator`.
+--     `postgres` superuser (DB_USER), in prod the V9 `nexora_migrator`.
 --   * Views expose METADATA ONLY (names, counts, statuses, timestamps,
 --     plan tiers, audit action/resource + firm/tenant names). No file
 --     contents, no email or chat bodies, no outbox payloads — the PRD
@@ -95,19 +95,19 @@ DO $$
 BEGIN
     BEGIN
         GRANT SELECT ON tenant_common.platform_ops_firms
-               TO haawks_app, haawks_migrator;
+               TO nexora_app, nexora_migrator;
     EXCEPTION WHEN others THEN
         NULL;
     END;
     BEGIN
         GRANT SELECT ON tenant_common.platform_ops_members
-               TO haawks_app, haawks_migrator;
+               TO nexora_app, nexora_migrator;
     EXCEPTION WHEN others THEN
         NULL;
     END;
     BEGIN
         GRANT SELECT ON tenant_common.platform_ops_audit
-               TO haawks_app, haawks_migrator;
+               TO nexora_app, nexora_migrator;
     EXCEPTION WHEN others THEN
         NULL;
     END;

@@ -51,7 +51,7 @@ States: default / hover / active (fill −10% luminance) / **disabled** (`slate-
 
 ## 7. Empty States
 
-- Illustration-free: 48px icon circle `slate-100` + `title-md` + one `sm` line + one action. Variants: **No files** (Upload button), **No results** (Clear filters ghost), **No audit events** (info: "Events appear here as your firm uses Haawks"), **No sessions**.
+- Illustration-free: 48px icon circle `slate-100` + `title-md` + one `sm` line + one action. Variants: **No files** (Upload button), **No results** (Clear filters ghost), **No audit events** (info: "Events appear here as your firm uses Nexora"), **No sessions**.
 
 ## 8. Loading States
 

@@ -37,7 +37,7 @@ instance.interceptors.request.use((config) => {
 });
 
 // Configs already retried once — a second 401 on the retry is final.
-type RetryConfig = import('axios').InternalAxiosRequestConfig & { _haawksRetried?: boolean };
+type RetryConfig = import('axios').InternalAxiosRequestConfig & { _nexoraRetried?: boolean };
 // Single in-flight refresh so concurrent 401s don't each fire one.
 let refreshing: Promise<string | null> | null = null;
 
@@ -50,7 +50,7 @@ instance.interceptors.response.use(
 
     const is401 = error.response?.status === 401;
     const canRecover =
-      is401 && !isAuthPath(original.url) && !original._haawksRetried;
+      is401 && !isAuthPath(original.url) && !original._nexoraRetried;
 
     const state = useAuthStore.getState();
     if (canRecover && state.refreshToken) {
@@ -65,7 +65,7 @@ instance.interceptors.response.use(
 
       const newToken = await refreshing;
       if (newToken) {
-        original._haawksRetried = true;
+        original._nexoraRetried = true;
         // The retry re-runs the request interceptor, which reattaches the
         // fresh token from the store; set it directly too so the header is
         // correct even if the interceptor is bypassed.

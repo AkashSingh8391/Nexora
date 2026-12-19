@@ -1,5 +1,5 @@
 /**
- * Haawks Decloud — Figma plugin: Sprint 01 design system (FINAL, deterministic).
+ * Nexora — Figma plugin: Sprint 01 design system (FINAL, deterministic).
  *
  * Layout contract (the only thing that makes this build reliable):
  *   - Plain frames. NO auto-layout, NO clipping, NO combineAsVariants.
@@ -15,11 +15,11 @@
  *   7 Toasts                      8 Banners
  *   9 Empty · Loading · Progress · Tabs
  *
- * If the Variables API exists in this build it also imports the "haawks"
+ * If the Variables API exists in this build it also imports the "nexora"
  * collection; otherwise the token card carries the values (Tokens Studio +
  * 01-DESIGN-SYSTEM/tokens.json is the variable import path).
  *
- * Run: Figma Desktop → Plugins → Development → "Haawks Tokens Import" → Run
+ * Run: Figma Desktop → Plugins → Development → "Nexora Tokens Import" → Run
  * manifest: documentAccess "full-document". Idempotent: re-runs wipe the page.
  */
 
@@ -43,8 +43,8 @@ const TOKENS = {
   breakpoint: { md: 768, lg: 1024 },
 };
 
-const COLLECTION_NAME = 'haawks';
-const PAGE_NAME = 'Haawks Tokens & Components';
+const COLLECTION_NAME = 'nexora';
+const PAGE_NAME = 'Nexora Tokens & Components';
 const HOLDER_W = 760;
 const CONTENT_W = 712;
 const PAD = 24;
@@ -607,7 +607,7 @@ async function main() {
   if (!mkFrame || !mkText) throw new Error('createFrame / createText unavailable in this build.');
 
   const holder = await mkFrame();
-  holder.name = 'Haawks Design System';
+  holder.name = 'Nexora Design System';
   holder.fills = solid('#F8FAFC');
   holder.strokes = [];
   holder.cornerRadius = 8;
@@ -619,7 +619,7 @@ async function main() {
 
   const heading = await mkText();
   heading.fontName = fonts.med;
-  heading.characters = 'Haawks Decloud · Sprint 01 Design System (complete)';
+  heading.characters = 'Nexora · Sprint 01 Design System (complete)';
   heading.fills = solid('#0C2D6B');
   holder.appendChild(heading);
   heading.fontSize = 18;

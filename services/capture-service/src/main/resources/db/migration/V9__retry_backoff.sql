@@ -99,12 +99,12 @@ $$;
 -- guards tolerate a restricted DBA, exactly as V8 did).
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
         BEGIN
             ALTER FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER)
-                OWNER TO haawks_migrator;
+                OWNER TO nexora_migrator;
         EXCEPTION WHEN insufficient_privilege THEN
-            RAISE NOTICE 'could not reassign drain claim function ownership to haawks_migrator';
+            RAISE NOTICE 'could not reassign drain claim function ownership to nexora_migrator';
         END;
     END IF;
 END
@@ -113,11 +113,11 @@ $$;
 REVOKE EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) FROM PUBLIC;
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_stale_capture_jobs(INTEGER, INTEGER) TO nexora_migrator;
     END IF;
 END
 $$;
@@ -133,4 +133,4 @@ WITH CHECK (tenant_id::text = current_setting('app.current_tenant', true));
 
 -- Grants: DML for the runtime role, full for the migrator (V1–V8 floor).
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.document_processing_job_attempts
-    TO haawks_app, haawks_migrator;
+    TO nexora_app, nexora_migrator;

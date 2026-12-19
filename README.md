@@ -1,4 +1,4 @@
-# Haawks Decloud
+# Nexora
 
 Encrypted, audit-ready cloud storage for UK accountancy practices.
 
@@ -54,10 +54,10 @@ only file you *need*. The others exist for overrides; the committed
 
 ```ini
 # Shared team data layer (ask the DBA for the app and migration credentials)
-DB_URL=jdbc:postgresql://201.18.201.83:5432/haawks
+DB_URL=jdbc:postgresql://201.18.201.83:5432/nexora
 # Runtime account has NOBYPASSRLS; ask the DBA for its password.
-DB_USER=haawks_app
-DB_PASS=<haawks_app runtime password>
+DB_USER=nexora_app
+DB_PASS=<nexora_app runtime password>
 # Keep DDL credentials separate from runtime traffic.
 FLYWAY_USER=postgres
 FLYWAY_PASS=<migration credential>
@@ -105,7 +105,7 @@ $env:KAFKA_BROKERS="localhost:9094"; .\gradlew.bat :services:capture-service:boo
 > retrieval-only worker):
 >
 > - `KAFKA_BROKERS` — the broker the worker consumes
->   `haawks.documents.captured` from (the `.env` optional key; default
+>   `nexora.documents.captured` from (the `.env` optional key; default
 >   `localhost:9092`). Kafka must be running or the consumer just idles.
 > - `CAPTURE_DRAIN_ENABLED=true` — the scheduled drain runner (D-017):
 >   re-claims QUEUED / stale-PROCESSING jobs a crashed worker left behind
@@ -116,7 +116,7 @@ $env:KAFKA_BROKERS="localhost:9094"; .\gradlew.bat :services:capture-service:boo
 >   without the toolchain, OCR-requiring jobs re-queue with
 >   `OCR_UNAVAILABLE` until it's available again.
 > - With OCR on, a SUCCESS/PARTIAL extraction publishes
->   `haawks.documents.ocr-completed` (D-016) and the metadata →
+>   `nexora.documents.ocr-completed` (D-016) and the metadata →
 >   classification → confidence → review-queue chain runs on the same
 >   service (Kafka topics; enable `CAPTURE_CLASSIFIED_PUBLISH_ENABLED=true`
 >   to also emit the classification pointer).
@@ -128,8 +128,8 @@ $env:KAFKA_BROKERS="localhost:9094"; .\gradlew.bat :services:capture-service:boo
 > a simultaneous cold start can race (identity fails once, then boots fine
 > on retry).
 >
-> The `haawks` database itself must exist — Flyway creates schemas/tables,
-> not the database. One-off: `CREATE DATABASE haawks;` on the shared server
+> The `nexora` database itself must exist — Flyway creates schemas/tables,
+> not the database. One-off: `CREATE DATABASE nexora;` on the shared server
 > (the team lead did this for the current instance).
 
 Flyway migrations auto-create the `tenant_common` schema + tables.
@@ -153,16 +153,16 @@ Two sign-in methods (login page: **"Sign in with OTP"** or **"Sign in with passw
 
 | Role                           | Email                       | Password                   | What it can do                                                                                                                        |
 | ------------------------------ | --------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| FIRM_ADMIN                     | `owner@haawks.test`       | `HaawksAdmin#2026`       | Everything in the firm (`*`), owner                                                                                                 |
-| STAFF                          | `staff@haawks.test`       | `HaawksStaff#2026`       | Read files/tasks, work-group read                                                                                                     |
-| PARTNER                        | `partner@haawks.test`     | `HaawksPartner#2026`     | Read/write files & clients, reports                                                                                                   |
-| ACCOUNTANT                     | `accountant@haawks.test`  | `HaawksAccountant#2026`  | Read/write files, read clients & reports                                                                                              |
-| CLIENT                         | `client@haawks.test`      | `HaawksClient#2026`      | Read files & documents only                                                                                                           |
-| READ_ONLY                      | `readonly@haawks.test`    | `HaawksReadOnly#2026`    | Read files & clients, no writes                                                                                                       |
-| SYSTEM_ADMIN (Haawks platform) | `systemadmin@haawks.test` | `HaawksSystemAdmin#2026` | Platform staff role: verification, firm metadata, legal hold, feature flags — no firm file/email/chat content (PRD privacy boundary) |
+| FIRM_ADMIN                     | `owner@nexora.test`       | `NexoraAdmin#2026`       | Everything in the firm (`*`), owner                                                                                                 |
+| STAFF                          | `staff@nexora.test`       | `NexoraStaff#2026`       | Read files/tasks, work-group read                                                                                                     |
+| PARTNER                        | `partner@nexora.test`     | `NexoraPartner#2026`     | Read/write files & clients, reports                                                                                                   |
+| ACCOUNTANT                     | `accountant@nexora.test`  | `NexoraAccountant#2026`  | Read/write files, read clients & reports                                                                                              |
+| CLIENT                         | `client@nexora.test`      | `NexoraClient#2026`      | Read files & documents only                                                                                                           |
+| READ_ONLY                      | `readonly@nexora.test`    | `NexoraReadOnly#2026`    | Read files & clients, no writes                                                                                                       |
+| SYSTEM_ADMIN (Nexora platform) | `systemadmin@nexora.test` | `NexoraSystemAdmin#2026` | Platform staff role: verification, firm metadata, legal hold, feature flags — no firm file/email/chat content (PRD privacy boundary) |
 
-  All are in one shared test firm ("Haawks Test Firm"), except the system admin
-who is in the dedicated "Haawks Platform" firm. **OTP sign-in works for every
+  All are in one shared test firm ("Nexora Test Firm"), except the system admin
+who is in the dedicated "Nexora Platform" firm. **OTP sign-in works for every
 account above** — type the email, the 6-digit code is shown on screen in dev
 (no real email needed). Password sign-in also works (verified 2026-11-24).
 
@@ -173,12 +173,12 @@ needed. In the web client it just appears on the "Verify Code" step, or via API:
 ```bash
 # 1. request the code (dev echoes it back)
 curl -s -X POST http://localhost:8082/api/v1/auth/login-code \
-  -H 'Content-Type: application/json' -d '{"email":"owner@haawks.test"}'
-# → {"expiresIn":300,"masked":"o***@haawks.test","debugCode":"123456"}
+  -H 'Content-Type: application/json' -d '{"email":"owner@nexora.test"}'
+# → {"expiresIn":300,"masked":"o***@nexora.test","debugCode":"123456"}
 
 # 2. verify → token pair
 curl -s -X POST http://localhost:8082/api/v1/auth/verify-code \
-  -H 'Content-Type: application/json' -d '{"email":"owner@haawks.test","code":"123456"}'
+  -H 'Content-Type: application/json' -d '{"email":"owner@nexora.test","code":"123456"}'
 ```
 
 The 6-digit code is valid 5 minutes, one per 30 s. In production (non-dev)
@@ -227,7 +227,7 @@ docker compose -f docker/docker-compose.p1.yml up -d
 ```
 
 To use it instead of the shared remote, point `.env` at
-`DB_URL=jdbc:postgresql://localhost:5434/haawks` +
+`DB_URL=jdbc:postgresql://localhost:5434/nexora` +
 `REDIS_HOST=localhost REDIS_PORT=6381`.
 
 ## Version baseline (HDC-ARCH-002 v2.3 §15, 16-Nov-2026)
@@ -245,8 +245,8 @@ loader). Defaults target the shared remote:
 
 | Variable                          | Default                                         | Description                                                                                                                             |
 | --------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `DB_URL`                        | `jdbc:postgresql://201.18.201.83:5432/haawks` | Postgres JDBC URL                                                                                                                       |
-| `DB_USER` / `DB_PASS`         | `haawks_app` / —                             | Runtime credentials; `haawks_app` is `NOBYPASSRLS`                                                                                  |
+| `DB_URL`                        | `jdbc:postgresql://201.18.201.83:5432/nexora` | Postgres JDBC URL                                                                                                                       |
+| `DB_USER` / `DB_PASS`         | `nexora_app` / —                             | Runtime credentials; `nexora_app` is `NOBYPASSRLS`                                                                                  |
 | `FLYWAY_USER` / `FLYWAY_PASS` | DBA/migrator credentials                        | Migration-only DDL credentials; never use these for runtime queries                                                                     |
 | `REDIS_HOST` / `REDIS_PORT`   | `201.18.201.83` / `6379`                    | Shared Redis                                                                                                                            |
 | `REDIS_PASSWORD` / `REDIS_DB` | — / `0`                                      | Redis auth (shared Redis is auth-protected; empty default keeps local dev working)                                                      |
@@ -262,7 +262,7 @@ keys on line 70 cover the first, the rest have safe defaults:
 
 | Variable                                  | Default            | Description                                                                   |
 | ----------------------------------------- | ------------------ | ----------------------------------------------------------------------------- |
-| `KAFKA_BROKERS`                         | `localhost:9092` | Broker the worker consumes `haawks.documents.captured` from                 |
+| `KAFKA_BROKERS`                         | `localhost:9092` | Broker the worker consumes `nexora.documents.captured` from                 |
 | `CAPTURE_DRAIN_ENABLED`                 | `false`          | Scheduled drain runner (D-017): re-claim stuck QUEUED / stale-PROCESSING jobs |
 | `CAPTURE_DRAIN_POLL_MILLIS`             | `15000`          | Drain tick interval                                                           |
 | `OCR_ENABLED`                           | `false`          | Hybrid OCR step (needs `OCR_PYTHON` + `OCR_TESSERACT` when on)            |

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — start both backend services, one command.
+# Nexora — start both backend services, one command.
 #   core-app        :8080   (new terminal tab)
 #   identity-service :8082  (started 5s later so a FRESH
 #                            database migrates its V1 schema
@@ -32,8 +32,8 @@ if port_in_use 8080; then
 else
   echo "Starting core-app on :8080 (new tab)..."
   if command -v tmux >/dev/null 2>&1; then
-    tmux new-session -d -s haawks-core "SERVER_PORT=8080 $GRADLE :services:core-app:bootRun"
-    echo "  (tmux: attach with  tmux attach -t haawks-core)"
+    tmux new-session -d -s nexora-core "SERVER_PORT=8080 $GRADLE :services:core-app:bootRun"
+    echo "  (tmux: attach with  tmux attach -t nexora-core)"
   else
     ( SERVER_PORT=8080 "$GRADLE" :services:core-app:bootRun >core-app.log 2>&1 &
       echo "  backgrounded — log in ./core-app.log (no tmux)" )
@@ -46,8 +46,8 @@ else
   echo "Starting identity-service on :8082 in 5s..."
   sleep 5
   if command -v tmux >/dev/null 2>&1; then
-    tmux new-session -d -s haawks-id "SERVER_PORT=8082 $GRADLE :services:identity-service:bootRun"
-    echo "  (tmux: attach with  tmux attach -t haawks-id)"
+    tmux new-session -d -s nexora-id "SERVER_PORT=8082 $GRADLE :services:identity-service:bootRun"
+    echo "  (tmux: attach with  tmux attach -t nexora-id)"
   else
     ( SERVER_PORT=8082 "$GRADLE" :services:identity-service:bootRun >identity-service.log 2>&1 &
       echo "  backgrounded — log in ./identity-service.log (no tmux)" )

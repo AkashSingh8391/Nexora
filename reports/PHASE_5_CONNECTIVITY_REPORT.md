@@ -34,8 +34,8 @@ Setup (once):
 ```sh
 # capture-service must be running with the new endpoints on :8085
 # helper token file from the Phase-4 run (do NOT print its contents):
-TOKEN_FILE=/tmp/haawks-owner-token          # Bearer for the tenant owner (write cap)
-RO_TOKEN_FILE=/tmp/haawks-staff-ro-token    # optional: a read-only staff token
+TOKEN_FILE=/tmp/nexora-owner-token          # Bearer for the tenant owner (write cap)
+RO_TOKEN_FILE=/tmp/nexora-staff-ro-token    # optional: a read-only staff token
 BASE=http://localhost:8085/api/v1/staff
 ```
 

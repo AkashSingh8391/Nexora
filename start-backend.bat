@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 
 REM ============================================================
-REM Haawks Decloud — start both backend services, one command.
+REM Nexora — start both backend services, one command.
 REM   core-app        :8080   (new console window)
 REM   identity-service :8082  (new console window, started after
 REM                            core so a FRESH database migrates
@@ -33,7 +33,7 @@ if %errorlevel%==0 (
   echo [skip] core-app — port 8080 already in use (already running?).
 ) else (
   echo Starting core-app on :8080 ^(its own window, log stays there^)...
-  start "Haawks core-app :8080" cmd /k "set SERVER_PORT=8080 && cd /d %~dp0 && gradlew.bat :services:core-app:bootRun"
+  start "Nexora core-app :8080" cmd /k "set SERVER_PORT=8080 && cd /d %~dp0 && gradlew.bat :services:core-app:bootRun"
 )
 
 REM ── identity-service on :8082 (5s later so core migrates first) ──
@@ -43,7 +43,7 @@ if %errorlevel%==0 (
 ) else (
   echo Starting identity-service on :8082 in 5s ^(core migrates first^)...
   timeout /t 5 /nobreak >nul
-  start "Haawks identity-service :8082" cmd /k "set SERVER_PORT=8082 && cd /d %~dp0 && gradlew.bat :services:identity-service:bootRun"
+  start "Nexora identity-service :8082" cmd /k "set SERVER_PORT=8082 && cd /d %~dp0 && gradlew.bat :services:identity-service:bootRun"
 )
 
 echo.

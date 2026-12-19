@@ -25,7 +25,7 @@
 --
 --   2. RLS (V25/V26 convention: text-compare + FORCE, matching V24's
 --      convergence of every tenant table onto the FORCE posture). The
---      runtime role is haawks_app (NOBYPASSRLS, non-owner); the migrator
+--      runtime role is nexora_app (NOBYPASSRLS, non-owner); the migrator
 --      role owns the table and is exempt, as with every other tenant table.
 --
 -- No destructive changes; idempotent (IF NOT EXISTS / DROP POLICY IF
@@ -90,7 +90,7 @@ CREATE POLICY document_captures_tenant_policy ON tenant_common.document_captures
 
 -- Grants: re-assert explicitly for this table (V9's default privileges only
 -- cover tables created before that statement ran — same posture as V26).
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.document_captures TO haawks_app;
-GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.document_captures TO haawks_migrator;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.document_captures TO nexora_app;
+GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.document_captures TO nexora_migrator;
 
 COMMIT;

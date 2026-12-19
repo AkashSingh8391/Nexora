@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — provision a STABLE set of test accounts, one
+# Nexora — provision a STABLE set of test accounts, one
 # per system role, all in a single firm you can sign into and
 # test role-based access against.
 #
@@ -27,20 +27,20 @@ J() { node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const
 # FIRM_ADMIN is the firm's owner (created by /register). The other five are
 # invited into that firm as members with the matching system role.
 declare -A EMAIL=(
-  [FIRM_ADMIN]="owner@haawks.test"
-  [STAFF]="staff@haawks.test"
-  [PARTNER]="partner@haawks.test"
-  [ACCOUNTANT]="accountant@haawks.test"
-  [CLIENT]="client@haawks.test"
-  [READ_ONLY]="readonly@haawks.test"
+  [FIRM_ADMIN]="owner@nexora.test"
+  [STAFF]="staff@nexora.test"
+  [PARTNER]="partner@nexora.test"
+  [ACCOUNTANT]="accountant@nexora.test"
+  [CLIENT]="client@nexora.test"
+  [READ_ONLY]="readonly@nexora.test"
 )
 declare -A PASS=(
-  [FIRM_ADMIN]="HaawksAdmin#2026"
-  [STAFF]="HaawksStaff#2026"
-  [PARTNER]="HaawksPartner#2026"
-  [ACCOUNTANT]="HaawksAccountant#2026"
-  [CLIENT]="HaawksClient#2026"
-  [READ_ONLY]="HaawksReadOnly#2026"
+  [FIRM_ADMIN]="NexoraAdmin#2026"
+  [STAFF]="NexoraStaff#2026"
+  [PARTNER]="NexoraPartner#2026"
+  [ACCOUNTANT]="NexoraAccountant#2026"
+  [CLIENT]="NexoraClient#2026"
+  [READ_ONLY]="NexoraReadOnly#2026"
 )
 ROLES="FIRM_ADMIN STAFF PARTNER ACCOUNTANT CLIENT READ_ONLY"
 
@@ -55,7 +55,7 @@ else
   echo "Registering fresh test firm as ${EMAIL[FIRM_ADMIN]} ..."
   TENANTID=$(node -e "console.log(require('crypto').randomUUID())")
   REG=$(curl -s -w "\n%{http_code}" -X POST "$ID/auth/register" -H 'Content-Type: application/json' \
-    -d "{\"tenantId\":\"$TENANTID\",\"firmName\":\"Haawks Test Firm\",\"adminEmail\":\"${EMAIL[FIRM_ADMIN]}\",\"adminPassword\":\"${PASS[FIRM_ADMIN]}\"}")
+    -d "{\"tenantId\":\"$TENANTID\",\"firmName\":\"Nexora Test Firm\",\"adminEmail\":\"${EMAIL[FIRM_ADMIN]}\",\"adminPassword\":\"${PASS[FIRM_ADMIN]}\"}")
   CODE=$(echo "$REG" | tail -1)
   [ "$CODE" = "201" ] || { echo "  ❌ register failed → $CODE: $(echo "$REG" | head -1 | head -c 200)"; exit 1; }
   FIRMID=$(echo "$REG" | head -1 | J '.firmId')

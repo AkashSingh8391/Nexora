@@ -1,7 +1,7 @@
 # Sprint 5 slice 1: the connector framework + bulk-import service. Serves on
 # 8086 (core-app :8080, identity :8082, capture :8085). No Kafka here — the
 # capture handoff writes the EXISTING outbox, which core-app's dispatcher
-# delivers to haawks.documents.captured (no second producer/consumer).
+# delivers to nexora.documents.captured (no second producer/consumer).
 server:
   port: ${CONNECTOR_WEB_PORT:8086}
 
@@ -9,7 +9,7 @@ spring:
   application:
     name: connector-service
   # Multipart: the F5 ZIP upload path (bounded — the service's own
-  # haawks.connector.bulk.max-zip-bytes is the domain cap; the Spring
+  # nexora.connector.bulk.max-zip-bytes is the domain cap; the Spring
   # multipart cap is the transport gate in front of it).
   servlet:
     multipart:
@@ -26,9 +26,9 @@ spring:
     baseline-on-migrate: true
     baseline-version: 0
     out-of-order: true
-    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://localhost:5433/haawks}}
-    user: ${FLYWAY_USER:${DB_USER:haawks_migrator}}
-    password: ${FLYWAY_PASS:${DB_PASS:haawks_migrator}}
+    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://localhost:5433/nexora}}
+    user: ${FLYWAY_USER:${DB_USER:nexora_migrator}}
+    password: ${FLYWAY_PASS:${DB_PASS:nexora_migrator}}
 
 # Object storage (Wasabi / S3-compatible) — the SAME bucket + env contract as
 # core-app/capture-service (the bulk channel uploads where the pipeline
@@ -38,7 +38,7 @@ spring:
 wasabi:
   access-key: ${WASABI_ACCESS_KEY:}
   secret-key: ${WASABI_SECRET_KEY:}
-  bucket: ${WASABI_BUCKET:haawks-decloud-documents}
+  bucket: ${WASABI_BUCKET:nexora-documents}
   region: ${WASABI_REGION:eu-west-1}
   endpoint: ${WASABI_ENDPOINT:https://s3.eu-west-1.wasabisys.com}
 
@@ -46,10 +46,10 @@ wasabi:
 # services — the fail-closed filter's key).
 identity:
   jwt-secret: ${IDENTITY_JWT_SECRET:change-me-in-production}
-  issuer: ${IDENTITY_ISSUER:haawks-identity}
+  issuer: ${IDENTITY_ISSUER:nexora-identity}
 
 # Connector tunables (ConnectorProperties).
-haawks:
+nexora:
   connector:
     # The local_folder demo source's base dir on this host (the firm's
     # consented roots must resolve UNDER it — the SPI fails closed above

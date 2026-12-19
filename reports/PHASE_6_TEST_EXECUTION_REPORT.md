@@ -29,8 +29,8 @@ Notes:
 
 ## Backend — `services/capture-service`
 
-Command: `./gradlew :services:capture-service:test --tests "com.haawks.capture.correction.*"
---tests "com.haawks.capture.review.*"`.
+Command: `./gradlew :services:capture-service:test --tests "com.nexora.capture.correction.*"
+--tests "com.nexora.capture.review.*"`.
 
 | Suite | Result |
 |---|---|

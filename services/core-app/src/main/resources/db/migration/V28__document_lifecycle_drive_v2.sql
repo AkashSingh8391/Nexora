@@ -158,5 +158,5 @@ $$;
 -- grants, so re-assert the exact execute policy V27 established: no PUBLIC,
 -- only the app + migrator roles may call the unauthenticated resolver.
 REVOKE EXECUTE ON FUNCTION tenant_common.share_link_resolve(TEXT) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION tenant_common.share_link_resolve(TEXT) TO haawks_app, haawks_migrator;
+GRANT EXECUTE ON FUNCTION tenant_common.share_link_resolve(TEXT) TO nexora_app, nexora_migrator;
 COMMIT;

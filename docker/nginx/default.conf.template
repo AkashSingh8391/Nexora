@@ -1,4 +1,4 @@
-# nginx server for the Haawks web client.
+# nginx server for the Nexora web client.
 #
 # Served from the `web` Fargate task. Two behaviours that matter:
 #   1. Boot-resilient: proxy upstreams are resolved AT REQUEST TIME via the

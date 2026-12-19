@@ -1,7 +1,7 @@
 # Week 2 Verification — Sign-in & Authentication Flows
 
 **Date:** 2026-11-19
-**Baseline:** `Docs/Haawks_Solution_Architecture_v2_5_1_Client_Review.pdf`
+**Baseline:** `Docs/Nexora_Solution_Architecture_v2_5_1_Client_Review.pdf`
 - §18 Sprint 2 (Days 6–10): "Account, authentication, roles — Identity, trusted principal, RBAC, cross-tenant negative tests"
 - §7 Security architecture: JWT validation, no client-trusted identity headers, MFA for firm admins, session/device management, rate limiting
 - §12 Onboarding: register → credentials → MFA choice → activation

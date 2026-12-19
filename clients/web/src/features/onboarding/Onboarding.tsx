@@ -260,7 +260,7 @@ const examples = [
 const sample = Object.fromEntries(
   fields.flatMap((row, i) => row.map((field, j) => [field, examples[i][j]])),
 );
-const draftKey = 'haawks.registration.draft.v1';
+const draftKey = 'nexora.registration.draft.v1';
 type Draft = Record<string, string>;
 function readDraft(preview = false): Draft {
   try {
@@ -292,7 +292,7 @@ export function Art({ name, className = '' }: { name: string; className?: string
   return <img className={className} src={assets['../../assets/figma/' + name]} alt="" />;
 }
 export function Brand() {
-  return <div className="flow-brand" role="img" aria-label="Haawks Decloud" />;
+  return <div className="flow-brand" role="img" aria-label="Nexora" />;
 }
 
 export default function Onboarding({
@@ -498,7 +498,7 @@ export default function Onboarding({
             <aside className="notice">
               <h2>
                 {preview
-                  ? 'Your application is with Haawks for review.'
+                  ? 'Your application is with Nexora for review.'
                   : 'Your firm and administrator account are registered.'}
               </h2>
               <p>
@@ -545,7 +545,7 @@ export default function Onboarding({
             <header>
               <div>
                 <h1>Firm Onboarding</h1>
-                <p>Set up your firm on Haawks Decloud in a few simple steps.</p>
+                <p>Set up your firm on Nexora in a few simple steps.</p>
               </div>
               <div className="step-badge">
                 Step {active + 1} of 6
@@ -585,7 +585,7 @@ export default function Onboarding({
                   <p>In your authenticator app, choose manual entry and select a time-based key.</p>
                   <div className="notice">
                     <p>Account name</p>
-                    <b>Haawks Decloud · {data['Work email']}</b>
+                    <b>Nexora · {data['Work email']}</b>
                     <p>Setup key · demo only</p>
                     <b>JBSW Y3DP EHPK 3PXP</b>
                   </div>

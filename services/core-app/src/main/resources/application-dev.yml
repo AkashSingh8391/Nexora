@@ -11,17 +11,17 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
-haawks:
+nexora:
   email:
     # Dev-only: enable so outbox dispatcher processes events. Without SMTP,
     # the provider logs to console instead of sending — safe for local dev.
     enabled: true
-    from: ${HAAKWS_EMAIL_FROM:Haawks Decloud <haawksdecloud@ximanshu.me>}
-    app-base-url: ${HAAKWS_APP_BASE_URL:http://localhost:5173}
-    max-retries: ${HAAKWS_EMAIL_MAX_RETRIES:5}
+    from: ${NEXORA_EMAIL_FROM:Nexora <nexora@ximanshu.me>}
+    app-base-url: ${NEXORA_APP_BASE_URL:http://localhost:5173}
+    max-retries: ${NEXORA_EMAIL_MAX_RETRIES:5}
   outbox:
-    poll-millis: ${HAAKWS_OUTBOX_POLL_MILLIS:10000}
-    batch-size: ${HAAKWS_OUTBOX_BATCH_SIZE:10}
+    poll-millis: ${NEXORA_OUTBOX_POLL_MILLIS:10000}
+    batch-size: ${NEXORA_OUTBOX_BATCH_SIZE:10}
   dev:
     # Dev-only temporary password onboarding.
     # Defaults to false so production never sends temp passwords.
@@ -29,6 +29,6 @@ haawks:
 
 logging:
   level:
-    com.haawks: DEBUG
+    com.nexora: DEBUG
     org.hibernate.SQL: DEBUG
     org.flywaydb.core: INFO

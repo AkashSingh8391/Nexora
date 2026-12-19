@@ -92,7 +92,7 @@ Non-default matter files remain legal:
 
 ## SQL verification
 
-Run as `haawks_app` (RLS-filtered) or `haawks_migrator`/`postgres` (unfiltered):
+Run as `nexora_app` (RLS-filtered) or `nexora_migrator`/`postgres` (unfiltered):
 
 ```sql
 -- Set the tenant context (mirror of TenantAwareDataSource)

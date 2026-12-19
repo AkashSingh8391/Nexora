@@ -44,7 +44,7 @@ Command (durable toolchain paths — `~/.tools/` survives reboots, `/tmp` does n
 ```
 OCR_PYTHON=$HOME/.tools/ocr-venv/bin/python \
 OCR_TESSERACT=$HOME/.tools/tesseract/run-tesseract \
-./gradlew :services:capture-service:test --tests "com.haawks.capture.RealOcrPipelineTest"
+./gradlew :services:capture-service:test --tests "com.nexora.capture.RealOcrPipelineTest"
 ```
 
 **Result: 1 test, 0 failures, 0 errors** (elapsed ≈ 176 s — most of it the

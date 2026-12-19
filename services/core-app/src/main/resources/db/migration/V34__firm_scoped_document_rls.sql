@@ -41,4 +41,4 @@ CREATE OR REPLACE VIEW tenant_common.folders_tenant_v AS
     SELECT * FROM tenant_common.folders
     WHERE tenant_id::text = current_setting('app.current_tenant', true)
       AND firm_id::text = current_setting('app.current_firm', true);
-GRANT SELECT ON tenant_common.folders_tenant_v TO haawks_app;
+GRANT SELECT ON tenant_common.folders_tenant_v TO nexora_app;

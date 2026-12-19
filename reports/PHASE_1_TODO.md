@@ -55,7 +55,7 @@
 ## Test-fixture cleanup (optional)
 
 The live tests created these rows under the shared E2E fixture firm
-`owner@haawks.test` (tenant `b8da…`, firm `511d…`) — disposable, but if you
+`owner@nexora.test` (tenant `b8da…`, firm `511d…`) — disposable, but if you
 want the shared DB tidy:
 
 - `files` / `file_versions` / `document_captures` rows with

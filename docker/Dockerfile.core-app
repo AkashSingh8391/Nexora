@@ -1,4 +1,4 @@
-# Haawks core-app — thin JRE image for ECS Fargate.
+# Nexora core-app — thin JRE image for ECS Fargate.
 # Build the jar locally first (Gradle), then:
 #   docker build -f docker/Dockerfile.core-app \
 #     --build-arg JAR=services/core-app/build/libs/core-app-0.1.0-SNAPSHOT.jar .

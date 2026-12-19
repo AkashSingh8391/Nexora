@@ -1,7 +1,7 @@
 # Document-to-Client Matching — Implementation & Fix, Final Report (§14)
 
 **Date:** 2026-12-10 · **Branch:** `Sprint_4` (uncommitted) · **Task:** "Implement and
-Fix Document-to-Client Matching" per the Haawks Decloud MVP PRD, on the existing
+Fix Document-to-Client Matching" per the Nexora MVP PRD, on the existing
 verified client database.
 
 **Verdict:** the matching algorithm needed **no changes** (§4 "audit before
@@ -424,12 +424,12 @@ The user explicitly requested a strict multi-criteria client matching system wit
 ### Files changed
 
 **Production code:**
-- [ClientMatcher.kt](services/capture-service/src/main/java/com/haawks/capture/matching/ClientMatcher.kt) — Completely rewritten for multi-criteria binary scoring. Uses `NameSimilarity.namesEqual` for normalized name comparison (legal suffixes stripped). Added companyName criterion (maps to ClientRecord.name, combined weight 0.30 with clientName). Conflict detection: if ANY criterion hits >1 client → AMBIGUOUS.
-- [ClientMatchingProperties.kt](services/capture-service/src/main/java/com/haawks/capture/config/ClientMatchingProperties.kt) — Rewritten with new weights: `weightClientName=0.30`, `weightClientReference=0.25`, `weightClientFileId=0.20`, `weightEmail=0.15`, `weightPostcode=0.10`
-- [ConfidenceEvaluator.kt](services/capture-service/src/main/java/com/haawks/capture/confidence/ConfidenceEvaluator.kt) — matchDominant rule updated: requires `matching.confidence >= 1.0` for AUTO_PROCESS (previously ≥ 0.90)
+- [ClientMatcher.kt](services/capture-service/src/main/java/com/nexora/capture/matching/ClientMatcher.kt) — Completely rewritten for multi-criteria binary scoring. Uses `NameSimilarity.namesEqual` for normalized name comparison (legal suffixes stripped). Added companyName criterion (maps to ClientRecord.name, combined weight 0.30 with clientName). Conflict detection: if ANY criterion hits >1 client → AMBIGUOUS.
+- [ClientMatchingProperties.kt](services/capture-service/src/main/java/com/nexora/capture/config/ClientMatchingProperties.kt) — Rewritten with new weights: `weightClientName=0.30`, `weightClientReference=0.25`, `weightClientFileId=0.20`, `weightEmail=0.15`, `weightPostcode=0.10`
+- [ConfidenceEvaluator.kt](services/capture-service/src/main/java/com/nexora/capture/confidence/ConfidenceEvaluator.kt) — matchDominant rule updated: requires `matching.confidence >= 1.0` for AUTO_PROCESS (previously ≥ 0.90)
 
 **Bug fix:**
-- [ClientMatcher.kt](services/capture-service/src/main/java/com/haawks/capture/matching/ClientMatcher.kt) — Fixed missing `companyName` criterion: the field was declared in properties but never populated in the matcher (dead code). Merged clientName + companyName into single combined name criterion (both map to ClientRecord.name).
+- [ClientMatcher.kt](services/capture-service/src/main/java/com/nexora/capture/matching/ClientMatcher.kt) — Fixed missing `companyName` criterion: the field was declared in properties but never populated in the matcher (dead code). Merged clientName + companyName into single combined name criterion (both map to ClientRecord.name).
 
 ### Vikram document (97736c3b) — final decision
 
@@ -493,7 +493,7 @@ The user explicitly requested a strict multi-criteria client matching system wit
    :8082 down; capture-service :8085 up via `bootRun` with the final
    match-dominant build). With explicit owner approval ("re-drive live",
    2026-12-10) the 20 stuck REVIEW_REQUIRED ≥0.90 docs of the test tenants
-   (Haawks Test Firm, Matching E2E & Co, W4 Live E2E & Co, akash) had their
+   (Nexora Test Firm, Matching E2E & Co, W4 Live E2E & Co, akash) had their
    stale confidence rows deleted and were re-scored by the V10 unscored
    drain under the match-dominant rule: **18 docs now AUTO_PROCESS and
    physically moved into their matched client's file** (17 at the client

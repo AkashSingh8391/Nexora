@@ -1,6 +1,6 @@
 # PHASE 7 — Automatic Filing & Final Document Placement · Test Cases
 
-Backend: `services/capture-service/src/test/java/com/haawks/capture/filing/`
+Backend: `services/capture-service/src/test/java/com/nexora/capture/filing/`
 (`FilingServiceIntegrationTest`, `ReviewQueueFilingIntegrationTest`) run against a real
 H2 `tenant_common` schema — no mocks of the stores, so the DB state machine + RLS-style
 scoping are exercised for real. Frontend: `ReviewQueue.test.tsx` filing cases.

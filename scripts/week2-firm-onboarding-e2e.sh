@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — WEEK 2 verification: firm verification & onboarding
-# Baseline: Docs/Haawks_Solution_Architecture_v2_5_1_Client_Review.pdf
+# Nexora — WEEK 2 verification: firm verification & onboarding
+# Baseline: Docs/Nexora_Solution_Architecture_v2_5_1_Client_Review.pdf
 #   §19.3 Firm activation and source access (verification journey,
 #          states and exceptions)
 #   §12   F1 firm verification + Q16-Q21 onboarding fields
@@ -25,9 +25,9 @@ ID=http://localhost:8082/api/v1
 CORE=http://localhost:8080/api/v1
 
 if [ -f .env.remote ]; then set -a; . ./.env.remote; set +a; fi
-PSQL() { docker exec -e PGPASSWORD="${REMOTE_PG_PASS:-postgres}" haawks-p1-postgres \
+PSQL() { docker exec -e PGPASSWORD="${REMOTE_PG_PASS:-postgres}" nexora-p1-postgres \
   psql -h "${REMOTE_PG_HOST:-localhost}" -U "${REMOTE_PG_USER:-postgres}" \
-  -d "${REMOTE_PG_DB:-haawks}" -t -A -c "$1" 2>/dev/null; }
+  -d "${REMOTE_PG_DB:-nexora}" -t -A -c "$1" 2>/dev/null; }
 
 PASS=0; FAIL=0; GAP=0
 ok()   { PASS=$((PASS+1)); echo "  ✅ PASS  $1"; }
@@ -38,7 +38,7 @@ J() { node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{proce
 RUN=$(node -e "console.log(require('crypto').randomUUID().slice(0,8))")
 TENANT=$(node -e "console.log(require('crypto').randomUUID())")
 FIRM_ADMIN="w2onb-$RUN@verify-onb.test"; FIRM_PW="OnbAdmin#2026"
-AA="admin@haawks.test"; APW="Admin#2026"
+AA="admin@nexora.test"; APW="Admin#2026"
 
 echo
 echo "══ O1 · ONBOARDING FIELDS — register with the full Q16-Q21 profile (doc §12) ══"

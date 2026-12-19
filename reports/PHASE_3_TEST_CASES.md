@@ -66,8 +66,8 @@ flagged (not picked), blank text → 0 fields, truncation at the 2 M cap, determ
 | C2 | OCR → extracted text persisted | `extraction_results.combinedText` = real Tesseract text (`12342.50`, `ACME LEGAL LIMITED` present) |
 | C3 | Text → metadata extraction | `document_metadata` row EXTRACTED, written **by the pipeline's own event** (`ocrEventId=ev-ph3-real`), not a hand-built payload |
 | C4 | Metadata persisted (existing model) | `document_metadata.metadata` JSONB = the 34-field `DocumentMetadata`; provenance JSONB = provider/model/pages/confidence |
-| C5 | `OCR_COMPLETED` published (P0-2 gate) | `haawks.capture.ocr-completed-publish-enabled=true` → event on the embedded broker carrying the stored text + provenance |
-| C6 | `METADATA_EXTRACTED` pointer published | `haawks.capture.metadata-publish-enabled=true` → pointer event on the wire, `status=EXTRACTED`, `companyName` set, no payload bloat |
+| C5 | `OCR_COMPLETED` published (P0-2 gate) | `nexora.capture.ocr-completed-publish-enabled=true` → event on the embedded broker carrying the stored text + provenance |
+| C6 | `METADATA_EXTRACTED` pointer published | `nexora.capture.metadata-publish-enabled=true` → pointer event on the wire, `status=EXTRACTED`, `companyName` set, no payload bloat |
 | C7 | No incomplete/invalid metadata events | pointer only emitted after a persisted EXTRACTED row; FAILED results NEVER announced as OCR_COMPLETED (`OcrCompletedPublisherTest` "FAILED … never announced") |
 
 ## D. Error handling (§6 — "verify retry and recovery")

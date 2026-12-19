@@ -1,5 +1,5 @@
 /**
- * One-shot build: figma/07-CLIENT-BRIEF.md → figma/Haawks_Sprint01_DesignSystem_ClientBrief.pdf
+ * One-shot build: figma/07-CLIENT-BRIEF.md → figma/Nexora_Sprint01_DesignSystem_ClientBrief.pdf
  *
  * 1. Render each Mermaid diagram to a standalone .svg using headless Edge as a
  *    DOM host (mermaid v11 needs a real DOM; bundle lives in figma/vendor/).
@@ -20,7 +20,7 @@ const BRIEF = path.join(REPO, 'figma', '07-CLIENT-BRIEF.md');
 const VENDOR = path.join(REPO, 'figma', 'vendor', 'mermaid.min.js');
 const OUTDIR = path.join(REPO, 'figma', 'pdf');
 const HTML = path.join(OUTDIR, 'client-brief.html');
-const PDF = path.join(REPO, 'figma', 'Haawks_Sprint01_DesignSystem_ClientBrief.pdf');
+const PDF = path.join(REPO, 'figma', 'Nexora_Sprint01_DesignSystem_ClientBrief.pdf');
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 
 const fileUrl = (p) => 'file:///' + p.replace(/\\/g, '/').replace('X:', 'x:').toLowerCase();
@@ -125,7 +125,7 @@ function buildHtml(md) {
 <html>
 <head>
 <meta charset="utf-8"/>
-<title>Haawks Decloud — Sprint 01 Design System · Client Brief</title>
+<title>Nexora — Sprint 01 Design System · Client Brief</title>
 <style>
   :root { --ink:#0f172a; --mut:#64748b; --line:#e2e8f0; --brand:#1a56db; }
   * { box-sizing:border-box; }

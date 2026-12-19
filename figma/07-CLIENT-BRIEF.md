@@ -1,4 +1,4 @@
-# Haawks Decloud — Sprint 01 Design System · Client Brief
+# Nexora — Sprint 01 Design System · Client Brief
 
 **One file, the whole system.** What was delivered, how it fits together, and where
 to look at anything. Diagrams use [Mermaid](https://mermaid.js.org) (renders in GitHub,
@@ -13,7 +13,7 @@ living system in two mirrored halves*:
 
 | Half | Where | What |
 |---|---|---|
-| **Figma** | page "Haawks Tokens & Components" + `figma/mockups/*.svg` | visual reference: token swatches, component cards (Button, Badge, Inputs, Audit Table, Modal, Toasts, Banners, Empty/Loading/Progress/Tabs), shell frames in 4 role/width variants, client + admin console surfaces, login/error state frames |
+| **Figma** | page "Nexora Tokens & Components" + `figma/mockups/*.svg` | visual reference: token swatches, component cards (Button, Badge, Inputs, Audit Table, Modal, Toasts, Banners, Empty/Loading/Progress/Tabs), shell frames in 4 role/width variants, client + admin console surfaces, login/error state frames |
 | **Code** | `clients/web` — `src/styles/tokens.css`, `src/components/ui/`, live route **/design-system** | the same system as working React components, bound to one token file, with an in-app gallery page used as the visual acceptance check |
 | **Specs** | `figma/00…06` | direction, shell/navigation, component library, states & flows, end-to-end flow map, Figma ⇄ code governance |
 
@@ -38,7 +38,7 @@ flowchart LR
   subgraph CLIENT["Client Exchange (magic-link, no login form)"]
     CL["Client<br/>Matters · Document requests · E-sign · Own uploads"]
   end
-  subgraph PLATFORM["Platform console (dark band, Haawks only)"]
+  subgraph PLATFORM["Platform console (dark band, Nexora only)"]
     SA["System Admin<br/>Verification queue · Firms · Plans · Governance"]
   end
   EU -->|role menu hidden| FA
@@ -68,7 +68,7 @@ Every step is a designed state (a Figma frame) and a code component.
 ```mermaid
 sequenceDiagram
   participant U as User / Admin
-  participant S as Haawks (shell + services)
+  participant S as Nexora (shell + services)
   participant A as Audit log (hash-chain)
 
   U->>S: opens magic link or /login
@@ -164,7 +164,7 @@ state is wrong anywhere, it is wrong there first.
 
 ```
 ┌─ Firm shell ────────────────┐   ┌─ Client Exchange ────┐   ┌─ Platform console ───┐
-│ End User: Files Folders     │   │ magic link · 24h     │   │ dark band · Haawks  │
+│ End User: Files Folders     │   │ magic link · 24h     │   │ dark band · Nexora  │
 │ Clients Search              │   │ matters · requests   │   │ verification queue  │
 │ Firm Admin: + Team Billing  │   │ e-sign · uploads     │   │ firms · plans ·     │
 │ Audit & Evidence Settings   │   │ payment locks        │   │ governance          │

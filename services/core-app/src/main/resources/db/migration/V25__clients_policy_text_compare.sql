@@ -8,7 +8,7 @@
 -- missing_ok flag, so an empty (unbound) tenant GUC fails CLOSED with zero
 -- rows instead of a hard SQL error.
 --
--- Observed defect (verified against the P1 container as haawks_app):
+-- Observed defect (verified against the P1 container as nexora_app):
 --   set_config('app.current_tenant','') →
 --     SELECT ... FROM tenant_common.clients        → ERROR "invalid input
 --     syntax for type uuid: ''" (the hard cast)

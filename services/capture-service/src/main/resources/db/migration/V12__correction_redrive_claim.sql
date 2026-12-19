@@ -3,13 +3,13 @@
 -- (the EXCEPTION lane's "correction + retry" recovery).
 --
 -- This function is the live-PostgreSQL equivalent of
--- [com.haawks.capture.correction.CorrectionReDrive.claimCorrectionMadeDocuments]:
+-- [com.nexora.capture.correction.CorrectionReDrive.claimCorrectionMadeDocuments]:
 -- it selects every non-FILIED filing record that has a staff correction newer
 -- than the record's last update. The Java sweep calls it through the same
 -- native-claim probe pattern the V10 auto-file drain uses, and falls back to
 -- the portable plain-SQL branch only on H2.
 --
--- D-017 posture: the function runs SECURITY DEFINER so the haawks_app runtime
+-- D-017 posture: the function runs SECURITY DEFINER so the nexora_app runtime
 -- role (RLS force-on) does not block the cross-tenant read — exactly the
 -- same pattern as V10's claim_unfiled_auto_processed_docs /
 -- claim_unscored_classified_docs. The BYPASSRLS bypass is scoped to this
@@ -48,12 +48,12 @@ $$;
 -- Ownership + EXECUTE grants (mirrors V10's guard + least-privilege posture).
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
         BEGIN
             ALTER FUNCTION tenant_common.claim_correction_made_documents(INTEGER)
-                OWNER TO haawks_migrator;
+                OWNER TO nexora_migrator;
         EXCEPTION WHEN insufficient_privilege THEN
-            RAISE NOTICE 'could not reassign claim_correction_made_documents ownership to haawks_migrator';
+            RAISE NOTICE 'could not reassign claim_correction_made_documents ownership to nexora_migrator';
         END;
     END IF;
 END
@@ -62,11 +62,11 @@ $$;
 REVOKE EXECUTE ON FUNCTION tenant_common.claim_correction_made_documents(INTEGER) FROM PUBLIC;
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_correction_made_documents(INTEGER) TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_correction_made_documents(INTEGER) TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_correction_made_documents(INTEGER) TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_correction_made_documents(INTEGER) TO nexora_migrator;
     END IF;
 END
 $$;

@@ -62,7 +62,7 @@ simarily blocked by its own NOT NULL column and non-null DTO.
 
 - **V7 (connector-service, additive):** `bulk_imports.client_file_id` → nullable. No data touched,
   no RLS policy change (tenant policy checks `tenant_id`, firm-scope V34 checks `firm_id`).
-- **Applied to the shared remote dev Postgres** (`201.18.201.83/haawks`) **with explicit user
+- **Applied to the shared remote dev Postgres** (`201.18.201.83/nexora`) **with explicit user
   approval** (Flyway, as `postgres`, via connector bootRun — "now at version v7"; live column
   verified `client_file_id | YES`).
 

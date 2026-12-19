@@ -1,9 +1,9 @@
-# Haawks Decloud — Project Architecture
+# Nexora — Project Architecture
 
 ## Monorepo Layout
 
 ```
-haawks-decloud/
+nexora/
 ├── .claude/                          # Claude Code project config
 ├── .github/                          # GitHub Actions CI/CD workflows
 │   └── workflows/
@@ -84,7 +84,7 @@ haawks-decloud/
 │   │   ├── Dockerfile
 │   │   ├── src/
 │   │   │   ├── main/
-│   │   │   │   ├── java/com/haawks/core/
+│   │   │   │   ├── java/com/nexora/core/
 │   │   │   │   │   ├── CoreApplication.kt
 │   │   │   │   │   ├── config/
 │   │   │   │   │   ├── domain/
@@ -138,7 +138,7 @@ haawks-decloud/
 │   │   │   │       ├── application-dev.yml
 │   │   │   │       └── application-prod.yml
 │   │   │   └── test/
-│   │   │       ├── java/com/haawks/core/
+│   │   │       ├── java/com/nexora/core/
 │   │   │       │   └── CoreApplicationTests.kt
 │   │   │       └── resources/
 │   │   │           └── application-test.yml
@@ -146,7 +146,7 @@ haawks-decloud/
 │   │       └── wrapper/
 │   ├── identity-service/             # Spring Boot — auth, RBAC, sessions
 │   │   ├── build.gradle.kts
-│   │   ├── src/main/java/com/haawks/identity/
+│   │   ├── src/main/java/com/nexora/identity/
 │   │   │   ├── IdentityApplication.kt
 │   │   │   ├── domain/
 │   │   │   │   ├── User.kt
@@ -179,7 +179,7 @@ haawks-decloud/
 │   │       └── application.yml
 │   ├── capture-service/              # Spring Boot + Python — document processing pipeline
 │   │   ├── build.gradle.kts
-│   │   ├── src/main/java/com/haawks/capture/
+│   │   ├── src/main/java/com/nexora/capture/
 │   │   │   ├── CaptureApplication.kt
 │   │   │   ├── service/
 │   │   │   │   ├── CaptureService.kt
@@ -202,7 +202,7 @@ haawks-decloud/
 │   │           └── taxonomy.py
 │   ├── connector-service/            # Spring Boot + Go — external integrations
 │   │   ├── build.gradle.kts
-│   │   ├── src/main/java/com/haawks/connector/
+│   │   ├── src/main/java/com/nexora/connector/
 │   │   │   ├── ConnectorApplication.kt
 │   │   │   ├── service/
 │   │   │   │   ├── ConnectorOrchestrator.kt
@@ -225,7 +225,7 @@ haawks-decloud/
 │   │           └── dedup.go
 │   ├── audit-service/                # Spring Boot — audit trail, evidence packs
 │   │   ├── build.gradle.kts
-│   │   ├── src/main/java/com/haawks/audit/
+│   │   ├── src/main/java/com/nexora/audit/
 │   │   │   ├── AuditApplication.kt
 │   │   │   ├── service/
 │   │   │   │   ├── AuditService.kt
@@ -239,7 +239,7 @@ haawks-decloud/
 │   │       └── application.yml
 │   ├── billing-service/              # Spring Boot — Stripe, subscriptions
 │   │   ├── build.gradle.kts
-│   │   ├── src/main/java/com/haawks/billing/
+│   │   ├── src/main/java/com/nexora/billing/
 │   │   │   ├── BillingApplication.kt
 │   │   │   ├── service/
 │   │   │   │   ├── StripeService.kt
@@ -251,7 +251,7 @@ haawks-decloud/
 │   │       └── application.yml
 │   ├── retention-service/            # Spring Boot — retention, disposal, legal hold
 │   │   ├── build.gradle.kts
-│   │   ├── src/main/java/com/haawks/retention/
+│   │   ├── src/main/java/com/nexora/retention/
 │   │   │   ├── RetentionApplication.kt
 │   │   │   ├── service/
 │   │   │   │   ├── RetentionService.kt
@@ -263,7 +263,7 @@ haawks-decloud/
 │   │       └── application.yml
 │   └── admin-service/                # Spring Boot — System Admin platform
 │       ├── build.gradle.kts
-│       ├── src/main/java/com/haawks/admin/
+│       ├── src/main/java/com/nexora/admin/
 │       │   ├── AdminApplication.kt
 │       │   ├── service/
 │       │   │   ├── FirmManagementService.kt
@@ -412,7 +412,7 @@ haawks-decloud/
 │   ├── java-shared/                   # Kotlin/Java shared modules
 │   │   ├── build.gradle.kts
 │   │   ├── settings.gradle.kts
-│   │   └── src/main/java/com/haawks/shared/
+│   │   └── src/main/java/com/nexora/shared/
 │   │       ├── audit/
 │   │       │   └── AuditEvent.kt
 │   │       ├── crypto/
@@ -515,8 +515,8 @@ src/main/
 
 ```bash
 # 1. Clone
-git clone git@github.com:haawks/haawks-decloud.git
-cd haawks-decloud
+git clone git@github.com:nexora/nexora.git
+cd nexora
 
 # 2. Copy environment template
 cp docker/.env.example .env

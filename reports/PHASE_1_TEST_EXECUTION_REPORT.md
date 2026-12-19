@@ -2,8 +2,8 @@
 
 **Date:** 2026-12-08
 **Environment:** local `bootRun` of identity-service (:8082) + core-app (:8080),
-shared team PostgreSQL `201.18.201.83:5432/haawks` (flyway now at v32),
-shared team Wasabi bucket `haawks-decloud-documents`.
+shared team PostgreSQL `201.18.201.83:5432/nexora` (flyway now at v32),
+shared team Wasabi bucket `nexora-documents`.
 
 All results below are real executions captured this session — no fabricated
 test output.
@@ -15,8 +15,8 @@ test output.
 Command:
 ```
 ./gradlew :services:core-app:test \
-  --tests "com.haawks.core.service.ClientFileInboxUploadTest" \
-  --tests "com.haawks.core.service.DocumentCaptureTest"
+  --tests "com.nexora.core.service.ClientFileInboxUploadTest" \
+  --tests "com.nexora.core.service.DocumentCaptureTest"
 ```
 
 Result (from `build/test-results/test/*.xml`):
@@ -48,7 +48,7 @@ Type check: `npx tsc --noEmit` — clean.
 
 ## 3. Live integration (public API + shared DB)
 
-Fixture: seeded E2E firm `owner@haawks.test` / `HaawksAdmin#2026`
+Fixture: seeded E2E firm `owner@nexora.test` / `NexoraAdmin#2026`
 → ACTIVE FIRM_ADMIN, tenant `b8daa2b1-…`, firm `511d555c-…`.
 The disposable PENDING firm `ph1inbox-…@verify-onb.test` was used for the
 active-account negative.
@@ -107,7 +107,7 @@ step, not as a confirmed object listing.
 | Direct Wasabi bucket listing | No `aws`/`mc`/`boto3` on host | Not executed (evidenced indirectly, §3.4) |
 | `GET /api/v1/inbox` read/listing | **Explicitly deferred** to a separate task per instruction | Not in scope |
 | Kafka DLQ proof for capture-service uuid-binding defect | Parked from a prior task; out of this scope | Parked |
-| Flipping a PENDING user to ACTIVE to run a positive inbox upload under the *newly-registered* firm | The activation path stores the code in shared Redis / shared-DB `users.status`, both gated by the shared-resource guard; the seeded `owner@haawks.test` ACTIVE fixture was used instead, so no shared state was mutated | Worked around via the sanctioned E2E fixture |
+| Flipping a PENDING user to ACTIVE to run a positive inbox upload under the *newly-registered* firm | The activation path stores the code in shared Redis / shared-DB `users.status`, both gated by the shared-resource guard; the seeded `owner@nexora.test` ACTIVE fixture was used instead, so no shared state was mutated | Worked around via the sanctioned E2E fixture |
 
 ## 5. Acceptance-criteria traceability
 

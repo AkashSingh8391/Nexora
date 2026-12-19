@@ -87,7 +87,7 @@ export default function LandingPage() {
       {/* ── Navigation ────────────────────────────────────────────── */}
       <header className="lp-nav">
         <div className="lp-nav-inner">
-          <Link to="/" className="lp-logo" aria-label="Haawks Decloud home">
+          <Link to="/" className="lp-logo" aria-label="Nexora home">
             <img src={logoUrl} alt="" />
           </Link>
           <nav aria-label="Page sections">
@@ -227,7 +227,7 @@ export default function LandingPage() {
           <div>
             <span className="lp-footer-brand">
               <img src={logoUrl} alt="" />
-              Haawks Decloud
+              Nexora
             </span>
             <p>Document management for UK accountancy practices.</p>
           </div>
@@ -244,7 +244,7 @@ export default function LandingPage() {
           </nav>
         </div>
         <div className="lp-footer-bottom">
-          <span>Haawks Decloud</span>
+          <span>Nexora</span>
           <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
             Back to top&nbsp; ↑
           </button>

@@ -497,7 +497,7 @@ function ConnectModal({
         {meta.fields.root ? (
           <Input
             label="Folder / root (optional)"
-            hint="Leave empty for the default scope; Haawks only ever reads inside it."
+            hint="Leave empty for the default scope; Nexora only ever reads inside it."
             placeholder="invoices"
             value={root}
             onChange={(e) => setRoot(e.target.value)}
@@ -561,7 +561,7 @@ function DisconnectModal({
       }
     >
       <p className="text-sm text-slate-600">
-        Haawks will stop reading {meta.name}. The stored credential is <strong>wiped</strong> — this is not a
+        Nexora will stop reading {meta.name}. The stored credential is <strong>wiped</strong> — this is not a
         temporary pause — and no documents are captured from it until you connect again.
       </p>
     </Modal>
@@ -704,9 +704,9 @@ function BackfillModal({
         <div className="space-y-3">
           <p className="text-sm text-slate-600">
             Pull the existing {meta.name} documents you consented to read. Each imported document is
-            matched to its client by Haawks — company name, reference numbers, email, postcode and the
+            matched to its client by Nexora — company name, reference numbers, email, postcode and the
             original source path — and high-confidence documents are filed automatically. Documents
-            Haawks can't place with confidence land in the staff review queue for approval. Files
+            Nexora can't place with confidence land in the staff review queue for approval. Files
             already captured are de-duplicated by content hash — they are skipped, never stored twice.
           </p>
           <fieldset className="rounded-lg border border-line p-3 text-sm">
@@ -734,7 +734,7 @@ function BackfillModal({
                 Optional — file everything into one client file
               </legend>
               <p className="mb-2 text-xs text-slate-500">
-                Default: leave this empty and Haawks matches every document to its client and files
+                Default: leave this empty and Nexora matches every document to its client and files
                 it automatically (the rest go to the staff review queue). Choose a client file only
                 when you know these files all belong to it.
               </p>
@@ -953,7 +953,7 @@ export default function ConnectionsPage({ preview = false }: { preview?: boolean
   const [notice,setNotice] = useState('');
   const [inProgress,setInProgress] = useState(false);
   const allowed = !preview && can('firm:write');
-  const storageKey = 'haawks.connector.signin';
+  const storageKey = 'nexora.connector.signin';
   async function startConnection(type:string) {
     if (type === 'local_folder') return setConnectType(type);
     if (preview) return setNotice('Provider sign-in is available in the live workspace.');
@@ -1000,7 +1000,7 @@ export default function ConnectionsPage({ preview = false }: { preview?: boolean
         DRIVE_API_DISABLED: 'Enable the Google Drive API in the Google Cloud project that owns this OAuth client, then reconnect.',
         DRIVE_SCOPE_REQUIRED: 'Reconnect and select the permission to read your Google Drive files.',
         DRIVE_FORBIDDEN: 'Google denied Drive access. Check your Workspace app policy and Drive permissions.',
-        DRIVE_CHECK_FAILED: 'Google sign-in succeeded, but Haawks could not verify Drive access.',
+        DRIVE_CHECK_FAILED: 'Google sign-in succeeded, but Nexora could not verify Drive access.',
         OAUTH_CLIENT_INVALID: 'The provider rejected the app credentials. Ask your administrator to check the client ID and secret.',
         OAUTH_GRANT_INVALID: 'The sign-in code expired or was rejected. Start a new connection in this tab.',
         OAUTH_REDIRECT_INVALID: 'The registered callback URL does not match the connector settings.',
@@ -1008,7 +1008,7 @@ export default function ConnectionsPage({ preview = false }: { preview?: boolean
         CREDENTIAL_SEALING_UNAVAILABLE: 'Secure connection storage is unavailable. Contact your administrator.',
         CONNECT_REJECTED: 'The provider access check failed. Check your account permissions.',
         'Sign-in expired. Please connect again.': 'Sign-in expired. Please connect again.',
-        'Request failed with status code 401': 'Your Haawks session expired. Sign in to Haawks again.',
+        'Request failed with status code 401': 'Your Nexora session expired. Sign in to Nexora again.',
       };
       const key = error instanceof Error ? error.message : '';
       setNotice(Object.prototype.hasOwnProperty.call(messages,key) ? messages[key] : 'Could not finish sign-in. Please contact your administrator.');

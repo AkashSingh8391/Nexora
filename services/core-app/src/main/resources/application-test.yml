@@ -22,4 +22,4 @@ server:
 
 logging:
   level:
-    com.haawks: DEBUG
+    com.nexora: DEBUG

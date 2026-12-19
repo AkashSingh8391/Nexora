@@ -23,7 +23,7 @@ figma/
     ├── shell-rail-md.svg              ← md breakpoint: 64px icon rail
     ├── shell-drawer-mobile.svg        ← < md: top bar + slide-over drawer
     ├── client-exchange.svg            ← Client surface (magic link, checklist, e-sign, payment lock)
-    ├── system-admin-console.svg       ← Haawks platform surface (verification queue, governance)
+    ├── system-admin-console.svg       ← Nexora platform surface (verification queue, governance)
     ├── login-states.svg               ← login default / 400-409-429 errors / OTP
     ├── verification-pending.svg       ← PENDING banner + OTP card + sub-states
     ├── error-403-access-denied.svg    ← shell intact, missing-permission tag, Request access
@@ -48,7 +48,7 @@ figma/
    the component set from `03-COMPONENT-LIBRARY.md`, binding fills/type/spacing to the tokens.
 2. **Plugin** (fastest) — *Plugins → Development → New plugin* "Run once", paste
    `01-DESIGN-SYSTEM/figma-import.js` into `code.js`, set `documentAccess` to `full-document`
-   in `manifest.json`, run. It creates a "Haawks Design System" page with 9 stacked cards:
+   in `manifest.json`, run. It creates a "Nexora Design System" page with 9 stacked cards:
    token reference, Button/Badge (manual grid — right-click → *Create component set*), inputs,
    audit table, modal, toasts, banners, empty/loading/progress/tabs. The layout is
    deterministic on purpose (this build's API quirks are documented in the file header).
@@ -72,7 +72,7 @@ figma/
 | End User (Staff) | Main app shell | file/client/search menus only |
 | Firm Admin | Main app shell | + team / billing / governance / firm-settings menus |
 | Client (external) | **Client Exchange** surface | magic link, never the main shell |
-| System Admin (Haawks) | **Platform console** surface | verification / governance / firm lifecycle |
+| System Admin (Nexora) | **Platform console** surface | verification / governance / firm lifecycle |
 
 ## Sprint 01 checklist coverage
 

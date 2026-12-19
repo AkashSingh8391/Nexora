@@ -1403,7 +1403,7 @@ export function Invitation({ preview = false }: { preview?: boolean }) {
         <aside>
           <Brand />
           <Art name="invitation.svg" />
-          <h2>{preview ? 'Brightview & Co.' : 'Haawks Decloud'}</h2>
+          <h2>{preview ? 'Brightview & Co.' : 'Nexora'}</h2>
           <p>Firm workspace</p>
         </aside>
         <article>
@@ -1411,7 +1411,7 @@ export function Invitation({ preview = false }: { preview?: boolean }) {
           <h1>Join your firm</h1>
           <p>
             {preview
-              ? 'Sarah Mitchell invited you to join ' + demoFirm + ' on Haawks Decloud.'
+              ? 'Sarah Mitchell invited you to join ' + demoFirm + ' on Nexora.'
               : 'Sign in with the email address your Firm Admin invited.'}
           </p>
           <div className="notice">

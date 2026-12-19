@@ -1,4 +1,4 @@
-# Haawks capture-service (Sprint 4) — thin JRE image for ECS Fargate.
+# Nexora capture-service (Sprint 4) — thin JRE image for ECS Fargate.
 # Same contract as Dockerfile.core-app: build the jar locally first
 # (./gradlew :services:capture-service:bootJar), then:
 #   docker build -f docker/Dockerfile.capture-service \

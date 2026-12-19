@@ -42,7 +42,7 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, { 
             variant="ghost"
             onClick={() => {
               try {
-                localStorage.removeItem('haawks-auth');
+                localStorage.removeItem('nexora-auth');
               } catch {
                 /* ignore */
               }

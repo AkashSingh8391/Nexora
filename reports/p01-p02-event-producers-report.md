@@ -8,7 +8,7 @@
 ## 1. Root causes of both gaps
 
 ### P0-1 — capture-service had no `DOCUMENT_CAPTURED` producer
-- The document-capture registry (`tenant_common.document_captures`) transitioned to `CAPTURED` on upload, but **nothing published the event to Kafka**. The capture pipeline's `haawks.documents.captured` listener was wired and tested, yet no service in the monorepo ever produced that topic — the consumer side existed in isolation.
+- The document-capture registry (`tenant_common.document_captures`) transitioned to `CAPTURED` on upload, but **nothing published the event to Kafka**. The capture pipeline's `nexora.documents.captured` listener was wired and tested, yet no service in the monorepo ever produced that topic — the consumer side existed in isolation.
 - A naive fix (direct `kafkaTemplate.send` after the DB commit) was explicitly ruled out: it opens a **commit→publish window** where a crash between commit and send loses the event.
 
 ### P0-2 — pipeline persisted OCR results but never announced them
@@ -36,7 +36,7 @@ OutboxDispatcher (@Scheduled poll — REUSED email outbox, no second poller)
   │  claims batch → type == "document.captured" → Kafka:
   │     key = stable per-occurrence eventId
   │     value = shared DocumentCapturedEvent JSON
-  │     topic = haawks.documents.captured
+  │     topic = nexora.documents.captured
   │  sent / retry(backoff) / failed / deferred-PENDING(kafka disabled)
   │
   ▼
@@ -46,14 +46,14 @@ capture-service @KafkaListener (group capture-service)
      → OcrCompletedPublisher  ← P0-2: publishes ONLY on a new persisted row,
         and NEVER for FAILED extractions
   ▼
-haawks.documents.ocr-completed
+nexora.documents.ocr-completed
   ├─ group capture-service        → metadata extraction row
   └─ group capture-classification → classification / client-matching row
 ```
 
 **Design decisions**
 - P0-1 reuses the **existing transactional outbox** (per spec: "if an outbox pattern already exists, reuse it"). The CAPTURED flip and outbox insert commit atomically, so a successful capture is reported only when the event is durably recorded.
-- Kafka delivery is **feature-gated** (`haawks.outbox.kafka-enabled`, env `HAAKWS_OUTBOX_KAFKA_ENABLED`, default **false**): when off, capture events are claimed and deferred back to PENDING (never dropped); email dispatch is unaffected.
+- Kafka delivery is **feature-gated** (`nexora.outbox.kafka-enabled`, env `HAAKWS_OUTBOX_KAFKA_ENABLED`, default **false**): when off, capture events are claimed and deferred back to PENDING (never dropped); email dispatch is unaffected.
 - The wire DTO `DocumentCapturedEvent` now lives in **`java-shared`** (single source of truth for producer + consumer); capture-service's local class is a `typealias` to it.
 - P0-2 publishing sits at the pipeline level: strictly after `store.store()` persistence; `ExtractionResultStore.store` now returns the row id (`null` on the idempotent duplicate path → no re-publish of the original occurrence… actually the idempotent path re-announces via the existing row id — see §5 nuance), FAILED results go through `Outcome.Terminal` and bypass the publisher entirely.
 
@@ -66,7 +66,7 @@ haawks.documents.ocr-completed
 |---|---|
 | `shared/java-shared/.../event/DocumentCapturedEvent.kt` | Shared wire DTO (+ `EVENT_TYPE`, `TOPIC` consts; P0-1 optional fields `storageKey`, `contentType`, `fileSize`, `capturedAt`) |
 | `services/capture-service/.../OcrCompletedPublisher.kt` | P0-2 publisher: feature-gated, dedupe-aware, FAILED-suppressed, soft-fail (log, never break the job) |
-| `services/capture-service/.../event/OcrCompletedTopics.kt` | Topic constants (`haawks.documents.ocr-completed` / `captured`) + `processingJobId ≡ eventId` mapping note |
+| `services/capture-service/.../event/OcrCompletedTopics.kt` | Topic constants (`nexora.documents.ocr-completed` / `captured`) + `processingJobId ≡ eventId` mapping note |
 | `services/capture-service/.../OcrCompletedPublisherTest.kt` | 6 unit tests |
 | `services/capture-service/.../OcrCompletedPipelineE2ETest.kt` | Embedded-Kafka E2E, 3 tests |
 
@@ -74,13 +74,13 @@ haawks.documents.ocr-completed
 `DocumentCaptureProcessingService.kt` (Stored branch → publish), `DocumentProcessingProperties.kt` (+`ocrCompletedPublishEnabled=false`), `application.yml` (flag + `KAFKA_BROKERS` default 9094), `event/DocumentCapturedEvent.kt` (→typealias), `event/OcrCompletedEvent.kt` (+`extractionResultId`, +`extractionStatus`), `ocr/OcrExtractionStep.kt` (`Stored.storedResultId`; FAILED→Terminal), `store/ExtractionResultStore.kt` (`ExtractionRow.id`; `store` returns row id, `null` on duplicate), tests `OcrExtractionStepTest` / `OcrExtractionStoreTest` updated.
 
 ### Modified — core-app (P0-1)
-`build.gradle.kts` (+`spring-kafka`, +`spring-boot-kafka`, test +`spring-kafka-test`), `email/OutboxEventStore.kt` (+`EVENT_TYPE_DOCUMENT_CAPTURED`, `AGGREGATE_DOCUMENT`, `insertDocumentCaptured` with `ON CONFLICT DO NOTHING`), `email/OutboxDispatcher.kt` (6-arg ctor; `dispatchDocumentCaptured`; `parseInstant`), `email/EmailProperties.kt` (+`Outbox.kafkaEnabled`), `service/ClientFileService.kt` (+outboxStore dep; CAPTURED flip + enqueue in one `txTemplate` tx; `enqueueCapturedEvent`), `application.yml` (Kafka bootstrap `9094` + String serializers; `haawks.outbox.kafka-enabled`), tests `DocumentCaptureTest` / `ClientFileIntegrationTest` / `ClientFileUploadDownloadTest` / `ClientCrossTenantSecurityTest` / `OutboxDispatcherTest` (rewritten for the 6-arg ctor + 5 new P0-1 cases).
+`build.gradle.kts` (+`spring-kafka`, +`spring-boot-kafka`, test +`spring-kafka-test`), `email/OutboxEventStore.kt` (+`EVENT_TYPE_DOCUMENT_CAPTURED`, `AGGREGATE_DOCUMENT`, `insertDocumentCaptured` with `ON CONFLICT DO NOTHING`), `email/OutboxDispatcher.kt` (6-arg ctor; `dispatchDocumentCaptured`; `parseInstant`), `email/EmailProperties.kt` (+`Outbox.kafkaEnabled`), `service/ClientFileService.kt` (+outboxStore dep; CAPTURED flip + enqueue in one `txTemplate` tx; `enqueueCapturedEvent`), `application.yml` (Kafka bootstrap `9094` + String serializers; `nexora.outbox.kafka-enabled`), tests `DocumentCaptureTest` / `ClientFileIntegrationTest` / `ClientFileUploadDownloadTest` / `ClientCrossTenantSecurityTest` / `OutboxDispatcherTest` (rewritten for the 6-arg ctor + 5 new P0-1 cases).
 
 ---
 
 ## 4. Payload examples
 
-**`haawks.documents.captured`** (key = `eventId`):
+**`nexora.documents.captured`** (key = `eventId`):
 ```json
 {"eventId":"3f7a…","eventType":"DOCUMENT_CAPTURED","tenantId":"1111…",
  "firmId":"2222…","documentId":"5555…","clientFileId":"8111…",
@@ -89,7 +89,7 @@ haawks.documents.ocr-completed
  "capturedAt":"2026-12-08T07:15:17Z"}
 ```
 
-**`haawks.documents.ocr-completed`** (key = `eventId`):
+**`nexora.documents.ocr-completed`** (key = `eventId`):
 ```json
 {"eventId":"ev-e2e-ok","eventType":"OCR_COMPLETED","tenantId":"1111…",
  "firmId":"2222…","documentId":"5555…","version":1,"clientFileId":"8111…",
@@ -113,7 +113,7 @@ haawks.documents.ocr-completed
 
 **New/updated P0-1 tests**
 - `DocumentCaptureTest` — successful upload ⇒ exactly one `insertDocumentCaptured` with the full P0-1 field set (tenant/firm from server-side context, `storageKey` tenant-scoped, sha256 present, `capturedAt` as ISO-8601 string); duplicate capture ⇒ zero outbox inserts; both FAILED paths (record missing / object inaccessible) ⇒ zero inserts; PENDING (infra failure) ⇒ zero inserts.
-- `OutboxDispatcherTest` — capture event + kafka enabled ⇒ published to `haawks.documents.captured` with key `stable-event-id`, wire JSON round-trips to the shared `DocumentCapturedEvent` (incl. `capturedAt` recovered to `Instant`), finished SENT; kafka disabled ⇒ PENDING "kafka outbox disabled; deferred"; send failure ⇒ RETRY with future backoff / FAILED at budget exhaustion; **email events never touch the Kafka template**.
+- `OutboxDispatcherTest` — capture event + kafka enabled ⇒ published to `nexora.documents.captured` with key `stable-event-id`, wire JSON round-trips to the shared `DocumentCapturedEvent` (incl. `capturedAt` recovered to `Instant`), finished SENT; kafka disabled ⇒ PENDING "kafka outbox disabled; deferred"; send failure ⇒ RETRY with future backoff / FAILED at budget exhaustion; **email events never touch the Kafka template**.
 
 **New/updated P0-2 tests**
 - `OcrCompletedPublisherTest` (6) — feature off ⇒ no send; FAILED record ⇒ no send; duplicate (null row id) ⇒ no send; SUCCESS ⇒ one `send(topic, key, value)` with full field assertions; PARTIAL ⇒ published with `extractionStatus=PARTIAL`; throwing template ⇒ returns `false`, never breaks the pipeline.
@@ -127,14 +127,14 @@ haawks.documents.ocr-completed
 
 ## 6. Kafka verification (live broker)
 
-- P1 stack was down (Docker Desktop daemon stopped, port 9094 closed). Restarted the daemon and ran `docker compose -f docker/docker-compose.p1.yml up -d kafka` (container `haawks-p1-kafka`, `apache/kafka:4.3.2` KRaft, advertised `localhost:9094`) — broker now **Up**.
+- P1 stack was down (Docker Desktop daemon stopped, port 9094 closed). Restarted the daemon and ran `docker compose -f docker/docker-compose.p1.yml up -d kafka` (container `nexora-p1-kafka`, `apache/kafka:4.3.2` KRaft, advertised `localhost:9094`) — broker now **Up**.
 - Real produce/consume smoke (plain `KafkaProducer`/`KafkaConsumer`, one record per topic, fresh consumer group, earliest):
 
 ```
-haawks.documents.captured produce OK
-haawks.documents.ocr-completed produce OK
-consumed [haawks.documents.captured] key=smoke-key
-consumed [haawks.documents.ocr-completed] key=smoke-key
+nexora.documents.captured produce OK
+nexora.documents.ocr-completed produce OK
+consumed [nexora.documents.captured] key=smoke-key
+consumed [nexora.documents.ocr-completed] key=smoke-key
 TOTAL_CONSUMED=2 expected=2
 ```
 

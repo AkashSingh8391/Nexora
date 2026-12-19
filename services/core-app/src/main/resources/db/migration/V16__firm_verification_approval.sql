@@ -72,7 +72,7 @@ DO $$
 BEGIN
     BEGIN
         GRANT EXECUTE ON FUNCTION tenant_common.platform_ops_approve_firm_verification(uuid)
-              TO haawks_app, haawks_migrator;
+              TO nexora_app, nexora_migrator;
     EXCEPTION WHEN others THEN
         NULL;
     END;

@@ -58,17 +58,17 @@ $$;
 
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
         BEGIN
             ALTER FUNCTION tenant_common.claim_outbox_events(INTEGER)
-                OWNER TO haawks_migrator;
+                OWNER TO nexora_migrator;
         EXCEPTION WHEN insufficient_privilege THEN
-            RAISE NOTICE 'could not reassign claim function ownership to haawks_migrator';
+            RAISE NOTICE 'could not reassign claim function ownership to nexora_migrator';
         END;
     END IF;
 END
 $$;
 
 REVOKE EXECUTE ON FUNCTION tenant_common.claim_outbox_events(INTEGER) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION tenant_common.claim_outbox_events(INTEGER) TO haawks_app;
-GRANT EXECUTE ON FUNCTION tenant_common.claim_outbox_events(INTEGER) TO haawks_migrator;
+GRANT EXECUTE ON FUNCTION tenant_common.claim_outbox_events(INTEGER) TO nexora_app;
+GRANT EXECUTE ON FUNCTION tenant_common.claim_outbox_events(INTEGER) TO nexora_migrator;

@@ -34,7 +34,7 @@
 --      A share link is followed by an EXTERNAL visitor with no tenant JWT —
 --      an empty tenant GUC, and share_links is RLS-force-scoped (V9), so the
 --      app role cannot read the link row directly. The resolver below is
---      owned by the migration role (BYPASSRLS: haawks_migrator in prod, the
+--      owned by the migration role (BYPASSRLS: nexora_migrator in prod, the
 --      DB owner in dev — the same precedent as V11/V14's outbox claim
 --      function) and is the ONLY tenant-less read of share_links the app
 --      issues. It validates token + not-revoked + expiry + max-downloads in
@@ -86,8 +86,8 @@ CREATE POLICY share_link_access_tenant_policy ON tenant_common.share_link_access
 
 -- Grants: re-assert explicitly for this table (V9's default-privileges only
 -- apply to tables created after that statement ran, by the same role).
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.share_link_access TO haawks_app;
-GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.share_link_access TO haawks_migrator;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.share_link_access TO nexora_app;
+GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE tenant_common.share_link_access TO nexora_migrator;
 
 -- External (tenant-less) share-link resolver. SECURITY DEFINER so the owner
 -- (migrator / DB owner) can read the RLS-scoped row despite an empty tenant
@@ -146,7 +146,7 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 REVOKE EXECUTE ON FUNCTION tenant_common.share_link_resolve(TEXT) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION tenant_common.share_link_resolve(TEXT) TO haawks_app, haawks_migrator;
+GRANT EXECUTE ON FUNCTION tenant_common.share_link_resolve(TEXT) TO nexora_app, nexora_migrator;
 
 COMMENT ON FUNCTION tenant_common.share_link_resolve(TEXT)
     IS 'External (tenant-less) share-link resolver — the only unauthenticated read path to share_links. Owned by the migrator role (SECURITY DEFINER). Returns 0 rows when the token is unknown, revoked, expired, or over max-downloads. The optional password is returned for Java-side bcrypt verification.';
@@ -167,7 +167,7 @@ DECLARE
     link tenant_common.share_links%ROWTYPE;
     new_count INTEGER;
 BEGIN
-    -- The function owner (haawks_migrator / DB owner) carries BYPASSRLS
+    -- The function owner (nexora_migrator / DB owner) carries BYPASSRLS
     -- (V9), so no tenant GUC is needed here: the counter + analytics row are
     -- written directly in the link's own tenant scope.
     SELECT * INTO link FROM tenant_common.share_links WHERE id = p_link_id;
@@ -199,7 +199,7 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 REVOKE EXECUTE ON FUNCTION tenant_common.share_link_record_download(UUID, UUID, UUID, TEXT) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION tenant_common.share_link_record_download(UUID, UUID, UUID, TEXT) TO haawks_app, haawks_migrator;
+GRANT EXECUTE ON FUNCTION tenant_common.share_link_record_download(UUID, UUID, UUID, TEXT) TO nexora_app, nexora_migrator;
 
 COMMENT ON FUNCTION tenant_common.share_link_record_download(UUID, UUID, UUID, TEXT)
     IS 'Bumps a share link''s download counter and records a share_link_access row under the link''s own tenant. SECURITY DEFINER (migrator-owned) so an external tenant-less download can count it; no-op once max-downloads is exhausted.';

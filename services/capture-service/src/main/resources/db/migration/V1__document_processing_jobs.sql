@@ -56,4 +56,4 @@ WITH CHECK (tenant_id::text = current_setting('app.current_tenant', true));
 -- (idempotent — a re-run on a DB where V9 already granted them is a no-op
 -- that just re-asserts the same privilege floor).
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE tenant_common.document_processing_jobs
-    TO haawks_app, haawks_migrator;
+    TO nexora_app, nexora_migrator;

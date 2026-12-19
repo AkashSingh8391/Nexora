@@ -1,6 +1,6 @@
 # WEEK 4 — Flyway Migration Report
 
-**Date:** 2026-12-07 · **Auditor:** QA Week-4 audit (live shared DB: `haawks`, PostgreSQL 18.7)
+**Date:** 2026-12-07 · **Auditor:** QA Week-4 audit (live shared DB: `nexora`, PostgreSQL 18.7)
 
 > **Status addendum (same day, end of audit):** §5's required action **was carried out** — capture-service booted against the shared DB and applied V2–V6 + `flyway_capture_service_history`; the V1 baseline-skip hazard (D-009) was closed by hand-applying V1's DDL (idempotent single transaction, `CREATE TABLE IF NOT EXISTS` + indexes + ENABLE/FORCE RLS + policy + grants). All 8 pipeline tables verified present with RLS enabled/forced. The report body below preserves the *point-in-time findings from audit start* (capture history absent, 8 tables NOT FOUND) as the evidence record.
 >

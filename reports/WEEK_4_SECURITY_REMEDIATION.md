@@ -16,9 +16,9 @@ client files and capture documents, and runtime DB role separation.
   clients, client files, folders, files, document captures, categories, and
   the capture/filing tables. The folder view also checks both GUCs.
 - **Runtime used PostgreSQL superuser credentials.** The configured remote
-  database accepted the existing restricted `haawks_app` credentials; a
+  database accepted the existing restricted `nexora_app` credentials; a
   read-only role check returned `rolsuper=false`, `rolbypassrls=false`. The
-  local root `.env` now uses `haawks_app` for runtime traffic and keeps Flyway
+  local root `.env` now uses `nexora_app` for runtime traffic and keeps Flyway
   on separate migration credentials. No secret values are stored in this
   report.
 
@@ -28,7 +28,7 @@ client files and capture documents, and runtime DB role separation.
 - `TenantPoolIsolationTest` covers firm GUC changes and resets.
 - `RBACInterceptorTest` covers 403 plus audit recording when permission
   context is missing.
-- The PostgreSQL role check confirmed that `haawks_app` is not a superuser and
+- The PostgreSQL role check confirmed that `nexora_app` is not a superuser and
   cannot bypass RLS.
 
 ## Deployment state

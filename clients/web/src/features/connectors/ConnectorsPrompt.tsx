@@ -30,7 +30,7 @@ export default function ConnectorsPrompt({ preview }: { preview?: boolean }) {
       <div>
         <b>Connect a document source</b>
         <p>
-          Capture and backfill start as soon as a source is connected — Haawks only reads, never edits.
+          Capture and backfill start as soon as a source is connected — Nexora only reads, never edits.
         </p>
       </div>
       <Link className="fd-btn fd-btn-primary" to="/connections">

@@ -98,7 +98,7 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 REVOKE EXECUTE ON FUNCTION tenant_common.share_link_resolve(TEXT) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION tenant_common.share_link_resolve(TEXT) TO haawks_app, haawks_migrator;
+GRANT EXECUTE ON FUNCTION tenant_common.share_link_resolve(TEXT) TO nexora_app, nexora_migrator;
 
 COMMENT ON FUNCTION tenant_common.share_link_resolve(TEXT)
     IS 'External (tenant-less) share-link resolver — the only unauthenticated read path to share_links. Owned by the migrator role (SECURITY DEFINER). Returns 0 rows when the token is unknown, revoked, expired, or over max-downloads. V27 re-declared the return type as TABLE(...) — a plain SELECT * FROM fn(...) call requires a declared column list, which SETOF RECORD does not provide.';

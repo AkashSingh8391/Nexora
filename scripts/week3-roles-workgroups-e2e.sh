@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — WEEK 3 verification: roles, MFA/devices,
+# Nexora — WEEK 3 verification: roles, MFA/devices,
 # client-file grants, work groups, tasks, evidence export
-# Baseline: Docs/Haawks_Solution_Architecture_v2_5_1_Client_Review.pdf
+# Baseline: Docs/Nexora_Solution_Architecture_v2_5_1_Client_Review.pdf
 #   §405  "Staff start with no client-file grant. Check permission
 #          before exposing results, snippets, counts, OCR
 #          coordinates or previews."
@@ -25,9 +25,9 @@ ID=http://localhost:8082/api/v1
 CORE=http://localhost:8080/api/v1
 
 if [ -f .env.remote ]; then set -a; . ./.env.remote; set +a; fi
-PSQL() { docker exec -e PGPASSWORD="${REMOTE_PG_PASS:-postgres}" haawks-p1-postgres \
+PSQL() { docker exec -e PGPASSWORD="${REMOTE_PG_PASS:-postgres}" nexora-p1-postgres \
   psql -h "${REMOTE_PG_HOST:-localhost}" -U "${REMOTE_PG_USER:-postgres}" \
-  -d "${REMOTE_PG_DB:-haawks}" -t -A -c "$1" 2>/dev/null; }
+  -d "${REMOTE_PG_DB:-nexora}" -t -A -c "$1" 2>/dev/null; }
 
 PASS=0; FAIL=0; GAP=0
 ok()   { PASS=$((PASS+1)); echo "  ✅ PASS  $1"; }

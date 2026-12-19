@@ -59,7 +59,7 @@ cross-checked; recycle-bin/bulk listings assumed non-null cf.
 ### Problem 3 — Classification → Confidence → Review Queue
 **Finding: no code changes were required.** The full chain already exists and is idempotent:
 `ClassificationMatchingService` publishes the `DOCUMENT_CLASSIFIED` pointer (gated on
-`haawks.capture.classified-publish-enabled`, **off in live** — the single live blocker),
+`nexora.capture.classified-publish-enabled`, **off in live** — the single live blocker),
 `ConfidenceEvaluationService` (group `capture-confidence`) evaluates via the documented
 thresholds (`ConfidenceProperties`: auto-classify 0.90, auto-match 0.95, OCR-quality 0.70,
 metadata-completeness 0.50 — **unchanged**), persists the confidence row (UNIQUE
@@ -78,18 +78,18 @@ AUTO_PROCESS leg. Thresholds and classification rules were checked, not changed.
 ## 2. Modified and newly created files
 
 **Modified (backend):**
-- `services/core-app/src/main/java/com/haawks/core/service/DocumentOpsService.kt` — nullable
+- `services/core-app/src/main/java/com/nexora/core/service/DocumentOpsService.kt` — nullable
   `DocRow.clientFileId` + `firmId`; `ocrExtraction(documentId, cfId)` cross-check;
   `inboxOcrExtraction`, `buildOcrExtraction`, `requireInboxAccess`, `inboxDocuments`;
   NULL-safe recycle-bin / bulk / version / move / duplicate / purge paths.
-- `services/core-app/src/main/java/com/haawks/core/service/ClientFileService.kt` — nullable
+- `services/core-app/src/main/java/com/nexora/core/service/ClientFileService.kt` — nullable
   `enforceObjectGrant` / `canAccess` (NULL cf = no-op grant check after the unauthenticated +
   active-account gates); `accountIsActive`.
-- `services/core-app/src/main/java/com/haawks/core/controller/ClientFilesController.kt` —
+- `services/core-app/src/main/java/com/nexora/core/controller/ClientFilesController.kt` —
   `InboxController` gains the two new GET routes.
-- `services/core-app/src/main/java/com/haawks/core/controller/DocumentsController.kt` — the
+- `services/core-app/src/main/java/com/nexora/core/controller/DocumentsController.kt` — the
   extraction endpoint now passes the cfId path param through (previously ignored).
-- `services/core-app/src/main/java/com/haawks/core/dto/DocumentDto.kt` —
+- `services/core-app/src/main/java/com/nexora/core/dto/DocumentDto.kt` —
   `DocumentResponse.clientFileId: String?`.
 
 **Modified (frontend):**
@@ -102,10 +102,10 @@ AUTO_PROCESS leg. Thresholds and classification rules were checked, not changed.
 - `clients/web/src/features/workspace/InboxTray.tsx` — the General Inbox tray + Extracted Text
   panel (PENDING/PROCESSING/COMPLETED/FAILED, 5 s poll until terminal, per-page breakdown,
   confidence, retry-on-error).
-- `services/core-app/src/test/java/com/haawks/core/service/InboxOcrExtractionServiceTest.kt`
+- `services/core-app/src/test/java/com/nexora/core/service/InboxOcrExtractionServiceTest.kt`
   — 9 tests: inbox four-state, filed-doc grant fallback, missing-doc 404, client-file endpoint
   cross-checks (inbox doc → 404, wrong cf → 404, own cf → COMPLETED).
-- `services/capture-service/src/test/java/com/haawks/capture/ClassifiedPublishChainE2ETest.kt`
+- `services/capture-service/src/test/java/com/nexora/capture/ClassifiedPublishChainE2ETest.kt`
   — the P3 full-wire chain test (below) + duplicate-idempotency + AUTO_PROCESS.
 
 ---
@@ -136,13 +136,13 @@ policies (`files_tenant_policy`, `extraction_results_tenant_policy`,
 ## 5. Kafka event-flow verification
 
 ```
-haawks.documents.captured ─▶ OCR pipeline (capture-service) ─▶ extraction_results + jobs
+nexora.documents.captured ─▶ OCR pipeline (capture-service) ─▶ extraction_results + jobs
    │  (outbox-dispatched by core-app — deferred PENDING while outbox.kafka-enabled=false)
    ▼
-haawks.documents.ocr-completed (group capture-service → metadata; group
+nexora.documents.ocr-completed (group capture-service → metadata; group
    capture-classification → classification/matching + PUBLISHES the pointer)
    ▼
-haawks.documents.classified (gated: haawks.capture.classified-publish-enabled)
+nexora.documents.classified (gated: nexora.capture.classified-publish-enabled)
    ▼
 confidence evaluation (group capture-confidence) → document_confidence row +
    document_review_queue (REVIEW_REQUIRED / UNMATCHED / AMBIGUOUS only) + audit
@@ -216,7 +216,7 @@ off-flag live service) have classification rows but no downstream confidence/que
 
 **P3 live leg (after the config approvals in §8 were granted):**
 - Re-upload of the valid statement to the same inbox document (`b5858c34`, now version 2) →
-  201 → outbox dispatch → `haawks.documents.captured` → **OCR SUCCESS** (1 page, 8 ms).
+  201 → outbox dispatch → `nexora.documents.captured` → **OCR SUCCESS** (1 page, 8 ms).
 - Live classification: `CLASSIFIED / UNMATCHED` (0 client fields matched — expected for this
   test PDF's company name against the firm's client register) → **classified pointer published**
   (the previously-gated hop) → live confidence: `UNMATCHED` (class=0.5, match=0.0) →

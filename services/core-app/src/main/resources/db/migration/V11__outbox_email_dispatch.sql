@@ -139,21 +139,21 @@ END;
 $$;
 
 -- Ownership: the functions must run with BYPASSRLS, i.e. be owned by
--- haawks_migrator (V9). When Flyway runs as a DBA role (shared/dev DBs where
+-- nexora_migrator (V9). When Flyway runs as a DBA role (shared/dev DBs where
 -- the DBA user is the connection role, per application.yml's flyway notes)
 -- the functions land owned by that role; hand ownership to the migrator when
 -- it exists and the creator can. Guarded, so a restricted DBA degrades to
 -- "functions owned by the DBA role" (still BYPASSRLS in that setup).
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
         BEGIN
             ALTER FUNCTION tenant_common.claim_outbox_events(INTEGER)
-                OWNER TO haawks_migrator;
+                OWNER TO nexora_migrator;
             ALTER FUNCTION tenant_common.finish_outbox_event(UUID, VARCHAR, TEXT, TIMESTAMPTZ, TIMESTAMPTZ)
-                OWNER TO haawks_migrator;
+                OWNER TO nexora_migrator;
         EXCEPTION WHEN insufficient_privilege THEN
-            RAISE NOTICE 'could not reassign outbox function ownership to haawks_migrator';
+            RAISE NOTICE 'could not reassign outbox function ownership to nexora_migrator';
         END;
     END IF;
 END
@@ -172,11 +172,11 @@ $$;
 -- gates to its own tenant for the in-transaction invitation insert.
 --
 -- EXECUTE goes to exactly two roles, never PUBLIC:
---   * haawks_app       — the runtime app role; drives the dispatcher.
---   * haawks_migrator  — DDL/maintenance; can also run dispatch by hand.
+--   * nexora_app       — the runtime app role; drives the dispatcher.
+--   * nexora_migrator  — DDL/maintenance; can also run dispatch by hand.
 REVOKE EXECUTE ON FUNCTION tenant_common.claim_outbox_events(INTEGER) FROM PUBLIC;
 REVOKE EXECUTE ON FUNCTION tenant_common.finish_outbox_event(UUID, VARCHAR, TEXT, TIMESTAMPTZ, TIMESTAMPTZ) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION tenant_common.claim_outbox_events(INTEGER) TO haawks_app;
-GRANT EXECUTE ON FUNCTION tenant_common.finish_outbox_event(UUID, VARCHAR, TEXT, TIMESTAMPTZ, TIMESTAMPTZ) TO haawks_app;
-GRANT EXECUTE ON FUNCTION tenant_common.claim_outbox_events(INTEGER) TO haawks_migrator;
-GRANT EXECUTE ON FUNCTION tenant_common.finish_outbox_event(UUID, VARCHAR, TEXT, TIMESTAMPTZ, TIMESTAMPTZ) TO haawks_migrator;
+GRANT EXECUTE ON FUNCTION tenant_common.claim_outbox_events(INTEGER) TO nexora_app;
+GRANT EXECUTE ON FUNCTION tenant_common.finish_outbox_event(UUID, VARCHAR, TEXT, TIMESTAMPTZ, TIMESTAMPTZ) TO nexora_app;
+GRANT EXECUTE ON FUNCTION tenant_common.claim_outbox_events(INTEGER) TO nexora_migrator;
+GRANT EXECUTE ON FUNCTION tenant_common.finish_outbox_event(UUID, VARCHAR, TEXT, TIMESTAMPTZ, TIMESTAMPTZ) TO nexora_migrator;

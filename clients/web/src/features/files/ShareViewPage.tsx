@@ -296,7 +296,7 @@ export default function ShareViewPage() {
                 {isFolder && previewDoc ? `${fmtSize(previewDoc.sizeBytes)} · version ${previewDoc.version} · ${previewDoc.mimeType ?? 'file'}` : `${fmtSize(info.sizeBytes)} · version ${info.version} · ${info.mimeType ?? 'file'}`}
               </p>
 
-              {(previewDoc ?? info)?.watermarkEnabled && <WatermarkOverlay text="WATERMARKED · HAAKWS DECLoud" />}
+              {(previewDoc ?? info)?.watermarkEnabled && <WatermarkOverlay text="WATERMARKED · NEXORA DECLoud" />}
 
               {/* ── In-page preview (opened via the Preview button) ── */}
               {previewOpen && activeDoc && (
@@ -414,7 +414,7 @@ export default function ShareViewPage() {
         </Card>
 
         <p className="mt-4 text-center text-xs text-slate-400">
-          Powered by Haawks DeCloud ·{' '}
+          Powered by Nexora DeCloud ·{' '}
           <button className="underline" onClick={() => navigate('/')}>Home</button>
         </p>
       </div>

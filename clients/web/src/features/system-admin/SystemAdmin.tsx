@@ -5,7 +5,7 @@ import type { PlatformData, PlatformFirm } from './platform';
 import './SystemAdmin.css';
 
 /**
- * "Haawks System Admin" design — Figma section 257:711.
+ * "Nexora System Admin" design — Figma section 257:711.
  * Platform-ops console: overview, verification queue, firm directory,
  * firm metadata, firm applications, registration review, governance,
  * platform settings. Sample data mirrors the Figma frames; every action
@@ -740,8 +740,8 @@ export default function SystemAdmin({
     <AdminRouteBase.Provider value={routeBase}>
       <div className="sa-app">
         <aside className="sa-side">
-          <div className="sa-logo" role="img" aria-label="Haawks Decloud" />
-          <h2 className="sa-brand">Haawks operations</h2>
+          <div className="sa-logo" role="img" aria-label="Nexora" />
+          <h2 className="sa-brand">Nexora operations</h2>
           <nav className="sa-nav" aria-label="Platform operations">
             {NAV.map((item) => (
               <Link key={item.key} to={to(routeBase, item.page)} className={active === item.key ? 'on' : ''}>
@@ -761,7 +761,7 @@ export default function SystemAdmin({
         </aside>
         <div className="sa-main">
           <header className="sa-top">
-            <strong>Haawks Decloud  /  Platform operations</strong>
+            <strong>Nexora  /  Platform operations</strong>
             <UserMenu />
           </header>
           <div className="sa-content">

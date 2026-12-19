@@ -1,8 +1,8 @@
 # Audit environment
 
-Haawks Decloud · Technical audit · 19 November 2026 · [Audit index](README.md)
+Nexora · Technical audit · 19 November 2026 · [Audit index](README.md)
 
-This audit used the working directory `X:\IAN\Haawks_decloud`. Git reported branch `develop` and HEAD `c215b7d`. A working-tree status check did not complete, so the results describe the files on disk. Reproducing them from that commit alone has not been established.
+This audit used the working directory `X:\IAN\Nexora_decloud`. Git reported branch `develop` and HEAD `c215b7d`. A working-tree status check did not complete, so the results describe the files on disk. Reproducing them from that commit alone has not been established.
 
 | Component | Setting used | Evidence |
 |---|---|---|

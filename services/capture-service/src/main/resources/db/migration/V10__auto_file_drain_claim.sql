@@ -26,7 +26,7 @@
 -- The claims run on a scheduler thread with NO [TenantContext] bound, exactly
 -- the D-017 drain posture (V7/V8): a plain tenant-scoped scan would fail
 -- closed to zero rows under RLS-FORCE, so the primitives are SECURITY
--- DEFINER functions, owned by haawks_migrator (BYPASSRLS) — the bypass is
+-- DEFINER functions, owned by nexora_migrator (BYPASSRLS) — the bypass is
 -- scoped to exactly these claims and nothing else. They are READ-ONLY on
 -- `document_confidence` and `document_classification` (their owning stages
 -- remain the sole writers, and both upserts are idempotent); a racing or
@@ -106,7 +106,7 @@ END;
 $$;
 
 -- Ownership: both claims read across every tenant's pipeline rows, so they
--- must run with BYPASSRLS, i.e. be owned by haawks_migrator. When Flyway
+-- must run with BYPASSRLS, i.e. be owned by nexora_migrator. When Flyway
 -- runs as a DBA role (shared/dev DBs where the DBA user is the connection
 -- role) the functions land owned by that role; hand ownership to the
 -- migrator when it exists and the creator can. Guarded, so a restricted DBA
@@ -114,14 +114,14 @@ $$;
 -- setup) — identical to the V7/V8 claim-function posture.
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
         BEGIN
             ALTER FUNCTION tenant_common.claim_unfiled_auto_processed_docs(INTEGER, INTEGER)
-                OWNER TO haawks_migrator;
+                OWNER TO nexora_migrator;
             ALTER FUNCTION tenant_common.claim_unscored_classified_docs(INTEGER)
-                OWNER TO haawks_migrator;
+                OWNER TO nexora_migrator;
         EXCEPTION WHEN insufficient_privilege THEN
-            RAISE NOTICE 'could not reassign auto-file drain claim function ownership to haawks_migrator';
+            RAISE NOTICE 'could not reassign auto-file drain claim function ownership to nexora_migrator';
         END;
     END IF;
 END
@@ -132,13 +132,13 @@ REVOKE EXECUTE ON FUNCTION tenant_common.claim_unfiled_auto_processed_docs(INTEG
 REVOKE EXECUTE ON FUNCTION tenant_common.claim_unscored_classified_docs(INTEGER) FROM PUBLIC;
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_unfiled_auto_processed_docs(INTEGER, INTEGER) TO haawks_app;
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_unscored_classified_docs(INTEGER) TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_unfiled_auto_processed_docs(INTEGER, INTEGER) TO nexora_app;
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_unscored_classified_docs(INTEGER) TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_unfiled_auto_processed_docs(INTEGER, INTEGER) TO haawks_migrator;
-        GRANT EXECUTE ON FUNCTION tenant_common.claim_unscored_classified_docs(INTEGER) TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_unfiled_auto_processed_docs(INTEGER, INTEGER) TO nexora_migrator;
+        GRANT EXECUTE ON FUNCTION tenant_common.claim_unscored_classified_docs(INTEGER) TO nexora_migrator;
     END IF;
 END
 $$;

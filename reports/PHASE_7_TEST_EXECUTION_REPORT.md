@@ -4,7 +4,7 @@
 
 ## Backend — `services/capture-service` (real H2 `tenant_common` DB, no mock stores)
 
-Command: `./gradlew :services:capture-service:test --tests "com.haawks.capture.filing.*"`
+Command: `./gradlew :services:capture-service:test --tests "com.nexora.capture.filing.*"`
 
 | Suite | Result |
 |---|---|

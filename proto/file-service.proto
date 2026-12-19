@@ -1,10 +1,10 @@
 syntax = "proto3";
 
-package haawks.file;
+package nexora.file;
 
-option java_package = "com.haawks.shared.proto";
+option java_package = "com.nexora.shared.proto";
 option java_multiple_files = true;
-option go_package = "github.com/haawks/haawks-decloud/proto;file";
+option go_package = "github.com/nexora/nexora/proto;file";
 
 service FileService {
   rpc Upload(UploadRequest) returns (UploadResponse);

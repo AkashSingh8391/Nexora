@@ -248,7 +248,7 @@ INSERT INTO public.tenants (id, schema_name, firm_name) VALUES
 ON CONFLICT DO NOTHING;
 
 INSERT INTO tenant_common.firms (id, tenant_id, name, email) VALUES
-    ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Platform', 'platform@haawks.example')
+    ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Platform', 'platform@nexora.example')
 ON CONFLICT DO NOTHING;
 
 INSERT INTO tenant_common.roles (id, firm_id, name, description, permissions, is_system) VALUES

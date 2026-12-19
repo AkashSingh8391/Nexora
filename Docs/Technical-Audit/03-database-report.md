@@ -1,6 +1,6 @@
 # Database and infrastructure
 
-Haawks Decloud · Technical audit · 19 November 2026 · [Audit index](README.md)
+Nexora · Technical audit · 19 November 2026 · [Audit index](README.md)
 
 **Current evidence.** Compose configuration parsed successfully. The project-specific running-service query returned no names. Database connectivity, Redis availability, migration execution and recovery were therefore unverified in this run.
 

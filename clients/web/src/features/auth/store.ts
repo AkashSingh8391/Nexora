@@ -251,7 +251,7 @@ export const useAuthStore = create<AuthStore>()(
       clearError: () => set({ error: null }),
     }),
     {
-      name: 'haawks-auth',
+      name: 'nexora-auth',
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({
         user: s.user,

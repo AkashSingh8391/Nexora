@@ -1,6 +1,6 @@
 # WEEK 4 — Complete Test Execution Report
 
-**Project:** Haawks Decloud · **Week:** 4 (Document Capture, Processing & Classification sprint) · **Date of execution:** 2026-12-07 (IST)
+**Project:** Nexora · **Week:** 4 (Document Capture, Processing & Classification sprint) · **Date of execution:** 2026-12-07 (IST)
 **Auditor:** QA Automation / Backend Integration / DevOps audit · **Method:** live connection tests + forced test-suite re-execution + code-cited module audit. No test marked PASS without actual execution evidence. No credentials or secrets appear in this report.
 
 ---
@@ -9,10 +9,10 @@
 
 | Field | Value |
 |---|---|
-| Product | Haawks Decloud (multi-tenant document platform) |
+| Product | Nexora (multi-tenant document platform) |
 | Week-4 scope | File upload → capture → processing → OCR → metadata → classification → client matching → confidence → review queue → staff correction → approval → automatic filing → folder templating → placement → provenance → audit → duplicate protection → error/retry |
 | Services in scope | `capture-service` (pipeline), `core-app` (Smart Drive / client files / uploads), `identity-service` (auth), frontend `clients/web` |
-| Infra in scope | shared Postgres (remote `201.18.201.83:5432/haawks`, PostgreSQL 18.7), Kafka (`localhost:9094`), Redis (local p1 `:6381` + remote `:6379`), Wasabi S3 (`s3.eu-west-1.wasabisys.com`, bucket `haawks-decloud-documents`), LocalStack S3 (`:4566`), ClamAV (`:3310`) |
+| Infra in scope | shared Postgres (remote `201.18.201.83:5432/nexora`, PostgreSQL 18.7), Kafka (`localhost:9094`), Redis (local p1 `:6381` + remote `:6379`), Wasabi S3 (`s3.eu-west-1.wasabisys.com`, bucket `nexora-documents`), LocalStack S3 (`:4566`), ClamAV (`:3310`) |
 | Out of scope (per spec) | Search Indexing (excluded), core-app/identity-service code changes (approval-gated), V28 lifecycle status changes |
 
 ## 2. Testing Scope
@@ -27,7 +27,7 @@ Executed: (a) module-wise code audit of all in-scope services; (b) full automate
 - **All broker-level connectivity is real and verified** (Kafka produce/consume round-trip, Wasabi authenticated listing with checksums, Postgres CRUD/transactions, Redis PING).
 - **The Week-4 pipeline now RUNS LIVE on the shared Postgres.** It initially could not, for six independent, evidence-backed reasons — all now fixed and re-verified:
   1. **D-002 (CRITICAL/P0):** shared Postgres had no capture schema (8 tables + `flyway_capture_service_history` absent) → **FIXED** (V1–V6 + hand-applied V1 DDL; D-009 workaround).
-  2. **D-001 (HIGH/P1):** no service published `haawks.documents.captured` → **FIXED** (core-app `DocumentCapturedPublisher`).
+  2. **D-001 (HIGH/P1):** no service published `nexora.documents.captured` → **FIXED** (core-app `DocumentCapturedPublisher`).
   3. **D-011 (CRITICAL/P0):** UUID columns bound as `varchar` → **FIXED** (`UuidBinds` helper, 14 files).
   4. **D-012 (CRITICAL/P0):** timestamps bound as `java.time.Instant` (driver couldn't infer type) → **FIXED** (`Timestamp.from(Instant)`).
   5. **D-013 (CRITICAL/P0):** JSONB columns bound as `String` → **FIXED** (`java.sql.Types.OTHER` binds; `::jsonb` casts proven non-portable and reverted).
@@ -66,8 +66,8 @@ Executed: (a) module-wise code audit of all in-scope services; (b) full automate
 
 ## 5. Implementation Audit (evidence-based)
 
-- **capture-service:** pipeline packages `store/`, `classification/`, `confidence/`, `matching/`, `review/`, `correction/`, `filing/`, `ocr/`, `extractor/`, `event/` + **new `web/` REST facade** (D-003: `ReviewStaffController` + `JwtContextFilter` + `ReviewApiExceptionHandler`, JWT-claim-bound, port 8085) + new `store/UuidBinds` helper (D-011–D-013 fixes). Kafka chain `haawks.documents.captured` → `ocr-completed` → (`metadata-extracted` / `classified` pointer out) → `document_confidence` → `document_review_queue` + audit seal, **all live-verified on the shared Postgres this session (§30)**. Flyway V1–V6 self-contained + applied to the shared DB (D-002/D-009).
-- **core-app:** 17 REST controllers under `/api/v1/*` (clients, client-files + upload, documents, grants, work-groups, audit, evidence, media, …) + **`DocumentCapturedPublisher`** (D-001: KafkaTemplate on `haawks.documents.captured`, fired exactly once per CAPTURED transition). Upload path `ClientFilesController.upload` (multipart, `@RequestPart("file")`).
+- **capture-service:** pipeline packages `store/`, `classification/`, `confidence/`, `matching/`, `review/`, `correction/`, `filing/`, `ocr/`, `extractor/`, `event/` + **new `web/` REST facade** (D-003: `ReviewStaffController` + `JwtContextFilter` + `ReviewApiExceptionHandler`, JWT-claim-bound, port 8085) + new `store/UuidBinds` helper (D-011–D-013 fixes). Kafka chain `nexora.documents.captured` → `ocr-completed` → (`metadata-extracted` / `classified` pointer out) → `document_confidence` → `document_review_queue` + audit seal, **all live-verified on the shared Postgres this session (§30)**. Flyway V1–V6 self-contained + applied to the shared DB (D-002/D-009).
+- **core-app:** 17 REST controllers under `/api/v1/*` (clients, client-files + upload, documents, grants, work-groups, audit, evidence, media, …) + **`DocumentCapturedPublisher`** (D-001: KafkaTemplate on `nexora.documents.captured`, fired exactly once per CAPTURED transition). Upload path `ClientFilesController.upload` (multipart, `@RequestPart("file")`).
 - **identity-service:** full auth surface (`/auth/register|login|send-otp|verify|refresh|login-code|verify-code|email-code|verify-email|mfa/*|…`), JWT + Redis-backed OTP (SHA-256, 5-min TTL).
 - **frontend `clients/web`:** React/Vite, 25 routes; review-queue explicitly a session mock (source comment: "The classification/filing backend does not exist yet").
 
@@ -152,7 +152,7 @@ Per the rule "do not claim complete while critical tests remain blocked" — **n
 
 ## 30. Live end-to-end pipeline execution on the shared Postgres (post D-011/D-012/D-013)
 
-**Setup.** capture-service booted against `201.18.201.83:5432/haawks` (PID 41348), `KAFKA_BROKERS=localhost:9094`, `CAPTURE_CLASSIFIED_PUBLISH_ENABLED=true`. Isolated test firm `W4 E2E & Co` (tenant `7497c2e5…`, firm `1ad0b1e4…`), doc `2596821f…`, client file `ca08de9f…`, real `sha256 2f58bd5f…`. The OCR engine is absent on this host (no Tesseract/OpenCV/docx; `OCR_ENABLED` default `false`), so `ocr-completed` was **simulated** with the doc's real text + sha — the pipeline consumes OCR *output*, and this exercises every downstream stage and every JSONB/UUID/Instant bind for real. All writes targeted the isolated test tenant/firm only; no pre-existing production data was read or mutated.
+**Setup.** capture-service booted against `201.18.201.83:5432/nexora` (PID 41348), `KAFKA_BROKERS=localhost:9094`, `CAPTURE_CLASSIFIED_PUBLISH_ENABLED=true`. Isolated test firm `W4 E2E & Co` (tenant `7497c2e5…`, firm `1ad0b1e4…`), doc `2596821f…`, client file `ca08de9f…`, real `sha256 2f58bd5f…`. The OCR engine is absent on this host (no Tesseract/OpenCV/docx; `OCR_ENABLED` default `false`), so `ocr-completed` was **simulated** with the doc's real text + sha — the pipeline consumes OCR *output*, and this exercises every downstream stage and every JSONB/UUID/Instant bind for real. All writes targeted the isolated test tenant/firm only; no pre-existing production data was read or mutated.
 
 **Stage-by-stage result (single simulated `ocr-completed`, event `e2e3-ocr-d013-1`):**
 
@@ -161,7 +161,7 @@ Per the rule "do not claim complete while critical tests remain blocked" — **n
 | 1 | capture→job | `capture-service` | `document_processing_jobs` | `PROCESSED`, `verified_sha256=true`, retries 0 | D-011 UUID + D-012 Instant |
 | 2 | metadata | `capture-service` | `document_metadata` | `EXTRACTED` | D-013 JSONB (`metadata`/`provenance`) |
 | 3 | classification | `capture-classification` | `document_classification` | `UNCLASSIFIED` / **`MATCHED`** (client "W4 E2E Client") | D-013 JSONB (`result`) |
-| 4 | classified pointer | published → consumed | — | `haawks.documents.classified` | — |
+| 4 | classified pointer | published → consumed | — | `nexora.documents.classified` | — |
 | 5 | confidence | `capture-confidence` | `document_confidence` | **`REVIEW_REQUIRED`** (class 0.17 < 0.90 floor — gate worked) | D-013 JSONB (`result`) |
 | 6 | review-queue | `capture-confidence` | `document_review_queue` | **`PENDING`** | D-013 JSONB (`metadata`) |
 | 7 | audit seal | `capture-confidence` | `audit_events` | chain_seq 14 `document_review.enqueued` | D-013 JSONB (`details`) |
@@ -179,7 +179,7 @@ Per the rule "do not claim complete while critical tests remain blocked" — **n
 
 ## 31. Sprint-4 completion verdict against the delivery-plan / PRD scope
 
-**Scope source:** `docs/Haawks_Decloud_MVP_55_Day_Sprint_Delivery_Plan_No_Analytics.txt` "Sprint 4 — Document Capture, Processing & Classification" (10 functional bullets) + MVP PRD §6 (capture) / §7 (classification, matching, client files, review) / §8 (lifecycle, read-only).
+**Scope source:** `docs/Nexora_MVP_55_Day_Sprint_Delivery_Plan_No_Analytics.txt` "Sprint 4 — Document Capture, Processing & Classification" (10 functional bullets) + MVP PRD §6 (capture) / §7 (classification, matching, client files, review) / §8 (lifecycle, read-only).
 
 | Sprint-4 requirement | Status | Evidence |
 |---|---|---|

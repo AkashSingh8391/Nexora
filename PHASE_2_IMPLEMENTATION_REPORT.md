@@ -12,12 +12,12 @@
 |---|---|---|
 | Producer (P0-1) | `core-app` `ClientFileService.upload` → `outboxStore.insertDocumentCaptured` in ONE tx | CAPTURED flip + outbox insert atomic; idempotent (`ON CONFLICT (event_type, aggregate_id) WHERE published=FALSE AND status NOT IN ('FAILED','SKIPPED') DO NOTHING`) |
 | Outbox dispatch | `core-app` `OutboxDispatcher` (`@Scheduled` 10 s poll, V15 `claim_outbox_events`/`finish_outbox_event` SECURITY DEFINER) | PENDING → claim → Kafka → SENT; transient send fail → RETRY (exp. backoff 30 s ×2, cap 3600 s); flag off → PENDING "deferred"; max retries → FAILED |
-| Wire DTO | `java-shared` `com.haawks.shared.event.DocumentCapturedEvent` | Single source of truth; consumer uses a typealias |
-| Consumer | `capture-service` `DocumentCaptureProcessingService` `@KafkaListener(topics=["haawks.documents.captured"], groupId="capture-service")` | auto-offset-reset=earliest; parse → dedupe (`insertIfAbsent` UNIQUE(tenant,event)) → claim → Wasabi fetch → ownership cross-check → sha256 cross-check → PROCESSED / terminal FAILED / requeue |
-| Malformed handling | `MalformedPayloadService` | count + WARN (topic/partition/offset + 256-char excerpt only) + dead-letter to `haawks.documents.dlq` (on by default; partition preserved) |
+| Wire DTO | `java-shared` `com.nexora.shared.event.DocumentCapturedEvent` | Single source of truth; consumer uses a typealias |
+| Consumer | `capture-service` `DocumentCaptureProcessingService` `@KafkaListener(topics=["nexora.documents.captured"], groupId="capture-service")` | auto-offset-reset=earliest; parse → dedupe (`insertIfAbsent` UNIQUE(tenant,event)) → claim → Wasabi fetch → ownership cross-check → sha256 cross-check → PROCESSED / terminal FAILED / requeue |
+| Malformed handling | `MalformedPayloadService` | count + WARN (topic/partition/offset + 256-char excerpt only) + dead-letter to `nexora.documents.dlq` (on by default; partition preserved) |
 | Retry/drain | `ProcessingJobStore.requeueForRetry` + `CaptureJobDrainRunner` (`@Scheduled` 15 s, gated by `CAPTURE_DRAIN_ENABLED`) | terminal-vs-retryable split; stale-claim reclaim |
 | Migrations | core-app V1/V11/V15 (outbox + claim/finish fns); capture-service V1–V8 (jobs + drain claim fn) | all applied to shared PG (flyway up-to-date at boot) |
-| Broker/topics | P1 `haawks-p1-kafka` (apache/kafka:4.3.2 KRaft, `localhost:9094`) | topics `haawks.documents.captured` (1 partition, RF=1), `…ocr-completed`, `…classified`; DLQ topic auto-created on first DLQ publish |
+| Broker/topics | P1 `nexora-p1-kafka` (apache/kafka:4.3.2 KRaft, `localhost:9094`) | topics `nexora.documents.captured` (1 partition, RF=1), `…ocr-completed`, `…classified`; DLQ topic auto-created on first DLQ publish |
 | **Duplicate producers/consumers** | searched all services | **None.** Single producer path (`ClientFileService` is the only `insertDocumentCaptured` caller); single listener group on the captured topic |
 
 ## 2. Config issues found & resolved (as directed: "enable only after verifying connectivity")
@@ -48,11 +48,11 @@
 - **No credentials exposed** in any report/log excerpt: DB/Redis/Wasabi access is via `.env` (never printed); the test identity used a throwaway local password which is not recorded in these documents.
 - **Event ownership is NOT trusted:** the consumer ignores any client-supplied ownership and re-derives it — `findDocument(documentId, firmId)` scoped lookup (T9: forged `firmId` → terminal `DOCUMENT_NOT_FOUND_OR_NOT_OWNED_BY_FIRM`).
 - **Integrity is re-verified:** fetched Wasabi bytes are sha256-hashed and cross-checked against the event (T10: wrong sha → terminal `SHA256_MISMATCH`).
-- **Tenant/firm isolation:** every job runs under `TenantContext.set(tenant, firm)` with RLS-backed scoped SQL; the outbox claim/finish functions are `SECURITY DEFINER` scoped to `outbox_events` only (V11/V15 least-privilege grants to `haawks_app` + `haawks_migrator`, never PUBLIC).
+- **Tenant/firm isolation:** every job runs under `TenantContext.set(tenant, firm)` with RLS-backed scoped SQL; the outbox claim/finish functions are `SECURITY DEFINER` scoped to `outbox_events` only (V11/V15 least-privilege grants to `nexora_app` + `nexora_migrator`, never PUBLIC).
 - **Duplicate processing prevented:** outbox partial-unique index (one live row per document) + `document_processing_jobs` UNIQUE(tenant, event) + claim flip QUEUED→PROCESSING (T5: exact replay → 0 new jobs).
 - **No extracted client text in logs:** capture-service logs ids/sha/status only; malformed handler logs a 256-char *excerpt* bounded by design (documented DLQ contract).
 
 ## 6. Verification environment
 
-- Broker: P1 `haawks-p1-kafka` @ `localhost:9094` (KRaft 4.3.2). PG: team shared DB `…:5432/haawks` (PG 18.7). Redis/Wasabi: team endpoints from `.env`. Localstack/Clamav: P1 containers (untouched).
+- Broker: P1 `nexora-p1-kafka` @ `localhost:9094` (KRaft 4.3.2). PG: team shared DB `…:5432/nexora` (PG 18.7). Redis/Wasabi: team endpoints from `.env`. Localstack/Clamav: P1 containers (untouched).
 - All log/DB/wire evidence timestamps are local +05:30, 2026-12-08 15:17–15:50. Full per-test evidence: `PHASE_2_TEST_EXECUTION_REPORT.md`; connectivity matrix: `PHASE_2_CONNECTIVITY_REPORT.md`.

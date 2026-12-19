@@ -24,7 +24,7 @@ spring:
   flyway:
     enabled: false
 
-haawks:
+nexora:
   capture:
     # The V10 drain ticks (@Scheduled, first fire at context start) must not
     # re-score / re-place rows a test seeded mid-suite — the test profile is
@@ -55,4 +55,4 @@ wasabi:
 
 logging:
   level:
-    com.haawks: DEBUG
+    com.nexora: DEBUG

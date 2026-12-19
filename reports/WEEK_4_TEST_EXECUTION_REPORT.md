@@ -1,6 +1,6 @@
 # WEEK 4 — Complete Test Execution Report
 
-**Date:** 2026-12-09 · **Branch:** `Sprint_4` · **Repository:** `haawks-decloud`
+**Date:** 2026-12-09 · **Branch:** `Sprint_4` · **Repository:** `nexora`
 **Companion PDF:** `WEEK_4_COMPLETE_TEST_EXECUTION_REPORT.pdf` (same 19 sections).
 
 ---
@@ -34,7 +34,7 @@ the open-defect register. No mock-as-proof, no fabricated results.
 - **Backend:** Kotlin/Spring Boot, Gradle multi-project; services `capture-service`,
   `core-app`, `identity-service` (shared `java-shared`).
 - **Frontend:** React + Vite + TypeScript; `@tanstack/react-query`; vitest; Testing Library.
-- **DB:** shared PostgreSQL `haawks` schema (H2 for `@SpringBootTest` suites; RLS as the
+- **DB:** shared PostgreSQL `nexora` schema (H2 for `@SpringBootTest` suites; RLS as the
   second isolation layer). Wasabi object storage. Kafka for the capture/outbox topics.
 - **Toolchain:** Tesseract 5.5.0 + Python OCR venv under gitignored `~/.tools/` (env-gated).
 

@@ -10,7 +10,7 @@
  * appears here (the page only lists the registry's `supported()` types).
  *
  * The read-only boundary (§6.4/§6.9) is stated plainly for every provider:
- * Haawks reads to display and to file documents; it never edits or deletes
+ * Nexora reads to display and to file documents; it never edits or deletes
  * anything in the connected source.
  */
 
@@ -49,7 +49,7 @@ export const LOCAL_FOLDER: ProviderMeta = {
   logo: 'folder.svg',
   tagline: 'A server-hosted folder of existing documents.',
   consent:
-    'Haawks will read this folder to file its documents into your client files. It never edits or deletes the folder’s contents.',
+    'Nexora will read this folder to file its documents into your client files. It never edits or deletes the folder’s contents.',
   skipNote: 'Skipping means no existing documents are pulled from this folder.',
   capabilities: ['documents:read', 'backfill:read'],
   fields: { root: true },
@@ -61,7 +61,7 @@ export const MICROSOFT_365: ProviderMeta = {
   logo: 'logo-microsoft.png',
   tagline: 'Connect your Microsoft account to import files from OneDrive.',
   consent:
-    'Consent covers reads to display and to file client documents from the folders you select. Haawks sends mail only on your explicit Send — it never edits or deletes your Microsoft 365 content.',
+    'Consent covers reads to display and to file client documents from the folders you select. Nexora sends mail only on your explicit Send — it never edits or deletes your Microsoft 365 content.',
   skipNote: 'You can connect Microsoft 365 later from Connections. Skipping now means no OneDrive / SharePoint capture.',
   capabilities: ['documents:read', 'backfill:read'],
   fields: {},
@@ -73,7 +73,7 @@ export const XERO: ProviderMeta = {
   logo: 'logo-xero.png',
   tagline: 'Files, invoice attachments, finalised reports, contacts, invoice status.',
   consent:
-    'Read-only: Haawks captures Xero files, attachments on invoices/bills, finalised reports, the contact list and your own sales-invoice status. It does not sync ledger, transaction or bank-feed data. Xero rate limits are respected with queued, throttled work.',
+    'Read-only: Nexora captures Xero files, attachments on invoices/bills, finalised reports, the contact list and your own sales-invoice status. It does not sync ledger, transaction or bank-feed data. Xero rate limits are respected with queued, throttled work.',
   skipNote: 'Without Xero you lose invoice-status events and the contact-to-client-file mapping that routes captured documents.',
   capabilities: ['documents:read', 'contacts:read', 'events:read', 'backfill:read'],
   fields: {},
@@ -85,7 +85,7 @@ export const GOOGLE_DRIVE: ProviderMeta = {
   logo: 'logo-gdrive.png',
   tagline: 'Import files from your Google Drive.',
   consent:
-    'Read-only: Haawks captures the Drive files in the folders you select. Original Drive paths are kept as classification hints. Gmail is out of scope this release.',
+    'Read-only: Nexora captures the Drive files in the folders you select. Original Drive paths are kept as classification hints. Gmail is out of scope this release.',
   skipNote: 'You can connect Google Drive later from Connections.',
   capabilities: ['documents:read', 'backfill:read'],
   fields: {},
@@ -97,7 +97,7 @@ export const DROPBOX: ProviderMeta = {
   logo: 'logo-dropbox.png',
   tagline: 'Import files from your Dropbox account.',
   consent:
-    'Read-only: Haawks captures the Dropbox files in the folders you select. Original Dropbox paths are kept as classification hints.',
+    'Read-only: Nexora captures the Dropbox files in the folders you select. Original Dropbox paths are kept as classification hints.',
   skipNote: 'You can connect Dropbox later from Connections.',
   capabilities: ['documents:read', 'backfill:read'],
   fields: {},
@@ -120,7 +120,7 @@ export function metaFor(sourceType: string): ProviderMeta {
     name: sourceType.replace(/[_-]/g, ' '),
     logo: 'folder.svg',
     tagline: 'Connector.',
-    consent: 'Read-only: Haawks will read this source to file documents. It never edits or deletes the source content.',
+    consent: 'Read-only: Nexora will read this source to file documents. It never edits or deletes the source content.',
     skipNote: 'You can connect this later from Connections.',
     capabilities: ['documents:read', 'backfill:read'],
     fields: {},

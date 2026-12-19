@@ -29,7 +29,7 @@ from ocr.hybrid import (
 )
 from ocr.engine import page_raster_fraction
 
-TESS_WRAPPER = Path("/home/akash/HaawksCloud/haawks-decloud/.tools/tesseract/tesseract")
+TESS_WRAPPER = Path("/home/akash/HaawksCloud/nexora/.tools/tesseract/tesseract")
 
 
 # ── File-type detection (magic bytes first, extension fallback) ────────────

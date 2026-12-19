@@ -8,8 +8,8 @@ export default defineConfig(({ mode }) => {
   // Real environment variables still take precedence (loadEnv preserves them).
   const env = loadEnv(mode, process.cwd(), '');
 
-  const identityPort = env.HAAKWS_IDENTITY_PORT || 8081;
-  const corePort = env.HAAKWS_CORE_PORT || 8080;
+  const identityPort = env.NEXORA_IDENTITY_PORT || 8081;
+  const corePort = env.NEXORA_CORE_PORT || 8080;
   // Sprint 4 (D-003): the staff review/correction/filing facade now lives on
   // capture-service. CAPTURE_WEB_PORT mirrors capture-service's
   // server.port default (8085); override in clients/web/.env if needed.
@@ -34,7 +34,7 @@ export default defineConfig(({ mode }) => {
       // Vite matches keys in order — most specific first.
       // Auth routes live on identity-service; the rest on core-app.
       // (Production: an API gateway owns this split, mirroring the same two targets.)
-      // Ports come from clients/web/.env (HAAKWS_IDENTITY_PORT / HAAKWS_CORE_PORT).
+      // Ports come from clients/web/.env (NEXORA_IDENTITY_PORT / NEXORA_CORE_PORT).
       '/api/v1/auth': {
         target: `http://localhost:${identityPort}`,
         changeOrigin: true,

@@ -1,4 +1,4 @@
-# Haawks web client â€” nginx static + API reverse-proxy image.
+# Nexora web client â€” nginx static + API reverse-proxy image.
 #
 # Mirrors the Vite dev proxy split (clients/web/vite.config.ts):
 #   /api/v1/auth -> identity-service :8082
@@ -8,7 +8,7 @@
 # (docker/nginx/default.conf.template) rendered at container start. Upstream
 # hosts come from the CORE_UP / IDENTITY_UP env vars (defaults baked below;
 # the ECS task definition overrides them with the Cloud Map DNS names
-# haawks-core-app.haawks-dev / haawks-identity-service.haawks-dev). nginx
+# nexora-core-app.nexora-dev / nexora-identity-service.nexora-dev). nginx
 # resolves upstreams at REQUEST time via the VPC DNS server
 # (169.254.169.254) â€” the container therefore boots even while the Java
 # services or their DNS records are still coming up (the previous image
@@ -27,11 +27,11 @@ COPY docker/nginx/default.conf.template /etc/nginx/templates/default.conf.templa
 # template: proxy_pass http://$core_up:8080 â€” a port baked into the
 # variable makes nginx try to DNS-resolve "host:port" as one FQDN -> 502).
 # The ECS task definition sets the real Cloud Map names.
-ENV CORE_UP=haawks-core-app.haawks-dev
-ENV IDENTITY_UP=haawks-identity-service.haawks-dev
+ENV CORE_UP=nexora-core-app.nexora-dev
+ENV IDENTITY_UP=nexora-identity-service.nexora-dev
 # Restrict envsubst to these two vars (egrep regex) so nginx config
 # variables ($host, $uri, $ident_up, $core_up) are NOT clobbered at render.
-ENV CAPTURE_UP=haawks-capture-service.haawks-dev
-ENV CONNECTOR_UP=haawks-connector-service.haawks-dev
+ENV CAPTURE_UP=nexora-capture-service.nexora-dev
+ENV CONNECTOR_UP=nexora-connector-service.nexora-dev
 ENV NGINX_ENVSUBST_FILTER='^(CORE_UP|IDENTITY_UP|CAPTURE_UP|CONNECTOR_UP)$'
 CMD ["nginx","-g","daemon off;"]

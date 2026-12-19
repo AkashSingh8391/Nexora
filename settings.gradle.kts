@@ -16,7 +16,7 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-rootProject.name = "haawks-decloud"
+rootProject.name = "nexora"
 
 // Gradle 9 rejects `include` of a project directory that doesn't exist yet,
 // so only include modules that have been scaffolded.

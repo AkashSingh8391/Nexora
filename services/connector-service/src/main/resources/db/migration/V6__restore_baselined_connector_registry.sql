@@ -33,11 +33,11 @@ CREATE INDEX IF NOT EXISTS idx_connector_connections_firm
 -- roles don't exist yet" instead of aborting the migration.
 DO $$
 BEGIN
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_app') THEN
-        GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.connector_connections TO haawks_app;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_app') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.connector_connections TO nexora_app;
     END IF;
-    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'haawks_migrator') THEN
-        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE public.connector_connections TO haawks_migrator;
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'nexora_migrator') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES ON TABLE public.connector_connections TO nexora_migrator;
     END IF;
 END
 $$;

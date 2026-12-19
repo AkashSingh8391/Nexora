@@ -1,5 +1,5 @@
 /**
- * Haawks Decloud — Design system component package.
+ * Nexora — Design system component package.
  *
  * The code half of the Figma ⇄ code design-system mirror.
  *   - Figma source of truth:  figma/01-DESIGN-SYSTEM/tokens.json (+ mockups/)

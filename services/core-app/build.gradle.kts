@@ -10,7 +10,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-data-redis")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
-    // SMTP delivery for the invitation outbox (haawks.email.* — see
+    // SMTP delivery for the invitation outbox (nexora.email.* — see
     // EmailProperties). The app boots with the provider disabled; no SMTP
     // credentials are required in local development.
     implementation("org.springframework.boot:spring-boot-starter-mail")

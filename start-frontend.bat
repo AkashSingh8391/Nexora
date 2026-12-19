@@ -5,12 +5,12 @@ set "PORT=5173"
 cd /d "%WEBDIR%"
 
 REM ============================================================
-REM Haawks Decloud — start the web client, one command.
+REM Nexora — start the web client, one command.
 REM   Vite dev server on :5173 (its own console window)
 REM   dev proxy -> identity :8082 / core-app :8080
 REM
 REM Config: clients/web/.env (via Vite loadEnv in vite.config.ts):
-REM   HAAKWS_IDENTITY_PORT, HAAKWS_CORE_PORT, VITE_API_BASE_URL
+REM   NEXORA_IDENTITY_PORT, NEXORA_CORE_PORT, VITE_API_BASE_URL
 REM
 REM Node: the build baseline is Node 26 (see .nvmrc). With nvm:
 REM   nvm use     <- runs this for you if nvm is on PATH.
@@ -44,7 +44,7 @@ if not exist "%WEBDIR%\node_modules" (
 
 REM 4) Launch Vite in its own window, cd'd into the web project dir.
 echo Starting Vite dev server on :%PORT% (its own window)...
-start "Haawks web :%PORT%" cmd /k "cd /d %WEBDIR% && npm run dev"
+start "Nexora web :%PORT%" cmd /k "cd /d %WEBDIR% && npm run dev"
 
 echo Open http://localhost:%PORT% in your browser.
 echo (if a login/api call fails, the backend must be up — run start-all.bat)

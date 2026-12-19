@@ -118,22 +118,22 @@ EXTRACTED row with provenance (provider `hybrid-ocr`, model, pages,
 confidence, source `ocr_event`) → `METADATA_EXTRACTED` pointer (status,
 headline fields only).
 
-Gates inspected/configured: `haawks.capture.ocr-completed-publish-enabled`
+Gates inspected/configured: `nexora.capture.ocr-completed-publish-enabled`
 (`CAPTURE_OCR_COMPLETED_PUBLISH_ENABLED`, default **false** — DB row stays
-authoritative when off) and `haawks.capture.metadata-publish-enabled`
+authoritative when off) and `nexora.capture.metadata-publish-enabled`
 (`CAPTURE_METADATA_PUBLISH_ENABLED`, default **false**). Both were turned ON
 for the real-OCR test to prove the full event chain; default-off is the
 intended shipping posture (pointer events are recoverable from the DB).
 The effective `OCR_COMPLETED` publisher is driven **only** by
-`haawks.capture.ocr-completed-publish-enabled` (`DocumentProcessingProperties.ocrCompletedPublishEnabled`, read by `OcrCompletedPublisher`).
+`nexora.capture.ocr-completed-publish-enabled` (`DocumentProcessingProperties.ocrCompletedPublishEnabled`, read by `OcrCompletedPublisher`).
 No incomplete or invalid metadata event is ever published: the pointer is
 emitted only after a persisted EXTRACTED row, and FAILED OCR results never
 produce a completion event.
 
 **Config-hygiene finding (recorded, NOT changed):** `application.yml`
-also declares a second key `haawks.ocr.ocr-completed-publish-enabled`
+also declares a second key `nexora.ocr.ocr-completed-publish-enabled`
 (`OCR_COMPLETED_PUBLISH_ENABLED`, default **true**, with a D-016 comment)
-that is **unbound** — `OcrProperties` (prefix `haawks.ocr`) has no
+that is **unbound** — `OcrProperties` (prefix `nexora.ocr`) has no
 `ocrCompletedPublishEnabled` field, so this key maps to nothing and is a
 dead/legacy toggle. It is easy to mistake for the real gate (it even
 defaults to `true`, the opposite of the effective key). It was left

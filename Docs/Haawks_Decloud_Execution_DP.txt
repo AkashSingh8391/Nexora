@@ -1,12 +1,12 @@
 
 --- Page 1 ---
-HAAWKS DECLOUD — DETAILED EDITION
+NEXORA DECLOUD — DETAILED EDITION
 MVP Execution, Sprint and Delivery Plan
 A clear 55-working-day delivery roadmap from approved requirements to UAT-ready MVP, with the full
 functional breakdown behind every sprint.
 11 5 55
 AGILE SPRINTS WORKING DAYS / SPRINT TOTAL WORKING DAYS
-Prepared for Haawks Cloud
+Prepared for Nexora Cloud
 Scope: MVP functionality, UX/Figma, frontend and backend development, database work, integrations, QA, staging, demos,
 client testing, approvals, and release readiness. Product analytics and instrumentation are excluded from this MVP plan.
 DETAILED EDITION
@@ -15,7 +15,7 @@ DETAILED EDITION
 Purpose and Delivery Intent
 This plan translates the approved MVP scope into practical, demonstrable sprint outcomes so progress can be seen,
 tested, corrected, and approved as the product develops.
-The Haawks Decloud MVP will be delivered through eleven weekly Agile sprints. Each sprint is designed around a
+The Nexora MVP will be delivered through eleven weekly Agile sprints. Each sprint is designed around a
 usable end-to-end flow rather than a collection of isolated screens. The working sequence begins with requirements and
 UX/Figma, continues through technical implementation and integration, and ends with internal QA, staging, client
 testing, feedback, fixes, and approval.
@@ -231,7 +231,7 @@ SPRINT 10 Audit + Evidence + Retention + Administration | Days 46-50
 Figma: Audit, evidence, retention, team and work-group screens; trial/checkout/billing views; System Admin firm-
 management and feature-flag screens.
 Outcome: Governance and administrative workflows operate as an integrated part of the MVP, the firm's subscription
-and billing run end-to-end, and Haawks has a working platform-governance console.
+and billing run end-to-end, and Nexora has a working platform-governance console.
 ✓ Audit events and integrity requirements
 ✓ Audit search / filter / export
 ✓ Evidence pack generation / export
@@ -422,5 +422,5 @@ The Complete Loop
 PRD → User Flow → UX/Figma → Technical Planning → 5-Day Sprint → Development → Integration → Internal QA →
 Staging → End-to-End Demo → Client Testing → Feedback → Fix / Re-test → Approval → Sprint Report → Next Sprint
 → MVP Complete → UAT / Production
-HAAWKS DECLOUD MVP
+NEXORA DECLOUD MVP
 Clear scope. Visible progress. Tested delivery. Documented approval.

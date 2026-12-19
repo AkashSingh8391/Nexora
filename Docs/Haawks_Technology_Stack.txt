@@ -1,6 +1,6 @@
 
 --- Page 1 ---
-HAAWKS DECLOUD
+NEXORA DECLOUD
 Technology Stack - what we use, for what, and why
 Technology What we use it for Why we chose it
 Backend languages & APIs
@@ -68,7 +68,7 @@ HashiCorp Vault Secrets, API tokens and connector OAuth Secrets kept out of code
 tokens.
 TLS 1.2 / 1.3 (+ mTLS Encryption in transit: client-to-edge and Modern cipher suites; certificates auto-managed and
 internally) service-to-service. rotated.
-Confidential · Haawks Decloud · technology stack Page 1 of 2
+Confidential · Nexora · technology stack Page 1 of 2
 --- Page 2 ---
 Technology What we use it for Why we chose it
 API gateway + WAF Single hardened ingress: TLS termination, One public edge, and the zero-trust enforcement point in
@@ -80,7 +80,7 @@ Merkle hash-chain event stores its own and the previous event's a correction is 
 hash.
 Blockchain anchoring - public Anchors batched Merkle roots for Only non-reversible, salted hashes go on-chain (never
 EVM chain (Polygon) * independent verification. data); a regulator can verify integrity without trusting
-Haawks; batching means cost scales with anchoring
+Nexora; batching means cost scales with anchoring
 frequency, not event volume.
 Clients & sync
 React + TypeScript (web) The primary desktop-first responsive UI, The main working surface for firms.
@@ -111,17 +111,17 @@ Microsoft Office for the web In-place editing and co-authoring of Smart Edit wit
 (WOPI) Drive Office files. authoritative version. Vault files are never opened server-
 side.
 Connector APIs via OAuth Inbound file and metadata capture from the The user authorises through the provider's own login;
-firm's existing tools (OneDrive/SharePoint, Haawks never stores third-party passwords; one generic
+firm's existing tools (OneDrive/SharePoint, Nexora never stores third-party passwords; one generic
 Google Drive, Dropbox, framework so new connectors are configuration, not re-
 Gmail/M365/IMAP, architecture.
 Sage/Xero/QuickBooks/FreeAgent,
 Clio/LEAP/DPS, EMIS/TM3,
 Intelliflo/Iress).
-PCI-DSS payment provider + Card handling and recurring billing. Haawks never holds card data - it is tokenised by the
+PCI-DSS payment provider + Card handling and recurring billing. Nexora never holds card data - it is tokenised by the
 UK Bacs Direct Debit provider; billing metadata is kept UK-resident where the
 provider allows.
 End-to-end encryption E2EE 1:1 and group chat, and push Only participants can read chat - the server relays
 (client-held keys) + push notifications for messages and key events. ciphertext and stores metadata only; security- and billing-
 delivery critical notifications are always delivered.
 * Audit anchoring: TRD lists the ledger as an open decision (ADR-006); the current PRD (v5) sets a public EVM chain (Polygon), anchoring only batched, non-reversible hashes.
-Confidential · Haawks Decloud · technology stack Page 2 of 2
+Confidential · Nexora · technology stack Page 2 of 2

@@ -1,17 +1,17 @@
 # ============================================================
-# Haawks Declcloud — local development stack
+# Nexora Declcloud — local development stack
 # Start: docker compose -f docker/docker-compose.yml up
 # ============================================================
 
 services:
   # Local DBA account for bootstrap/migrations only. Services connect with
-  # haawks_app (NOBYPASSRLS) from the root .env after V9 provisions roles.
+  # nexora_app (NOBYPASSRLS) from the root .env after V9 provisions roles.
   # No container_name: compose uses project-prefixed names so this never
-  # clashes with a hand-created "haawks-postgres" container.
+  # clashes with a hand-created "nexora-postgres" container.
   postgres:
     image: postgres:15-alpine
     environment:
-      POSTGRES_DB: haawks
+      POSTGRES_DB: nexora
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
@@ -37,14 +37,14 @@ services:
     env_file:
       - ./connector/.env
     environment:
-      DB_URL: jdbc:postgresql://postgres:5432/haawks
-      DB_USER: haawks_app
-      DB_PASS: ${DB_PASS:-haawks_app}
-      FLYWAY_USER: ${FLYWAY_USER:-haawks_migrator}
-      FLYWAY_PASS: ${FLYWAY_PASS:-haawks_migrator}
+      DB_URL: jdbc:postgresql://postgres:5432/nexora
+      DB_USER: nexora_app
+      DB_PASS: ${DB_PASS:-nexora_app}
+      FLYWAY_USER: ${FLYWAY_USER:-nexora_migrator}
+      FLYWAY_PASS: ${FLYWAY_PASS:-nexora_migrator}
       IDENTITY_JWT_SECRET: ${IDENTITY_JWT_SECRET:-}
       WASABI_ENDPOINT: http://localstack:4566
-      WASABI_BUCKET: haawks-decloud-documents
+      WASABI_BUCKET: nexora-documents
       WASABI_REGION: eu-west-2
       WASABI_ACCESS_KEY: test
       WASABI_SECRET_KEY: test
@@ -62,7 +62,7 @@ services:
 
   localstack:
     image: localstack/localstack:3
-    container_name: haawks-localstack
+    container_name: nexora-localstack
     environment:
       - SERVICES=s3
       - AWS_DEFAULT_REGION=eu-west-2
@@ -75,7 +75,7 @@ services:
 
   kafka:
     image: confluentinc/cp-kafka:7.6
-    container_name: haawks-kafka
+    container_name: nexora-kafka
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
@@ -97,7 +97,7 @@ services:
 
   opensearch:
     image: opensearchproject/opensearch:2.14
-    container_name: haawks-opensearch
+    container_name: nexora-opensearch
     environment:
       - discovery.type=single-node
       - "OPENSEARCH_JAVA_OPTS=-Xmx512m -Xms512m"
@@ -111,7 +111,7 @@ services:
 
   jaeger:
     image: jaegertracing/all-in-one:1.56
-    container_name: haawks-jaeger
+    container_name: nexora-jaeger
     environment:
       - COLLECTOR_OTLP_ENABLED=true
     ports:
@@ -121,7 +121,7 @@ services:
 
   prometheus:
     image: prom/prometheus:v2.50
-    container_name: haawks-prometheus
+    container_name: nexora-prometheus
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
     ports:
@@ -129,7 +129,7 @@ services:
 
   grafana:
     image: grafana/grafana:10
-    container_name: haawks-grafana
+    container_name: nexora-grafana
     ports:
       - "3000:3000"
     environment:

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — Connector matching-driven backfill LIVE E2E
+# Nexora — Connector matching-driven backfill LIVE E2E
 # (Task B: "Fix Connector Backfill Workflow According to PRD")
 #
 # Proves the NEW default backfill lane end-to-end, live:
@@ -24,7 +24,7 @@
 #     resolvable dir containing  live-source/invoices/{acme-invoice.pdf,
 #     agreement.pdf}  (see scripts/connector-matching-backfill-live-e2e.sh
 #     notes; this run uses .../services/connector-service/data)
-#   - Kafka on localhost:9094; core-app HAAKWS_OUTBOX_KAFKA_ENABLED=true
+#   - Kafka on localhost:9094; core-app NEXORA_OUTBOX_KAFKA_ENABLED=true
 #   - OCR toolchain under ~/.tools/ (running capture has OCR enabled)
 #   - .env: REDIS_HOST/PORT/PASSWORD (dev activation codes)
 #
@@ -40,7 +40,7 @@ CORE=http://localhost:8080/api/v1
 CAP=http://localhost:8085/api/v1
 CONN=http://localhost:8086/api/v1
 
-DB_HOST=201.18.201.83; DB_PORT=5432; DB_NAME=haawks; DB_USER=postgres
+DB_HOST=201.18.201.83; DB_PORT=5432; DB_NAME=nexora; DB_USER=postgres
 # postgres credential already committed in scripts/ram-bill-live-e2e.sh
 export PGPASSWORD='p7ptybFHiaW9nzOlytRGHWAMFRaoFFUg2d6wlLJYqQEbPyvkFVbk4wfmEbxGUJ5J'
 psql_db() { psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -tAq -c "$1" 2>/dev/null; }

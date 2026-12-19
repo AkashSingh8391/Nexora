@@ -12,22 +12,22 @@ Last updated after the "password authentication failed for user postgres" incide
 
 ### Trap 1 — a local Postgres on 5432 shadows the Docker container
 
-The service code *used* to default to `localhost:5432` (user `haawks`). If a local
+The service code *used* to default to `localhost:5432` (user `nexora`). If a local
 Postgres install runs on 5432 on your machine, the service connects to **that**
 instance and fails with `password authentication failed for user "postgres"` —
 even though your Docker container on 5433 is perfectly healthy.
 
 **Fixed in code** (both `core-app` and `identity-service` now default to
-`5433 / haawks_app / haawks_app` — the V9 RLS runtime role; Flyway uses
-`haawks_migrator`), but:
+`5433 / nexora_app / nexora_app` — the V9 RLS runtime role; Flyway uses
+`nexora_migrator`), but:
 
 - If you ever see that exact error, first run:
   ```powershell
   netstat -ano | findstr :5432 | findstr LISTENING   # who owns 5432?
   ```
   A Docker `sachiva-postgres`-style container or a Windows Postgres service is the usual culprit.
-- Check `docker ps` for port conflicts: `5433` must map to your `haawks-postgres`,
-  `6379`/`6380` to your `haawks-redis`.
+- Check `docker ps` for port conflicts: `5433` must map to your `nexora-postgres`,
+  `6379`/`6380` to your `nexora-redis`.
 
 ### Trap 2 — Redis host port ≠ 6379
 
@@ -49,27 +49,27 @@ on the *same command line*, or one line per var before the gradle call.
 ## 1 · Infrastructure
 
 ```powershell
-# Postgres — host port 5433, user/postgres, db "haawks"   (matches code defaults)
-docker run -d --name haawks-postgres `
-  -e POSTGRES_DB=haawks -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres `
+# Postgres — host port 5433, user/postgres, db "nexora"   (matches code defaults)
+docker run -d --name nexora-postgres `
+  -e POSTGRES_DB=nexora -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres `
   -p 5433:5432 postgres:15-alpine
 
-# The runtime role connects as haawks_app/haawks_app and Flyway as
-# haawks_migrator/haawks_migrator — V9__complete_tenant_rls.sql creates both
+# The runtime role connects as nexora_app/nexora_app and Flyway as
+# nexora_migrator/nexora_migrator — V9__complete_tenant_rls.sql creates both
 # roles and the RLS policies automatically on the first migration run
 # (a dev DB owned by `postgres` is fine; it acts as the DBA role).
 
 # Redis — keep host port 6379 if free; otherwise pick 6380 and set REDIS_PORT below
-docker run -d --name haawks-redis -p 6379:6379 redis:7-alpine
+docker run -d --name nexora-redis -p 6379:6379 redis:7-alpine
 
 # health checks
-docker exec haawks-postgres psql -U postgres -d haawks -c "select 1"
-docker exec haawks-redis redis-cli ping            # → PONG
+docker exec nexora-postgres psql -U postgres -d nexora -c "select 1"
+docker exec nexora-redis redis-cli ping            # → PONG
 ```
 
 > **First boot on a fresh container — bootstrap the RLS roles as `postgres`.**
-> V9 (`V9__complete_tenant_rls.sql`) creates the `haawks_app` (runtime, NOBYPASSRLS)
-> and `haawks_migrator` (Flyway, BYPASSRLS) roles itself, but the migration
+> V9 (`V9__complete_tenant_rls.sql`) creates the `nexora_app` (runtime, NOBYPASSRLS)
+> and `nexora_migrator` (Flyway, BYPASSRLS) roles itself, but the migration
 > run that creates them must connect as a role that can manage roles. So the
 > **first** core-app run on a fresh DB overrides the migrator creds:
 >
@@ -79,18 +79,18 @@ docker exec haawks-redis redis-cli ping            # → PONG
 > ```
 >
 > V9 creates both roles. The first core-app boot applies the shared schema and
-> RLS policies before identity/capture services connect with `haawks_app`.
+> RLS policies before identity/capture services connect with `nexora_app`.
 > **Subsequent boots use the app role for runtime and the separate Flyway
 > credential** from `.env`; never set runtime `DB_USER=postgres`.
 
 > Alternative: `docker compose -f docker/docker-compose.yml up` — but that compose
-> file uses `haawks/haawks` on 5432; the manual commands above match the current
+> file uses `nexora/nexora` on 5432; the manual commands above match the current
 > code defaults. Update the compose file to match if you prefer it.
 
 > **RLS verification:** with Postgres up (roles + migrations applied by core-app,
 > or the `V1→V9` chain as a DBA role), run
 > `bash scripts/rls-integration-verification.sh` (set `RLS_PG_CONTAINER` /
-> `RLS_DATABASE` if your container differs). It proves, as the `haawks_app`
+> `RLS_DATABASE` if your container differs). It proves, as the `nexora_app`
 > runtime role: missing-context fail-closed, tenant + firm scoped reads, and
 > cross-tenant SELECT/INSERT/UPDATE/DELETE/FK rejection.
 
@@ -102,9 +102,9 @@ docker exec haawks-redis redis-cli ping            # → PONG
 #   reads .env + services/<svc>/.env. Stop: kill the tmux session / Ctrl+C.
 
 # Or manually — identity-service → :8082 (SERVER_PORT override; yml default is 8081)
-$env:SERVER_PORT="8082"; $env:DB_URL="jdbc:postgresql://localhost:5433/haawks"
-# runtime + migrator roles default to haawks_app/haawks_app and
-# haawks_migrator/haawks_migrator (V9). On a FRESH database, override
+$env:SERVER_PORT="8082"; $env:DB_URL="jdbc:postgresql://localhost:5433/nexora"
+# runtime + migrator roles default to nexora_app/nexora_app and
+# nexora_migrator/nexora_migrator (V9). On a FRESH database, override
 # FLYWAY_USER/FLYWAY_PASS to the DBA role for the first run (bootstrap step above).
 # only if your Redis host port differs from 6379:
 $env:REDIS_PORT="6380"
@@ -308,9 +308,9 @@ both services with no CORS fuss.
 | 1 | `:5173` | open | lands on **Sign in** card (unauthenticated) |
 | 2 | Sign in | `admin@acme.co.uk` / `S3cure!2026` | "Signing in…" → **redirects to /files**; sidebar + **Settings** visible (ADMIN has `*`); role badge in sidebar footer |
 | 3 | Sign in | any email / `wrongpass` | red **Alert** under the form, stays on /login |
-| 4 | DevTools → Application → Local Storage | after success | `haawks-auth` key holds `{user, accessToken, refreshToken, permissions}` |
+| 4 | DevTools → Application → Local Storage | after success | `nexora-auth` key holds `{user, accessToken, refreshToken, permissions}` |
 | 5 | hard-refresh (F5) on /files | still logged in (persisted session) | no re-login prompt |
-| 6 | sidebar → **Sign out** | back to /login; `haawks-auth` cleared from localStorage | |
+| 6 | sidebar → **Sign out** | back to /login; `nexora-auth` cleared from localStorage | |
 | 7 | DevTools → Network on login | `POST /api/v1/auth/login` = 200 with the token pair | proves proxy chain UI→Vite→identity-service |
 
 **RBAC visible in the UI:** the Settings menu item is gated by
@@ -341,11 +341,11 @@ and prints a `✅ n passed · ❌ m failed · ⚠️ k doc-gaps` summary.
 
 **Prerequisites for all three:**
 
-- P1 docker infra up: `haawks-p1-postgres` (healthy), `haawks-p1-redis`, kafka, localstack — `docker ps`
+- P1 docker infra up: `nexora-p1-postgres` (healthy), `nexora-p1-redis`, kafka, localstack — `docker ps`
 - Both services running the **current code** (restart after any backend commit!):
   `core-app :8080` + `identity :8082` — verify with `curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/actuator/health` (want 200, same on :8082)
 - `IDENTITY_DEBUG=true` on identity-service → OTP/activation codes surface as `debugCode` in responses (required by weeks 2+3)
-- `.env.remote` at the repo root for shared-DB psql checks (the suites talk to `haawks-p1-postgres` as their psql client)
+- `.env.remote` at the repo root for shared-DB psql checks (the suites talk to `nexora-p1-postgres` as their psql client)
 - `node` on PATH (the suites use it for JSON extraction)
 
 ```bash
@@ -386,8 +386,8 @@ curl -s http://localhost:8080/api/v1/evidence/integrity -H "Authorization: Beare
 ## 8 · Tear down
 
 ```powershell
-docker stop haawks-postgres haawks-redis
-docker rm   haawks-postgres haawks-redis
+docker stop nexora-postgres nexora-redis
+docker rm   nexora-postgres nexora-redis
 # (optional) docker volume rm ... if you started via compose
 ```
 

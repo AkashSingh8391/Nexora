@@ -17,9 +17,9 @@ spring:
   application:
     name: core-app
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5433/haawks}
-    username: ${DB_USER:haawks_app}
-    password: ${DB_PASS:haawks_app}
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/nexora}
+    username: ${DB_USER:nexora_app}
+    password: ${DB_PASS:nexora_app}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -31,7 +31,7 @@ spring:
         format_sql: true
   kafka:
     # P0-1 producer: core-app publishes `DOCUMENT_CAPTURED` (via the outbox
-    # dispatcher) to haawks.documents.captured; capture-service's consumer
+    # dispatcher) to nexora.documents.captured; capture-service's consumer
     # lives on the P1 broker. Default 9094 matches .env (KAFKA_BROKERS) +
     # capture-service's default; KAFKA_BROKERS env still overrides.
     bootstrap-servers: ${KAFKA_BROKERS:localhost:9094}
@@ -47,7 +47,7 @@ spring:
       auto-offset-reset: earliest
   # Staff-invitation email (outbox pattern). The app boots with the provider
   # DISABLED: no SMTP needed in local dev, and outbox events simply wait.
-  # Enable + point at a provider with env: HAAKWS_EMAIL_ENABLED=true
+  # Enable + point at a provider with env: NEXORA_EMAIL_ENABLED=true
   # SMTP_HOST=... SMTP_PORT=587 SMTP_USERNAME=... SMTP_PASSWORD=...
   # No secret lives in source; SMTP_PASSWORD stays in the environment. An
   # empty host auto-configures no usable JavaMailSender, so the dispatcher
@@ -92,33 +92,33 @@ spring:
     # (IF NOT EXISTS / DROP IF EXISTS), so the re-apply is safe on the shared DB.
     # Migration credential separation: when FLYWAY_USER/FLYWAY_PASS are set,
     # Flyway connects as the dedicated migrator role (DDL + role/seed DML,
-    # BYPASSRLS) — NOT as the runtime haawks_app role (NOBYPASSRLS), which
+    # BYPASSRLS) — NOT as the runtime nexora_app role (NOBYPASSRLS), which
     # can't create the roles/policies V9 defines. When they are unset, Flyway
     # inherits the datasource role (DB_USER/DB_PASS) so shared/dev DBs where
     # the DBA role is the connection user (e.g. .env's postgres) keep
-    # working — V9 creates haawks_migrator + haawks_app on that first run.
-    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://localhost:5433/haawks}}
-    user: ${FLYWAY_USER:${DB_USER:haawks_migrator}}
-    password: ${FLYWAY_PASS:${DB_PASS:haawks_migrator}}
+    # working — V9 creates nexora_migrator + nexora_app on that first run.
+    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://localhost:5433/nexora}}
+    user: ${FLYWAY_USER:${DB_USER:nexora_migrator}}
+    password: ${FLYWAY_PASS:${DB_PASS:nexora_migrator}}
 
-# Outbox dispatch tuning + invitation sender (com.haawks.core.email).
-haawks:
+# Outbox dispatch tuning + invitation sender (com.nexora.core.email).
+nexora:
   email:
-    enabled: ${HAAKWS_EMAIL_ENABLED:false}
-    from: ${EMAIL_FROM:Haawks Decloud <haawksdecloud@ximanshu.me>}
-    app-base-url: ${HAAKWS_APP_BASE_URL:http://localhost:5173}
-    max-retries: ${HAAKWS_EMAIL_MAX_RETRIES:5}
+    enabled: ${NEXORA_EMAIL_ENABLED:false}
+    from: ${EMAIL_FROM:Nexora <nexora@ximanshu.me>}
+    app-base-url: ${NEXORA_APP_BASE_URL:http://localhost:5173}
+    max-retries: ${NEXORA_EMAIL_MAX_RETRIES:5}
   outbox:
-    poll-millis: ${HAAKWS_OUTBOX_POLL_MILLIS:10000}
-    batch-size: ${HAAKWS_OUTBOX_BATCH_SIZE:10}
+    poll-millis: ${NEXORA_OUTBOX_POLL_MILLIS:10000}
+    batch-size: ${NEXORA_OUTBOX_BATCH_SIZE:10}
     # P0-1: Kafka delivery for document.captured outbox events. OFF by
     # default — capture events accumulate (deferred PENDING) until a
     # broker is configured + enabled; email delivery is unaffected.
-    kafka-enabled: ${HAAKWS_OUTBOX_KAFKA_ENABLED:false}
+    kafka-enabled: ${NEXORA_OUTBOX_KAFKA_ENABLED:false}
   dev:
     # Dev-only temporary password onboarding.
     # Defaults to false so production never sends temp passwords.
-    temp-password-enabled: ${HAAKWS_DEV_TEMP_PASSWORD_ENABLED:false}
+    temp-password-enabled: ${NEXORA_DEV_TEMP_PASSWORD_ENABLED:false}
 
 server:
   port: ${SERVER_PORT:8080}
@@ -149,6 +149,6 @@ wasabi:
   # boot crash.
   access-key: ${WASABI_ACCESS_KEY:}
   secret-key: ${WASABI_SECRET_KEY:}
-  bucket: ${WASABI_BUCKET:haawks-decloud-documents}
+  bucket: ${WASABI_BUCKET:nexora-documents}
   region: ${WASABI_REGION:eu-west-1}
   endpoint: ${WASABI_ENDPOINT:https://s3.eu-west-1.wasabisys.com}

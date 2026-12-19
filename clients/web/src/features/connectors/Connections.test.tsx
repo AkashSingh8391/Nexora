@@ -169,18 +169,18 @@ describe('Connections page (Sprint 5)', () => {
   });
 
   it('completes a matching provider callback and removes the code from the address bar',async()=>{
-    sessionStorage.setItem('haawks.connector.signin','sample-state');
+    sessionStorage.setItem('nexora.connector.signin','sample-state');
     window.history.replaceState({},'', '/connections?state=sample-state&code=test-code');
     connector.finishAuthorization.mockResolvedValueOnce({status:'CONNECTED'});
     renderPage();
     await screen.findByText(/Sign-in complete/);
     expect(connector.finishAuthorization).toHaveBeenCalledWith('test-code','sample-state');
     expect(window.location.search).toBe('');
-    expect(sessionStorage.getItem('haawks.connector.signin')).toBeNull();
+    expect(sessionStorage.getItem('nexora.connector.signin')).toBeNull();
   });
 
   it('explains when Drive API is disabled',async()=>{
-    sessionStorage.setItem('haawks.connector.signin','sample-state');
+    sessionStorage.setItem('nexora.connector.signin','sample-state');
     window.history.replaceState({},'', '/connections?state=sample-state&code=test-code');
     connector.finishAuthorization.mockRejectedValueOnce(new Error('DRIVE_API_DISABLED'));
     renderPage();
@@ -188,7 +188,7 @@ describe('Connections page (Sprint 5)', () => {
   });
 
   it('returns from declined consent without connecting',async()=>{
-    sessionStorage.setItem('haawks.connector.signin','sample-state');
+    sessionStorage.setItem('nexora.connector.signin','sample-state');
     window.history.replaceState({},'', '/connections?state=sample-state&error=access_denied');
     renderPage();
     await screen.findByText(/Sign-in cancelled/);
@@ -200,7 +200,7 @@ describe('Connections page (Sprint 5)', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Connect Local folder' }));
 
     // The §5.2 plain-language read-only consent is shown at connect time.
-    await screen.findByText(/Haawks will read this folder/);
+    await screen.findByText(/Nexora will read this folder/);
     fireEvent.click(screen.getByRole('button', { name: 'Connect' }));
 
     await waitFor(() => {

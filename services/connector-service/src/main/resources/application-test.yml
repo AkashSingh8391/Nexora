@@ -27,7 +27,7 @@ wasabi:
   bucket: ""
   endpoint: ""
 
-haawks:
+nexora:
   connector:
     # The `local_folder` demo source's base dir for the Spring tests
     # (created per-test under the service's build dir; see the tests'
@@ -38,4 +38,4 @@ haawks:
 
 logging:
   level:
-    com.haawks: DEBUG
+    com.nexora: DEBUG

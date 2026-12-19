@@ -6,7 +6,7 @@
 ┌──────────────────────────────────────────────────────────────────────┐
 │  SIDEBAR (240px)                    CONTENT (flex, max 896px)       │
 │ ┌──────────────┐                  ┌──────────────────────────────┐  │
-│ │ ◆ Haawks     │                  │  Breadcrumb:  Files / All    │  │
+│ │ ◆ Nexora     │                  │  Breadcrumb:  Files / All    │  │
 │ │   Decloud    │                  │  ──────────────────────────  │  │
 │ │  Smart Drive │                  │  Page title (title-lg)      │  │
 │ ├──────────────┤                  │  Sub-hint (sm, slate-500)    │  │
@@ -25,7 +25,7 @@
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-Sidebar sections: **Wordmark** (`◆ Haawks Decloud` + `Smart Drive` sub, brand-900), **Core nav** (always visible to both app roles), **Role nav** (filtered), **User footer** (name + role Badge + Sign out).
+Sidebar sections: **Wordmark** (`◆ Nexora` + `Smart Drive` sub, brand-900), **Core nav** (always visible to both app roles), **Role nav** (filtered), **User footer** (name + role Badge + Sign out).
 
 ## Role-based menu visibility
 
@@ -44,7 +44,7 @@ Menu items are **permission-gated**, not just role-gated (the server owns truth;
 | Settings (own profile) | ✓ | ✓ | self |
 
 - **Client (external)** does NOT get this shell — they land in the **Client Exchange** surface (magic link, read + comment + e-sign + upload own docs). See `04-STATES-AND-FLOWS.md` §Client Exchange.
-- **System Admin (Haawks)** uses a separate **platform console** surface (verification queue, governance, plans, firm lifecycle) — distinct brand, not this shell.
+- **System Admin (Nexora)** uses a separate **platform console** surface (verification queue, governance, plans, firm lifecycle) — distinct brand, not this shell.
 - When a role lacks permission for an item that could be *deep-linked* (e.g. a share link to Team), the route renders the **403 / Access Denied** state, it is not silently hidden there — hiding hides the *menu*; the route still guards.
 
 ## Responsive behaviour

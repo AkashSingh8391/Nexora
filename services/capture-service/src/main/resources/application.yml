@@ -36,9 +36,9 @@ spring:
     table: flyway_capture_service_history
     baseline-on-migrate: true
     out-of-order: true
-    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://localhost:5433/haawks}}
-    user: ${FLYWAY_USER:${DB_USER:haawks_migrator}}
-    password: ${FLYWAY_PASS:${DB_PASS:haawks_migrator}}
+    url: ${FLYWAY_URL:${DB_URL:jdbc:postgresql://localhost:5433/nexora}}
+    user: ${FLYWAY_USER:${DB_USER:nexora_migrator}}
+    password: ${FLYWAY_PASS:${DB_PASS:nexora_migrator}}
 
 # Object storage (Wasabi / S3-compatible) — same env contract as core-app.
 # Empty defaults so a host without WASABI_* env still boots: the client
@@ -47,12 +47,12 @@ spring:
 wasabi:
   access-key: ${WASABI_ACCESS_KEY:}
   secret-key: ${WASABI_SECRET_KEY:}
-  bucket: ${WASABI_BUCKET:haawks-decloud-documents}
+  bucket: ${WASABI_BUCKET:nexora-documents}
   region: ${WASABI_REGION:eu-west-1}
   endpoint: ${WASABI_ENDPOINT:https://s3.eu-west-1.wasabisys.com}
 
 # Worker tunables (DocumentProcessingProperties).
-haawks:
+nexora:
   capture:
     # A retryable storage failure re-queues up to this many times before the
     # job goes terminal FAILED. Terminal failures (document not found / not
@@ -170,19 +170,19 @@ haawks:
 # result to tenant_common.extraction_results (V2).
     # Malformed-payload handling (MalformedPayloadService): undeliverable
     # records (unparseable / missing required keys) are COUNTED
-    # (haawks.kafka.malformed.payload), LOGGED (topic/partition/offset +
-    # bounded excerpt) and FORWARDED to haawks.documents.dlq — they are
+    # (nexora.kafka.malformed.payload), LOGGED (topic/partition/offset +
+    # bounded excerpt) and FORWARDED to nexora.documents.dlq — they are
     # never silently dropped. Off only in deployments without a usable
     # broker topology; the counter + log still fire either way.
     dlq-enabled: ${CAPTURE_DLQ_ENABLED:true}
 
-    # Publish the `OCR_COMPLETED` event to haawks.documents.ocr-completed once
+    # Publish the `OCR_COMPLETED` event to nexora.documents.ocr-completed once
     # the structured result is PERSISTED (P0-2 producer, OcrCompletedPublisher).
     # Publish OCR completion so the metadata → classification → confidence
     # stages run automatically. The DB row remains the source of truth.
     ocr-completed-publish-enabled: ${CAPTURE_OCR_COMPLETED_PUBLISH_ENABLED:true}
 
-  # OCR worker tunables (OcrProperties, prefix haawks.ocr).
+  # OCR worker tunables (OcrProperties, prefix nexora.ocr).
   ocr:
     enabled: ${OCR_ENABLED:false}
     # Path to the venv python (PyMuPDF/OpenCV/…). Empty → `python3` on PATH.
@@ -203,7 +203,7 @@ haawks:
     preprocess: ${OCR_PREPROCESS:true}
     langs: ${OCR_LANGS:eng}
     # D-016: after a stored SUCCESS/PARTIAL extraction, publish
-    # haawks.documents.ocr-completed so the metadata → classification →
+    # nexora.documents.ocr-completed so the metadata → classification →
     # confidence → review-queue chain runs off REAL extractions (previously
     # only a simulated event could drive it). The publisher is a no-op for
     # FAILED results and off with this gate; a publish failure NEVER fails

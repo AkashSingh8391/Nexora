@@ -69,7 +69,7 @@ export default function Shell() {
     <div className="flex min-h-screen">
       <aside className="flex w-60 flex-col border-r border-slate-200 bg-white">
         <div className="border-b border-slate-200 px-4 py-4">
-          <div className="text-base font-semibold text-brand-900">Haawks Decloud</div>
+          <div className="text-base font-semibold text-brand-900">Nexora</div>
           <div className="mt-1 text-xs text-slate-500">Smart Drive</div>
         </div>
 

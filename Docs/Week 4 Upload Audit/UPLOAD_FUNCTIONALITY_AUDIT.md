@@ -47,7 +47,7 @@ Legend: ✅ **Verified** (executed live) · 🧪 **Unit-verified** (mocked test,
 7. **Compensation**: if the insert fails, the just-PUT object is deleted (`:718-722`) — no orphan.
 8. Audit `document.uploaded` seal (`:727`).
 
-Storage backend is labelled `"wasabi"` (`storage_backend` col) but the client is a generic S3-compatible bean (`WasabiConfig`) — the running instance points at the `.env` S3 endpoint (bucket `haawks-smart-drive`), **not** the `wasabi:` YAML block. Functionally identical S3 PUT/GET.
+Storage backend is labelled `"wasabi"` (`storage_backend` col) but the client is a generic S3-compatible bean (`WasabiConfig`) — the running instance points at the `.env` S3 endpoint (bucket `nexora-smart-drive`), **not** the `wasabi:` YAML block. Functionally identical S3 PUT/GET.
 
 ---
 
@@ -148,7 +148,7 @@ Covered in §4 W-01…W-08. Summary: storage round-trip is **byte-identical** (S
 - Firm B's `*` admin **uploaded** a document into Firm A's dedicated client file (S-08 → 201, twice).
 The row is a tenant/firm **inconsistency** (caller's tenant+firm, victim's `client_file_id`). Reads are safe because they use tenant-scoped SQL (`WHERE cf.tenant_id = :tid` → 404); the defect was on the **write** path.
 
-**Why it's real, not environmental:** the app's `.env` runs as `DB_USER=postgres` (a **superuser → `BYPASSRLS`**), so RLS provides no backstop. Even where RLS *is* active (the `haawks_app` runtime role), the policy `files_tenant_policy` (V9 `:427`) only requires `client_files` to exist in the same tenant — it does **not** check `client_files.firm_id = :fid`, so a cross-firm (same-tenant) write would also slip the RLS check.
+**Why it's real, not environmental:** the app's `.env` runs as `DB_USER=postgres` (a **superuser → `BYPASSRLS`**), so RLS provides no backstop. Even where RLS *is* active (the `nexora_app` runtime role), the policy `files_tenant_policy` (V9 `:427`) only requires `client_files` to exist in the same tenant — it does **not** check `client_files.firm_id = :fid`, so a cross-firm (same-tenant) write would also slip the RLS check.
 
 **Root-cause fix (APPLIED 2026-12-07):**
 - `upload` now calls the **existing public `resolveClientFile(cfId)`** (the tenant+firm-qualified ownership guard already used by `FolderService`/`DocumentOpsService`) immediately after `requireFileAccess`, before any storage write or DB insert. A FIRM_ADMIN's `*` wildcard bypasses the object-grant check, so this ownership check is the only layer that catches the cross-tenant write. Foreign/unknown file → `AccessDeniedException` → **403**, no foreign data exposed.
@@ -209,7 +209,7 @@ Members are stored lowercase; logging in with mixed case returns `"Invalid crede
 1. **BUG-1: ✅ DONE.** tenant+firm-qualified `resolveClientFile` ownership check in `upload`; tenant+firm-qualified `clients` existence check in `create`. Regression-tested (unit + live). Sprint 4 capture pipeline is now safe to build on top of this.
 2. **BUG-2:** map upload not-found to 404/403 (return `AccessDeniedException`/`NotFoundException`, not fall-through 500).
 3. **BUG-3:** lowercase the login email lookup.
-4. **RLS hygiene (dev/prod parity):** run the app as the least-privilege `haawks_app` role (NOBYPASSRLS) so RLS is a real backstop; extend `files_tenant_policy` to also assert `client_files.firm_id = current_setting('app.current_firm')`. (Config change, needs approval — not done here.)
+4. **RLS hygiene (dev/prod parity):** run the app as the least-privilege `nexora_app` role (NOBYPASSRLS) so RLS is a real backstop; extend `files_tenant_policy` to also assert `client_files.firm_id = current_setting('app.current_firm')`. (Config change, needs approval — not done here.)
 5. **Config:** reconcile the unused `wasabi:` YAML block with the live `.env` S3 settings.
 
 ---

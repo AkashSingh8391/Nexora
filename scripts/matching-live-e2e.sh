@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-# Haawks Decloud — Document-to-Client MATCHING live E2E
+# Nexora — Document-to-Client MATCHING live E2E
 # (Sprint 4 matching phase, §11/§12, user-approved 2026-12-10)
 #
 # Isolated tenant T1 + firm F1 (fresh register/activate) plus a second
@@ -33,7 +33,7 @@ set -u
 cd "$(dirname "$0")/.."
 
 set -a; source .env 2>/dev/null; set +a
-DB_HOST=201.18.201.83; DB_PORT=5432; DB_NAME=haawks; DB_USER=postgres
+DB_HOST=201.18.201.83; DB_PORT=5432; DB_NAME=nexora; DB_USER=postgres
 
 ID=http://localhost:8082/api/v1
 CORE=http://localhost:8080/api/v1

@@ -4,7 +4,7 @@
 **Automation totals (initial audit):** capture-service 208 · core-app 308 (2 skipped) · identity-service 20 → **536 executed, 0 failed, 0 errors**.
 **Automation totals (post-fix re-run, after D-003 facade + D-011/D-012/D-013 bind fixes):** capture-service **222** · core-app **316** (2 skipped) · identity-service **20** → **558 executed, 0 failed, 0 errors**.
 **Automation totals (Sprint-4-close re-run, after D-010 gate + D-009 hardening + T5-02 smoke test):** capture-service **226** (225 executed + 1 opt-in native-Postgres smoke test skipped by default, PASSED when run against native Postgres) · core-app **316** (2 skipped) · identity-service **20** → **562 total, 0 failed, 0 errors**.
-**Live E2E (post-fix):** the previously-BLOCKED shared-DB pipeline cases (TC-03.3, TC-06.4, TC-07.3, TC-09.3, TC-10.3, TC-18) were **executed live** on `201.18.201.83:5432/haawks` — see the `[live]` rows and the execution-report §30.
+**Live E2E (post-fix):** the previously-BLOCKED shared-DB pipeline cases (TC-03.3, TC-06.4, TC-07.3, TC-09.3, TC-10.3, TC-18) were **executed live** on `201.18.201.83:5432/nexora` — see the `[live]` rows and the execution-report §30.
 
 Legend of evidence types: `[unit]` = Gradle/JUnit re-executed this session · `[integration-H2]` = @SpringBootTest against H2 · `[live]` = real HTTP/Kafka/S3/DB call this session · `[code]` = source-verified fact.
 

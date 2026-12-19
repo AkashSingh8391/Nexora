@@ -1,4 +1,4 @@
-"""Haawks Decloud hybrid OCR service (capture-service, Sprint 4).
+"""Nexora hybrid OCR service (capture-service, Sprint 4).
 
 Public entry points:
     ocr.hybrid.extract(...)   — the orchestrator (used by the CLI + tests)

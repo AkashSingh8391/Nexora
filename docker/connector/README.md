@@ -4,11 +4,11 @@ From the repository root, run ./gradlew :services:connector-service:bootJar usin
 
 Create docker/connector/.env once with CONNECTOR_CREDENTIAL_KEY set to 32 random bytes encoded as base64. Keep it private and stable. The file is ignored by Git. Never reuse this local key for a shared deployment.
 
-Run docker compose -f docker/docker-compose.yml --profile connectors up -d postgres localstack connector-service. Ensure the haawks-decloud-documents bucket exists in LocalStack on port 4566 and capture-service uses the same storage. Run the web dev server with CONNECTOR_WEB_PORT=8086. The core outbox dispatcher and capture-service must be running to process uploaded documents.
+Run docker compose -f docker/docker-compose.yml --profile connectors up -d postgres localstack connector-service. Ensure the nexora-documents bucket exists in LocalStack on port 4566 and capture-service uses the same storage. Run the web dev server with CONNECTOR_WEB_PORT=8086. The core outbox dispatcher and capture-service must be running to process uploaded documents.
 
 For a shared deployment use the connector-service image, set CONNECTOR_UP on the web service to the connector DNS hostname, inject the shared identity secret and a persistent deployment-specific CONNECTOR_CREDENTIAL_KEY from secret storage, and mount durable storage at /data/imports. Configure DB, Flyway and Wasabi separately. Do not use the local Compose overrides there.
 
-For the isolated HTTP integration test set HAAWKS_WEB_SMOKE=true and run ./gradlew :services:connector-service:test --rerun-tasks with Node 26 and installed clients/web dependencies. The test uses an ephemeral localhost server, H2 and fake storage.
+For the isolated HTTP integration test set NEXORA_WEB_SMOKE=true and run ./gradlew :services:connector-service:test --rerun-tasks with Node 26 and installed clients/web dependencies. The test uses an ephemeral localhost server, H2 and fake storage.
 
 ## Provider sign-in
 

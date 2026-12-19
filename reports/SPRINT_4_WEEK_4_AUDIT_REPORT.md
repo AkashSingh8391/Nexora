@@ -14,7 +14,7 @@
 
 | Component | State | Evidence |
 |---|---|---|
-| Kafka (KRaft, apache/kafka:4.3.2, P1 compose) | UP | `haawks-p1-kafka Up 47 minutes` |
+| Kafka (KRaft, apache/kafka:4.3.2, P1 compose) | UP | `nexora-p1-kafka Up 47 minutes` |
 | core-app `:8080` | UP (pid 26702) | `:8080/actuator/health` reachable |
 | identity-service `:8082` | UP (pid 23272) | auth/issue endpoints reachable |
 | capture-service `:8085` | RE-LAUNCHED for this audit (pid 53496, 23:45) | `/actuator/health` → 200 after start; Flyway 9 migrations validated |
@@ -26,12 +26,12 @@
 > recovery, not a code change.
 
 ### Source-of-truth references
-- `Docs/Haawks_Decloud_edited_MVP_PRD_Engineering.txt` §7.1 (9-category
+- `Docs/Nexora_edited_MVP_PRD_Engineering.txt` §7.1 (9-category
   taxonomy, high-confidence auto-file vs. low-confidence review queue,
   "corrections feed back to improve matching", "single and bulk assignment"),
   §17 (reliability: "checksum verification on every capture; retries with
   backoff").
-- `Docs/Haawks_Decloud_MVP_55_Day_Sprint_Delivery_Plan_No_Analytics.txt`
+- `Docs/Nexora_MVP_55_Day_Sprint_Delivery_Plan_No_Analytics.txt`
   line 172 (Sprint 4 scope).
 - `clients/web` + `services/*` source (as-is at HEAD `b27c6c4`).
 
